@@ -35818,6 +35818,10 @@
               "type": "object",
               "properties": {}
             }
+          },
+          "nameSuffix": {
+            "title": "Optional suffix for the names of the generated runs, defaults to a short id per run",
+            "type": "string"
           }
         }
       },
@@ -36847,6 +36851,10 @@
             "title": "Sample size",
             "type": "integer",
             "format": "int32"
+          },
+          "trace_name": {
+            "title": "Trace name",
+            "type": "string"
           }
         }
       },
@@ -38207,6 +38215,10 @@
               "type": "object",
               "properties": {}
             }
+          },
+          "nameSuffix": {
+            "title": "Optional suffix for the names of the generated runs, defaults to a short id per run",
+            "type": "string"
           }
         }
       },
@@ -38678,6 +38690,10 @@
               "type": "object",
               "properties": {}
             }
+          },
+          "nameSuffix": {
+            "title": "Optional suffix for the names of the generated runs, defaults to a short id per run",
+            "type": "string"
           }
         }
       },
@@ -38914,6 +38930,10 @@
               "type": "object",
               "properties": {}
             }
+          },
+          "nameSuffix": {
+            "title": "Optional suffix for the names of the generated runs, defaults to a short id per run",
+            "type": "string"
           }
         }
       },
@@ -39775,6 +39795,10 @@
               "type": "object",
               "properties": {}
             }
+          },
+          "nameSuffix": {
+            "title": "Optional suffix for the names of the generated runs, defaults to a short id per run",
+            "type": "string"
           }
         }
       },
@@ -41412,6 +41436,10 @@
               "type": "object",
               "properties": {}
             }
+          },
+          "nameSuffix": {
+            "title": "Optional suffix for the names of the generated runs, defaults to a short id per run",
+            "type": "string"
           }
         }
       },
@@ -42366,6 +42394,10 @@
             "type": "integer",
             "format": "int32"
           },
+          "trace_name": {
+            "title": "Trace name",
+            "type": "string"
+          },
           "widgets": {
             "title": "Section's widgets",
             "type": "array",
@@ -42808,6 +42840,10 @@
               "type": "object",
               "properties": {}
             }
+          },
+          "nameSuffix": {
+            "title": "Optional suffix for the names of the generated runs, defaults to a short id per run",
+            "type": "string"
           }
         }
       },

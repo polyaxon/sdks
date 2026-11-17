@@ -46,14 +46,17 @@ message SectionSpec {
   // Sample size
   int32 sample_size = 10;
 
+  // Trace name
+  string trace_name = 11;
+
   // Section's widgets
-  repeated google.protobuf.Struct widgets = 11;
+  repeated google.protobuf.Struct widgets = 12;
 
   // Page index
-  int32 page_index = 12;
+  int32 page_index = 13;
 
   // Page size
-  int32 page_size = 13;
+  int32 page_size = 14;
 }
 
 
@@ -76,6 +79,9 @@ message DashboardSpec {
 
   // Sample size
   int32 sample_size = 6;
+
+  // Trace name
+  string trace_name = 7;
 }
 
 // Analytics spec definition

@@ -22385,6 +22385,10 @@
             "type": "object"
           },
           "title": "A list of Early stopping objects, accpets both metric and failure early stopping mechanisms"
+        },
+        "nameSuffix": {
+          "type": "string",
+          "title": "Optional suffix for the names of the generated runs, defaults to a short id per run"
         }
       },
       "title": "Matrix based on Bayesian Optimization"
@@ -23426,6 +23430,10 @@
           "type": "integer",
           "format": "int32",
           "title": "Sample size"
+        },
+        "trace_name": {
+          "type": "string",
+          "title": "Trace name"
         }
       },
       "title": "Dashboard spec definition"
@@ -24787,6 +24795,10 @@
             "type": "object"
           },
           "title": "A list of Early stopping objects, accpets both metric and failure early stopping mechanisms"
+        },
+        "nameSuffix": {
+          "type": "string",
+          "title": "Optional suffix for the names of the generated runs, defaults to a short id per run"
         }
       },
       "title": "Matrix based on grid/cartesian product generated search space"
@@ -25244,6 +25256,10 @@
             "type": "object"
           },
           "title": "A list of Early stopping objects, accpets both metric and failure early stopping mechanisms"
+        },
+        "nameSuffix": {
+          "type": "string",
+          "title": "Optional suffix for the names of the generated runs, defaults to a short id per run"
         }
       },
       "title": "Matrix based on hyperband"
@@ -25483,6 +25499,10 @@
             "type": "object"
           },
           "title": "A list of Early stopping objects, accepts both metric and failure early stopping mechanisms"
+        },
+        "nameSuffix": {
+          "type": "string",
+          "title": "Optional suffix for the names of the generated runs, defaults to a short id per run"
         }
       },
       "title": "Matrix based on a custom iterative algorithm (suggestions -> mapping -> reduce -> repeat)"
@@ -26349,6 +26369,10 @@
             "type": "object"
           },
           "title": "A list of Early stopping objects, accpets both metric and failure early stopping mechanisms"
+        },
+        "nameSuffix": {
+          "type": "string",
+          "title": "Optional suffix for the names of the generated runs, defaults to a short id per run"
         }
       },
       "title": "Matrix based on map/array either specified manually by the user or passed from another step"
@@ -27996,6 +28020,10 @@
             "type": "object"
           },
           "title": "A list of Early stoppings, accpets both metric and failure early stopping mechanisms"
+        },
+        "nameSuffix": {
+          "type": "string",
+          "title": "Optional suffix for the names of the generated runs, defaults to a short id per run"
         }
       },
       "title": "Matrix based on randomly generated search space"
@@ -28959,6 +28987,10 @@
           "format": "int32",
           "title": "Sample size"
         },
+        "trace_name": {
+          "type": "string",
+          "title": "Trace name"
+        },
         "widgets": {
           "type": "array",
           "items": {
@@ -29409,6 +29441,10 @@
             "type": "object"
           },
           "title": "A list of Early stopping objects, accepts both metric and failure early stopping mechanisms"
+        },
+        "nameSuffix": {
+          "type": "string",
+          "title": "Optional suffix for the names of the generated runs, defaults to a short id per run"
         }
       },
       "title": "Matrix based on Polyaxon's native TPE implementation"

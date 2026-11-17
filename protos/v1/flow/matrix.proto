@@ -38,6 +38,9 @@ message RandomSearch {
 
     // A list of Early stoppings, accpets both metric and failure early stopping mechanisms
     repeated google.protobuf.Struct earlyStopping = 6;
+
+    // Optional suffix for the names of the generated runs, defaults to a short id per run
+    string nameSuffix = 7;
 }
 
 
@@ -60,6 +63,9 @@ message GridSearch {
 
     // A list of Early stopping objects, accpets both metric and failure early stopping mechanisms
     repeated google.protobuf.Struct earlyStopping = 6;
+
+    // Optional suffix for the names of the generated runs, defaults to a short id per run
+    string nameSuffix = 7;
 }
 
 // Tuner definition
@@ -114,6 +120,9 @@ message Hyperband {
 
     // A list of Early stopping objects, accpets both metric and failure early stopping mechanisms
     repeated google.protobuf.Struct earlyStopping = 11;
+
+    // Optional suffix for the names of the generated runs, defaults to a short id per run
+    string nameSuffix = 12;
 }
 
 
@@ -148,6 +157,9 @@ message Bayes {
 
     // A list of Early stopping objects, accpets both metric and failure early stopping mechanisms
     repeated google.protobuf.Struct earlyStopping = 110;
+
+    // Optional suffix for the names of the generated runs, defaults to a short id per run
+    string nameSuffix = 111;
 }
 
 
@@ -182,6 +194,9 @@ message TPE {
 
     // A list of Early stopping objects, accepts both metric and failure early stopping mechanisms
     repeated google.protobuf.Struct earlyStopping = 10;
+
+    // Optional suffix for the names of the generated runs, defaults to a short id per run
+    string nameSuffix = 11;
 }
 
 
@@ -207,6 +222,9 @@ message Iterative {
 
     // A list of Early stopping objects, accepts both metric and failure early stopping mechanisms
     repeated google.protobuf.Struct earlyStopping = 7;
+
+    // Optional suffix for the names of the generated runs, defaults to a short id per run
+    string nameSuffix = 8;
 }
 
 
@@ -223,6 +241,9 @@ message Mapping {
 
     // A list of Early stopping objects, accpets both metric and failure early stopping mechanisms
     repeated google.protobuf.Struct earlyStopping = 7;
+
+    // Optional suffix for the names of the generated runs, defaults to a short id per run
+    string nameSuffix = 8;
 }
 
 // All Schemas message
