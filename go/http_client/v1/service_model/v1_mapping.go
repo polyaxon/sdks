@@ -26,6 +26,9 @@ type V1Mapping struct {
 	// Kind of matrix, should be equal to "mapping"
 	Kind *string `json:"kind,omitempty"`
 
+	// Optional suffix for the names of the generated runs, defaults to a short id per run
+	NameSuffix string `json:"nameSuffix,omitempty"`
+
 	// The mapping values
 	Values []any `json:"values"`
 }

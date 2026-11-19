@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **concurrency** | **int** |  | [optional] 
 **tuner** | [**V1Tuner**](V1Tuner.md) |  | [optional] 
 **early_stopping** | **List[object]** |  | [optional] 
+**name_suffix** | **str** |  | [optional] 
 
 ## Example
 

@@ -8,5 +8,6 @@ Name | Type | Description | Notes
 **values** | **[Object]** |  | [optional] 
 **concurrency** | **Number** |  | [optional] 
 **earlyStopping** | **[Object]** |  | [optional] 
+**nameSuffix** | **String** |  | [optional] 
 
 

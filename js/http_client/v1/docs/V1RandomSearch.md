@@ -10,5 +10,6 @@ Name | Type | Description | Notes
 **seed** | **Number** |  | [optional] 
 **concurrency** | **Number** |  | [optional] 
 **earlyStopping** | **[Object]** |  | [optional] 
+**nameSuffix** | **String** |  | [optional] 
 
 

@@ -50,6 +50,9 @@ type V1SectionSpec struct {
 	// Step
 	Step int32 `json:"step,omitempty"`
 
+	// Trace name
+	TraceName string `json:"trace_name,omitempty"`
+
 	// Section's widgets
 	Widgets []any `json:"widgets"`
 

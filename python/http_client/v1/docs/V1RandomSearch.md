@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **seed** | **int** |  | [optional] 
 **concurrency** | **int** |  | [optional] 
 **early_stopping** | **List[object]** |  | [optional] 
+**name_suffix** | **str** |  | [optional] 
 
 ## Example
 

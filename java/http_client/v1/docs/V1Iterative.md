@@ -14,6 +14,7 @@
 |**concurrency** | **Integer** |  |  [optional] |
 |**tuner** | [**V1Tuner**](V1Tuner.md) |  |  [optional] |
 |**earlyStopping** | **List&lt;Object&gt;** |  |  [optional] |
+|**nameSuffix** | **String** |  |  [optional] |
 
 
 

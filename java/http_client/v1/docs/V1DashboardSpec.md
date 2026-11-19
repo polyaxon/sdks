@@ -13,6 +13,7 @@
 |**step** | **Integer** |  |  [optional] |
 |**ignoreOutliers** | **Boolean** |  |  [optional] |
 |**sampleSize** | **Integer** |  |  [optional] |
+|**traceName** | **String** |  |  [optional] |
 
 
 

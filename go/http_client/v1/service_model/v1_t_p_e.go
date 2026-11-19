@@ -34,6 +34,9 @@ type V1TPE struct {
 	// Metric to optimize during the iterations
 	Metric *V1OptimizationMetric `json:"metric,omitempty"`
 
+	// Optional suffix for the names of the generated runs, defaults to a short id per run
+	NameSuffix string `json:"nameSuffix,omitempty"`
+
 	// Number of runs to generate and search
 	NumRuns int32 `json:"numRuns,omitempty"`
 

@@ -6,7 +6,7 @@ info:
     url: https://github.com/polyaxon/polyaxon
   description: '   '
   title: Polyaxon SDKs and REST API specification.
-  version: 2.20.2
+  version: 2.21.0
 servers:
 - url: /
 security:
@@ -24435,6 +24435,7 @@ components:
         kind: bayes
         numInitialRuns: 6
         utilityFunction: "{}"
+        nameSuffix: nameSuffix
         params:
           key: "{}"
         earlyStopping:
@@ -24483,6 +24484,10 @@ components:
           title: "A list of Early stopping objects, accpets both metric and failure\
             \ early stopping mechanisms"
           type: array
+        nameSuffix:
+          title: "Optional suffix for the names of the generated runs, defaults to\
+            \ a short id per run"
+          type: string
       title: Matrix based on Bayesian Optimization
       type: object
     v1BucketConnection:
@@ -29871,12 +29876,14 @@ components:
         spec:
           xaxis: xaxis
           sample_size: 7
+          trace_name: trace_name
           step: 4
           smoothing: 2
           ignore_outliers: true
           sections:
           - is_frozen: true
             columns: 1
+            trace_name: trace_name
             widgets:
             - "{}"
             - "{}"
@@ -29892,6 +29899,7 @@ components:
             page_size: 3
           - is_frozen: true
             columns: 1
+            trace_name: trace_name
             widgets:
             - "{}"
             - "{}"
@@ -29954,12 +29962,14 @@ components:
       example:
         xaxis: xaxis
         sample_size: 7
+        trace_name: trace_name
         step: 4
         smoothing: 2
         ignore_outliers: true
         sections:
         - is_frozen: true
           columns: 1
+          trace_name: trace_name
           widgets:
           - "{}"
           - "{}"
@@ -29975,6 +29985,7 @@ components:
           page_size: 3
         - is_frozen: true
           columns: 1
+          trace_name: trace_name
           widgets:
           - "{}"
           - "{}"
@@ -30012,6 +30023,9 @@ components:
           format: int32
           title: Sample size
           type: integer
+        trace_name:
+          title: Trace name
+          type: string
       title: Dashboard spec definition
       type: object
     v1DaskCluster:
@@ -31944,6 +31958,7 @@ components:
         seed: 7
         numRuns: 6
         kind: grid
+        nameSuffix: nameSuffix
         params:
           key: "{}"
         earlyStopping:
@@ -31980,6 +31995,10 @@ components:
           title: "A list of Early stopping objects, accpets both metric and failure\
             \ early stopping mechanisms"
           type: array
+        nameSuffix:
+          title: "Optional suffix for the names of the generated runs, defaults to\
+            \ a short id per run"
+          type: string
       title: Matrix based on grid/cartesian product generated search space
       type: object
     v1Hook:
@@ -32439,6 +32458,7 @@ components:
           optimization: null
           name: name
         kind: hyperband
+        nameSuffix: nameSuffix
         params:
           key: "{}"
         earlyStopping:
@@ -32488,6 +32508,10 @@ components:
           title: "A list of Early stopping objects, accpets both metric and failure\
             \ early stopping mechanisms"
           type: array
+        nameSuffix:
+          title: "Optional suffix for the names of the generated runs, defaults to\
+            \ a short id per run"
+          type: string
       title: Matrix based on hyperband
       type: object
     v1IO:
@@ -32784,6 +32808,7 @@ components:
           queue: queue
         seed: 6
         kind: iterative
+        nameSuffix: nameSuffix
         params:
           key: "{}"
         earlyStopping:
@@ -32822,6 +32847,10 @@ components:
           title: "A list of Early stopping objects, accepts both metric and failure\
             \ early stopping mechanisms"
           type: array
+        nameSuffix:
+          title: "Optional suffix for the names of the generated runs, defaults to\
+            \ a short id per run"
+          type: string
       title: Matrix based on a custom iterative algorithm (suggestions -> mapping
         -> reduce -> repeat)
       type: object
@@ -33514,12 +33543,14 @@ components:
           spec:
             xaxis: xaxis
             sample_size: 7
+            trace_name: trace_name
             step: 4
             smoothing: 2
             ignore_outliers: true
             sections:
             - is_frozen: true
               columns: 1
+              trace_name: trace_name
               widgets:
               - "{}"
               - "{}"
@@ -33535,6 +33566,7 @@ components:
               page_size: 3
             - is_frozen: true
               columns: 1
+              trace_name: trace_name
               widgets:
               - "{}"
               - "{}"
@@ -33564,12 +33596,14 @@ components:
           spec:
             xaxis: xaxis
             sample_size: 7
+            trace_name: trace_name
             step: 4
             smoothing: 2
             ignore_outliers: true
             sections:
             - is_frozen: true
               columns: 1
+              trace_name: trace_name
               widgets:
               - "{}"
               - "{}"
@@ -33585,6 +33619,7 @@ components:
               page_size: 3
             - is_frozen: true
               columns: 1
+              trace_name: trace_name
               widgets:
               - "{}"
               - "{}"
@@ -35118,12 +35153,14 @@ components:
             events:
               xaxis: xaxis
               sample_size: 7
+              trace_name: trace_name
               step: 4
               smoothing: 2
               ignore_outliers: true
               sections:
               - is_frozen: true
                 columns: 1
+                trace_name: trace_name
                 widgets:
                 - "{}"
                 - "{}"
@@ -35139,6 +35176,7 @@ components:
                 page_size: 3
               - is_frozen: true
                 columns: 1
+                trace_name: trace_name
                 widgets:
                 - "{}"
                 - "{}"
@@ -35185,12 +35223,14 @@ components:
             events:
               xaxis: xaxis
               sample_size: 7
+              trace_name: trace_name
               step: 4
               smoothing: 2
               ignore_outliers: true
               sections:
               - is_frozen: true
                 columns: 1
+                trace_name: trace_name
                 widgets:
                 - "{}"
                 - "{}"
@@ -35206,6 +35246,7 @@ components:
                 page_size: 3
               - is_frozen: true
                 columns: 1
+                trace_name: trace_name
                 widgets:
                 - "{}"
                 - "{}"
@@ -35978,6 +36019,7 @@ components:
         values:
         - "{}"
         - "{}"
+        nameSuffix: nameSuffix
         earlyStopping:
         - "{}"
         - "{}"
@@ -36004,6 +36046,10 @@ components:
           title: "A list of Early stopping objects, accpets both metric and failure\
             \ early stopping mechanisms"
           type: array
+        nameSuffix:
+          title: "Optional suffix for the names of the generated runs, defaults to\
+            \ a short id per run"
+          type: string
       title: Matrix based on map/array either specified manually by the user or passed
         from another step
       type: object
@@ -36013,6 +36059,7 @@ components:
           seed: 1
           numRuns: 1
           kind: random
+          nameSuffix: nameSuffix
           params:
             key: "{}"
           earlyStopping:
@@ -36046,6 +36093,7 @@ components:
             optimization: null
             name: name
           kind: hyperband
+          nameSuffix: nameSuffix
           params:
             key: "{}"
           earlyStopping:
@@ -36057,6 +36105,7 @@ components:
           values:
           - "{}"
           - "{}"
+          nameSuffix: nameSuffix
           earlyStopping:
           - "{}"
           - "{}"
@@ -36065,6 +36114,7 @@ components:
           seed: 7
           numRuns: 6
           kind: grid
+          nameSuffix: nameSuffix
           params:
             key: "{}"
           earlyStopping:
@@ -36094,6 +36144,7 @@ components:
             optimization: null
             name: name
           kind: tpe
+          nameSuffix: nameSuffix
           params:
             key: "{}"
           earlyStopping:
@@ -36119,6 +36170,7 @@ components:
             queue: queue
           seed: 6
           kind: iterative
+          nameSuffix: nameSuffix
           params:
             key: "{}"
           earlyStopping:
@@ -36149,6 +36201,7 @@ components:
           kind: bayes
           numInitialRuns: 6
           utilityFunction: "{}"
+          nameSuffix: nameSuffix
           params:
             key: "{}"
           earlyStopping:
@@ -39389,6 +39442,7 @@ components:
         seed: 1
         numRuns: 1
         kind: random
+        nameSuffix: nameSuffix
         params:
           key: "{}"
         earlyStopping:
@@ -39425,6 +39479,10 @@ components:
           title: "A list of Early stoppings, accpets both metric and failure early\
             \ stopping mechanisms"
           type: array
+        nameSuffix:
+          title: "Optional suffix for the names of the generated runs, defaults to\
+            \ a short id per run"
+          type: string
       title: Matrix based on randomly generated search space
       type: object
     v1RayAutoscalerOptions:
@@ -53103,6 +53161,7 @@ components:
             seed: 1
             numRuns: 1
             kind: random
+            nameSuffix: nameSuffix
             params:
               key: "{}"
             earlyStopping:
@@ -53136,6 +53195,7 @@ components:
               optimization: null
               name: name
             kind: hyperband
+            nameSuffix: nameSuffix
             params:
               key: "{}"
             earlyStopping:
@@ -53147,6 +53207,7 @@ components:
             values:
             - "{}"
             - "{}"
+            nameSuffix: nameSuffix
             earlyStopping:
             - "{}"
             - "{}"
@@ -53155,6 +53216,7 @@ components:
             seed: 7
             numRuns: 6
             kind: grid
+            nameSuffix: nameSuffix
             params:
               key: "{}"
             earlyStopping:
@@ -53184,6 +53246,7 @@ components:
               optimization: null
               name: name
             kind: tpe
+            nameSuffix: nameSuffix
             params:
               key: "{}"
             earlyStopping:
@@ -53209,6 +53272,7 @@ components:
               queue: queue
             seed: 6
             kind: iterative
+            nameSuffix: nameSuffix
             params:
               key: "{}"
             earlyStopping:
@@ -53239,6 +53303,7 @@ components:
             kind: bayes
             numInitialRuns: 6
             utilityFunction: "{}"
+            nameSuffix: nameSuffix
             params:
               key: "{}"
             earlyStopping:
@@ -55151,12 +55216,14 @@ components:
           events:
             xaxis: xaxis
             sample_size: 7
+            trace_name: trace_name
             step: 4
             smoothing: 2
             ignore_outliers: true
             sections:
             - is_frozen: true
               columns: 1
+              trace_name: trace_name
               widgets:
               - "{}"
               - "{}"
@@ -55172,6 +55239,7 @@ components:
               page_size: 3
             - is_frozen: true
               columns: 1
+              trace_name: trace_name
               widgets:
               - "{}"
               - "{}"
@@ -55249,12 +55317,14 @@ components:
         events:
           xaxis: xaxis
           sample_size: 7
+          trace_name: trace_name
           step: 4
           smoothing: 2
           ignore_outliers: true
           sections:
           - is_frozen: true
             columns: 1
+            trace_name: trace_name
             widgets:
             - "{}"
             - "{}"
@@ -55270,6 +55340,7 @@ components:
             page_size: 3
           - is_frozen: true
             columns: 1
+            trace_name: trace_name
             widgets:
             - "{}"
             - "{}"
@@ -55335,6 +55406,7 @@ components:
       example:
         is_frozen: true
         columns: 1
+        trace_name: trace_name
         widgets:
         - "{}"
         - "{}"
@@ -55384,6 +55456,9 @@ components:
           format: int32
           title: Sample size
           type: integer
+        trace_name:
+          title: Trace name
+          type: string
         widgets:
           items:
             properties: {}
@@ -56614,6 +56689,7 @@ components:
           optimization: null
           name: name
         kind: tpe
+        nameSuffix: nameSuffix
         params:
           key: "{}"
         earlyStopping:
@@ -56658,6 +56734,10 @@ components:
           title: "A list of Early stopping objects, accepts both metric and failure\
             \ early stopping mechanisms"
           type: array
+        nameSuffix:
+          title: "Optional suffix for the names of the generated runs, defaults to\
+            \ a short id per run"
+          type: string
       title: Matrix based on Polyaxon's native TPE implementation
       type: object
     v1Tag:

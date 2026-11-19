@@ -37,6 +37,9 @@ type V1Hyperband struct {
 	// Metric to optimize during the iterations
 	Metric *V1OptimizationMetric `json:"metric,omitempty"`
 
+	// Optional suffix for the names of the generated runs, defaults to a short id per run
+	NameSuffix string `json:"nameSuffix,omitempty"`
+
 	// Hyperparams/Space definition of params to traverse
 	Params map[string]any `json:"params,omitempty"`
 

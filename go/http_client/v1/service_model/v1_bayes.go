@@ -34,6 +34,9 @@ type V1Bayes struct {
 	// Metric to optimize during the iterations
 	Metric *V1OptimizationMetric `json:"metric,omitempty"`
 
+	// Optional suffix for the names of the generated runs, defaults to a short id per run
+	NameSuffix string `json:"nameSuffix,omitempty"`
+
 	// Number of intial random observations to create
 	NumInitialRuns int32 `json:"numInitialRuns,omitempty"`
 

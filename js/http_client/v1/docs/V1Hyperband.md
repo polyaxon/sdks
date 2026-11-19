@@ -15,5 +15,6 @@ Name | Type | Description | Notes
 **concurrency** | **Number** |  | [optional] 
 **tuner** | [**V1Tuner**](V1Tuner.md) |  | [optional] 
 **earlyStopping** | **[Object]** |  | [optional] 
+**nameSuffix** | **String** |  | [optional] 
 
 

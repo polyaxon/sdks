@@ -35,6 +35,9 @@ type V1DashboardSpec struct {
 	// Step
 	Step int32 `json:"step,omitempty"`
 
+	// Trace name
+	TraceName string `json:"trace_name,omitempty"`
+
 	// xaxis
 	Xaxis string `json:"xaxis,omitempty"`
 }

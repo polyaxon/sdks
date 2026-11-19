@@ -11,6 +11,7 @@
 |**values** | **List&lt;Object&gt;** |  |  [optional] |
 |**concurrency** | **Integer** |  |  [optional] |
 |**earlyStopping** | **List&lt;Object&gt;** |  |  [optional] |
+|**nameSuffix** | **String** |  |  [optional] |
 
 
 

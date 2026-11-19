@@ -26,6 +26,9 @@ type V1RandomSearch struct {
 	// Kind of matrix, should be equal to "random"
 	Kind *string `json:"kind,omitempty"`
 
+	// Optional suffix for the names of the generated runs, defaults to a short id per run
+	NameSuffix string `json:"nameSuffix,omitempty"`
+
 	// Number of runs to generate and search
 	NumRuns int32 `json:"numRuns,omitempty"`
 

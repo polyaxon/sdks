@@ -31,6 +31,9 @@ type V1Iterative struct {
 	// Maximum number of iteration to produce new observations
 	MaxIterations int32 `json:"maxIterations,omitempty"`
 
+	// Optional suffix for the names of the generated runs, defaults to a short id per run
+	NameSuffix string `json:"nameSuffix,omitempty"`
+
 	// Hyperparam/Space definition of params to traverse
 	Params map[string]any `json:"params,omitempty"`
 

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **step** | **int** |  | [optional] 
 **ignore_outliers** | **bool** |  | [optional] 
 **sample_size** | **int** |  | [optional] 
+**trace_name** | **str** |  | [optional] 
 
 ## Example
 

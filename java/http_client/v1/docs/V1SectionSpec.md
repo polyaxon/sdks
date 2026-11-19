@@ -17,6 +17,7 @@
 |**step** | **Integer** |  |  [optional] |
 |**ignoreOutliers** | **Boolean** |  |  [optional] |
 |**sampleSize** | **Integer** |  |  [optional] |
+|**traceName** | **String** |  |  [optional] |
 |**widgets** | **List&lt;Object&gt;** |  |  [optional] |
 |**pageIndex** | **Integer** |  |  [optional] |
 |**pageSize** | **Integer** |  |  [optional] |

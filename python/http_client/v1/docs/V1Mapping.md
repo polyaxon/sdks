@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **values** | **List[object]** |  | [optional] 
 **concurrency** | **int** |  | [optional] 
 **early_stopping** | **List[object]** |  | [optional] 
+**name_suffix** | **str** |  | [optional] 
 
 ## Example
 
