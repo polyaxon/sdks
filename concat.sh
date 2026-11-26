@@ -11,8 +11,8 @@ cp -r swagger/jsonschema/* swagger/v1/
 jq -s '
 	reduce .[] as $item ({}; . * $item) |
 	(.definitions.v1Component, .definitions.v1Operation).properties.mount.items = {} |
-	(.definitions.v1Component, .definitions.v1Operation).properties.cmd |= del(.type) |
-	(.definitions.v1Component, .definitions.v1Operation).properties.resources.additionalProperties = {} |
+	(.definitions.v1Component, .definitions.v1Operation, .definitions.v1Job, .definitions.v1Service, .definitions.v1KFReplica, .definitions.v1DaskReplica, .definitions.v1RayReplica).properties |=
+		(.cmd |= del(.type) | .resources.additionalProperties = {}) |
 	.info.title = "Polyaxon SDKs and REST API specification." |
 	.info.description = "   " |
 	.info.version = "2.21.0" |

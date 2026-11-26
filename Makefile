@@ -182,7 +182,7 @@ swagger-clean:
 swagger-to-openapi-v3:
 	python hack/patch_sandbox_swagger.py
 	java -jar $(PATH_SWAGGER_CODEGEN) generate -i swagger/$(VERSION)/polyaxon_sdk.swagger.json -l openapi -o swagger/temp
-	jq '(.components.schemas.v1Component, .components.schemas.v1Operation).properties |= (.mount.items = {} | .cmd |= del(.type) | .resources.additionalProperties = {})' \
+	jq '.components.schemas |= ((.v1Component, .v1Operation).properties.mount.items = {} | (.v1Component, .v1Operation, .v1Job, .v1Service, .v1KFReplica, .v1DaskReplica, .v1RayReplica).properties |= (.cmd |= del(.type) | .resources.additionalProperties = {}))' \
 		swagger/temp/openapi.json > swagger/$(VERSION)/polyaxon_sdk.openapi.json
 	rm -rf swagger/temp
 

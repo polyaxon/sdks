@@ -44,6 +44,15 @@ message KFReplica {
 
     // Optional container to run
     Container container = 7;
+
+    // Main container shell command, as a string or a list of lines
+    google.protobuf.Value cmd = 8;
+
+    // Main container environment variables
+    map<string, string> env = 9;
+
+    // Main container resource quantities or request..limit ranges
+    map<string, google.protobuf.Value> resources = 10;
 }
 
 // CleanPodPolicy

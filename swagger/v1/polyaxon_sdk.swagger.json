@@ -23510,6 +23510,21 @@
         "container": {
           "$ref": "#/definitions/v1Container",
           "title": "Optional container to run"
+        },
+        "cmd": {
+          "title": "Main container shell command, as a string or a list of lines"
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Main container environment variables"
+        },
+        "resources": {
+          "type": "object",
+          "additionalProperties": {},
+          "title": "Main container resource quantities or request..limit ranges"
         }
       },
       "title": "Dask replica definition"
@@ -25550,6 +25565,21 @@
         "container": {
           "$ref": "#/definitions/v1Container",
           "title": "Optional container to run"
+        },
+        "cmd": {
+          "title": "Main container shell command, as a string or a list of lines"
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Main container environment variables"
+        },
+        "resources": {
+          "type": "object",
+          "additionalProperties": {},
+          "title": "Main container resource quantities or request..limit ranges"
         }
       },
       "title": "Job specification"
@@ -25659,6 +25689,21 @@
         "container": {
           "$ref": "#/definitions/v1Container",
           "title": "Optional container to run"
+        },
+        "cmd": {
+          "title": "Main container shell command, as a string or a list of lines"
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Main container environment variables"
+        },
+        "resources": {
+          "type": "object",
+          "additionalProperties": {},
+          "title": "Main container resource quantities or request..limit ranges"
         }
       },
       "title": "Distributed Replica specification"
@@ -28078,11 +28123,11 @@
           "title": "Ray head goupr section"
         },
         "workers": {
-          "type": "array",
-          "items": {
+          "type": "object",
+          "additionalProperties": {
             "$ref": "#/definitions/v1RayReplica"
           },
-          "title": "Ray workers group section"
+          "title": "Ray worker groups keyed by name"
         },
         "enableInTreeAutoscaling": {
           "type": "boolean",
@@ -28155,6 +28200,21 @@
         "container": {
           "$ref": "#/definitions/v1Container",
           "title": "Optional container to run"
+        },
+        "cmd": {
+          "title": "Main container shell command, as a string or a list of lines"
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Main container environment variables"
+        },
+        "resources": {
+          "type": "object",
+          "additionalProperties": {},
+          "title": "Main container resource quantities or request..limit ranges"
         }
       },
       "title": "Ray replica definition"
@@ -29075,6 +29135,21 @@
           "type": "integer",
           "format": "int32",
           "title": "Optional value to provision more than a single replica for the service"
+        },
+        "cmd": {
+          "title": "Main container shell command, as a string or a list of lines"
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Main container environment variables"
+        },
+        "resources": {
+          "type": "object",
+          "additionalProperties": {},
+          "title": "Main container resource quantities or request..limit ranges"
         }
       },
       "title": "Service specification"

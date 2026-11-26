@@ -458,6 +458,16 @@
         }
       }
     },
+    "nativeWorkload": {
+      "not": {
+        "type": "object",
+        "anyOf": [
+          {"required": ["cmd"]},
+          {"required": ["env"]},
+          {"required": ["resources"]}
+        ]
+      }
+    },
     "v1CompiledOperation": {
       "properties": {
         "schedule": {
@@ -499,6 +509,20 @@
           ]
         },
         "run": {
+          "allOf": [{"$ref": "#/definitions/nativeWorkload"}],
+          "properties": {
+            "chief": {"$ref": "#/definitions/nativeWorkload"},
+            "ps": {"$ref": "#/definitions/nativeWorkload"},
+            "worker": {"$ref": "#/definitions/nativeWorkload"},
+            "evaluator": {"$ref": "#/definitions/nativeWorkload"},
+            "master": {"$ref": "#/definitions/nativeWorkload"},
+            "launcher": {"$ref": "#/definitions/nativeWorkload"},
+            "scheduler": {"$ref": "#/definitions/nativeWorkload"},
+            "head": {"$ref": "#/definitions/nativeWorkload"},
+            "workers": {
+              "additionalProperties": {"$ref": "#/definitions/nativeWorkload"}
+            }
+          },
           "oneOf": [
             {
               "$ref": "#/definitions/v1Dag"
@@ -530,6 +554,12 @@
     },
     "v1Job": {
       "properties": {
+        "cmd": {
+          "$ref": "#/definitions/v1Component/properties/cmd"
+        },
+        "resources": {
+          "$ref": "#/definitions/v1Component/properties/resources"
+        },
         "volumes": {
           "type": "array",
           "description": "List of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes",
@@ -550,6 +580,12 @@
     },
     "v1Service": {
       "properties": {
+        "cmd": {
+          "$ref": "#/definitions/v1Component/properties/cmd"
+        },
+        "resources": {
+          "$ref": "#/definitions/v1Component/properties/resources"
+        },
         "volumes": {
           "type": "array",
           "description": "List of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes",
@@ -616,6 +652,12 @@
     },
     "v1KFReplica": {
       "properties": {
+        "cmd": {
+          "$ref": "#/definitions/v1Component/properties/cmd"
+        },
+        "resources": {
+          "$ref": "#/definitions/v1Component/properties/resources"
+        },
         "volumes": {
           "type": "array",
           "description": "List of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes",
@@ -634,8 +676,35 @@
         }
       }
     },
-    "v1DaskCluster": {
+    "v1RayReplica": {
       "properties": {
+        "cmd": {
+          "$ref": "#/definitions/v1Component/properties/cmd"
+        },
+        "resources": {
+          "$ref": "#/definitions/v1Component/properties/resources"
+        },
+        "volumes": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/io.k8s.api.core.v1.Volume"}
+        },
+        "sidecars": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/io.k8s.api.core.v1.Container"}
+        },
+        "container": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.Container"
+        }
+      }
+    },
+    "v1DaskReplica": {
+      "properties": {
+        "cmd": {
+          "$ref": "#/definitions/v1Component/properties/cmd"
+        },
+        "resources": {
+          "$ref": "#/definitions/v1Component/properties/resources"
+        },
         "volumes": {
           "type": "array",
           "description": "List of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes",

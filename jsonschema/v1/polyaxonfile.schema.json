@@ -4169,6 +4169,28 @@
       },
       "type": "object"
     },
+    "nativeWorkload": {
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "cmd"
+            ]
+          },
+          {
+            "required": [
+              "env"
+            ]
+          },
+          {
+            "required": [
+              "resources"
+            ]
+          }
+        ],
+        "type": "object"
+      }
+    },
     "protobufAny": {
       "description": "`Any` contains an arbitrary serialized protocol buffer message along with a\nURL that describes the type of the serialized message.\n\nProtobuf library provides support to pack/unpack Any values in the form\nof utility functions or additional generated methods of the Any type.\n\nExample 1: Pack and unpack a message in C++.\n\n    Foo foo = ...;\n    Any any;\n    any.PackFrom(foo);\n    ...\n    if (any.UnpackTo(\u0026foo)) {\n      ...\n    }\n\nExample 2: Pack and unpack a message in Java.\n\n    Foo foo = ...;\n    Any any = Any.pack(foo);\n    ...\n    if (any.is(Foo.class)) {\n      foo = any.unpack(Foo.class);\n    }\n    // or ...\n    if (any.isSameTypeAs(Foo.getDefaultInstance())) {\n      foo = any.unpack(Foo.getDefaultInstance());\n    }\n\nExample 3: Pack and unpack a message in Python.\n\n    foo = Foo(...)\n    any = Any()\n    any.Pack(foo)\n    ...\n    if any.Is(Foo.DESCRIPTOR):\n      any.Unpack(foo)\n      ...\n\nExample 4: Pack and unpack a message in Go\n\n     foo := \u0026pb.Foo{...}\n     any, err := anypb.New(foo)\n     if err != nil {\n       ...\n     }\n     ...\n     foo := \u0026pb.Foo{}\n     if err := any.UnmarshalTo(foo); err != nil {\n       ...\n     }\n\nThe pack methods provided by protobuf library will by default use\n'type.googleapis.com/full.type.name' as the type URL and the unpack\nmethods only use the fully qualified type name after the last '/'\nin the type URL, for example \"foo.bar.com/x/y.z\" will yield type\nname \"y.z\".\n\nJSON\n\nThe JSON representation of an `Any` value uses the regular\nrepresentation of the deserialized, embedded message, with an\nadditional field `@type` which contains the type URL. Example:\n\n    package google.profile;\n    message Person {\n      string first_name = 1;\n      string last_name = 2;\n    }\n\n    {\n      \"@type\": \"type.googleapis.com/google.profile.Person\",\n      \"firstName\": \u003cstring\u003e,\n      \"lastName\": \u003cstring\u003e\n    }\n\nIf the embedded message type is well-known and has a custom JSON\nrepresentation, that representation will be embedded adding a field\n`value` which holds the custom JSON in addition to the `@type`\nfield. Example (for message [google.protobuf.Duration][]):\n\n    {\n      \"@type\": \"type.googleapis.com/google.protobuf.Duration\",\n      \"value\": \"1.212s\"\n    }",
       "properties": {
@@ -4999,6 +5021,11 @@
           "type": "string"
         },
         "run": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/nativeWorkload"
+            }
+          ],
           "oneOf": [
             {
               "$ref": "#/definitions/v1Dag"
@@ -5025,6 +5052,37 @@
               "$ref": "#/definitions/v1TFJob"
             }
           ],
+          "properties": {
+            "chief": {
+              "$ref": "#/definitions/nativeWorkload"
+            },
+            "evaluator": {
+              "$ref": "#/definitions/nativeWorkload"
+            },
+            "head": {
+              "$ref": "#/definitions/nativeWorkload"
+            },
+            "launcher": {
+              "$ref": "#/definitions/nativeWorkload"
+            },
+            "master": {
+              "$ref": "#/definitions/nativeWorkload"
+            },
+            "ps": {
+              "$ref": "#/definitions/nativeWorkload"
+            },
+            "scheduler": {
+              "$ref": "#/definitions/nativeWorkload"
+            },
+            "worker": {
+              "$ref": "#/definitions/nativeWorkload"
+            },
+            "workers": {
+              "additionalProperties": {
+                "$ref": "#/definitions/nativeWorkload"
+              }
+            }
+          },
           "title": "Run definition, should be one of run composition: Container/Ray/Dask/Kubeflow/Dask/Dag",
           "type": "object"
         },
@@ -5947,9 +6005,6 @@
     },
     "v1DaskCluster": {
       "properties": {
-        "container": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.Container"
-        },
         "kind": {
           "default": "daskcluster",
           "title": "Optional component kind, should be equal to 'daskcluster'",
@@ -5969,19 +6024,6 @@
           "$ref": "#/definitions/v1DaskReplica",
           "title": "Scheduler pod specification"
         },
-        "sidecars": {
-          "items": {
-            "$ref": "#/definitions/io.k8s.api.core.v1.Container"
-          },
-          "type": "array"
-        },
-        "volumes": {
-          "description": "List of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes",
-          "items": {
-            "$ref": "#/definitions/io.k8s.api.core.v1.Volume"
-          },
-          "type": "array"
-        },
         "worker": {
           "$ref": "#/definitions/v1DaskReplica",
           "title": "Worker pod specification"
@@ -5992,6 +6034,10 @@
     },
     "v1DaskReplica": {
       "properties": {
+        "cmd": {
+          "$ref": "#/definitions/v1Component/properties/cmd",
+          "title": "Main container shell command, as a string or a list of lines"
+        },
         "connections": {
           "items": {
             "type": "string"
@@ -6000,8 +6046,15 @@
           "type": "array"
         },
         "container": {
-          "$ref": "#/definitions/v1Container",
+          "$ref": "#/definitions/io.k8s.api.core.v1.Container",
           "title": "Optional container to run"
+        },
+        "env": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Main container environment variables",
+          "type": "object"
         },
         "environment": {
           "$ref": "#/definitions/v1Environment",
@@ -6019,16 +6072,23 @@
           "title": "Number of replicas",
           "type": "integer"
         },
+        "resources": {
+          "$ref": "#/definitions/v1Component/properties/resources",
+          "additionalProperties": {},
+          "title": "Main container resource quantities or request..limit ranges",
+          "type": "object"
+        },
         "sidecars": {
           "items": {
-            "$ref": "#/definitions/v1Container"
+            "$ref": "#/definitions/io.k8s.api.core.v1.Container"
           },
           "title": "Optional sidecars section",
           "type": "array"
         },
         "volumes": {
+          "description": "List of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes",
           "items": {
-            "$ref": "#/definitions/v1Volume"
+            "$ref": "#/definitions/io.k8s.api.core.v1.Volume"
           },
           "title": "Optional connections section",
           "type": "array"
@@ -8053,6 +8113,10 @@
     },
     "v1Job": {
       "properties": {
+        "cmd": {
+          "$ref": "#/definitions/v1Component/properties/cmd",
+          "title": "Main container shell command, as a string or a list of lines"
+        },
         "connections": {
           "items": {
             "type": "string"
@@ -8063,6 +8127,13 @@
         "container": {
           "$ref": "#/definitions/io.k8s.api.core.v1.Container",
           "title": "Optional container to run"
+        },
+        "env": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Main container environment variables",
+          "type": "object"
         },
         "environment": {
           "$ref": "#/definitions/v1Environment",
@@ -8079,6 +8150,12 @@
           "default": "job",
           "title": "Optional component kind, should be equal to 'job'",
           "type": "string"
+        },
+        "resources": {
+          "$ref": "#/definitions/v1Component/properties/resources",
+          "additionalProperties": {},
+          "title": "Main container resource quantities or request..limit ranges",
+          "type": "object"
         },
         "sidecars": {
           "items": {
@@ -8162,6 +8239,10 @@
     },
     "v1KFReplica": {
       "properties": {
+        "cmd": {
+          "$ref": "#/definitions/v1Component/properties/cmd",
+          "title": "Main container shell command, as a string or a list of lines"
+        },
         "connections": {
           "items": {
             "type": "string"
@@ -8172,6 +8253,13 @@
         "container": {
           "$ref": "#/definitions/io.k8s.api.core.v1.Container",
           "title": "Optional container to run"
+        },
+        "env": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Main container environment variables",
+          "type": "object"
         },
         "environment": {
           "$ref": "#/definitions/v1Environment",
@@ -8188,6 +8276,12 @@
           "format": "int32",
           "title": "Number of replicas",
           "type": "integer"
+        },
+        "resources": {
+          "$ref": "#/definitions/v1Component/properties/resources",
+          "additionalProperties": {},
+          "title": "Main container resource quantities or request..limit ranges",
+          "type": "object"
         },
         "sidecars": {
           "items": {
@@ -10759,11 +10853,11 @@
           "type": "object"
         },
         "workers": {
-          "items": {
+          "additionalProperties": {
             "$ref": "#/definitions/v1RayReplica"
           },
-          "title": "Ray workers group section",
-          "type": "array"
+          "title": "Ray worker groups keyed by name",
+          "type": "object"
         }
       },
       "title": "Ray specification",
@@ -10771,6 +10865,10 @@
     },
     "v1RayReplica": {
       "properties": {
+        "cmd": {
+          "$ref": "#/definitions/v1Component/properties/cmd",
+          "title": "Main container shell command, as a string or a list of lines"
+        },
         "connections": {
           "items": {
             "type": "string"
@@ -10779,8 +10877,15 @@
           "type": "array"
         },
         "container": {
-          "$ref": "#/definitions/v1Container",
+          "$ref": "#/definitions/io.k8s.api.core.v1.Container",
           "title": "Optional container to run"
+        },
+        "env": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Main container environment variables",
+          "type": "object"
         },
         "environment": {
           "$ref": "#/definitions/v1Environment",
@@ -10815,9 +10920,15 @@
           "title": "Number of replicas",
           "type": "integer"
         },
+        "resources": {
+          "$ref": "#/definitions/v1Component/properties/resources",
+          "additionalProperties": {},
+          "title": "Main container resource quantities or request..limit ranges",
+          "type": "object"
+        },
         "sidecars": {
           "items": {
-            "$ref": "#/definitions/v1Container"
+            "$ref": "#/definitions/io.k8s.api.core.v1.Container"
           },
           "title": "Optional sidecars section",
           "type": "array"
@@ -10825,7 +10936,7 @@
         "volumes": {
           "description": "Volumes is a list of volumes that can be mounted.",
           "items": {
-            "$ref": "#/definitions/v1Volume"
+            "$ref": "#/definitions/io.k8s.api.core.v1.Volume"
           },
           "type": "array"
         }
@@ -11687,6 +11798,10 @@
     },
     "v1Service": {
       "properties": {
+        "cmd": {
+          "$ref": "#/definitions/v1Component/properties/cmd",
+          "title": "Main container shell command, as a string or a list of lines"
+        },
         "connections": {
           "items": {
             "type": "string"
@@ -11697,6 +11812,13 @@
         "container": {
           "$ref": "#/definitions/io.k8s.api.core.v1.Container",
           "title": "Optional container to notification"
+        },
+        "env": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Main container environment variables",
+          "type": "object"
         },
         "environment": {
           "$ref": "#/definitions/v1Environment",
@@ -11730,6 +11852,12 @@
           "format": "int32",
           "title": "Optional value to provision more than a single replica for the service",
           "type": "integer"
+        },
+        "resources": {
+          "$ref": "#/definitions/v1Component/properties/resources",
+          "additionalProperties": {},
+          "title": "Main container resource quantities or request..limit ranges",
+          "type": "object"
         },
         "rewritePath": {
           "description": "Rewrite path to remove polyaxon base url(i.e. /v1/services/namespace/owner/project/).\nDefault is false, the service shoud handle a base url.",

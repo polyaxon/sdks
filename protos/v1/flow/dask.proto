@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package v1;
 
+import "google/protobuf/struct.proto";
 import "v1/flow/environment.proto";
 import "v1/flow/init.proto";
 import "v1/flow/k8s.proto";
@@ -31,6 +32,15 @@ message DaskReplica {
 
   // Optional container to run
   Container container = 7;
+
+  // Main container shell command, as a string or a list of lines
+  google.protobuf.Value cmd = 8;
+
+  // Main container environment variables
+  map<string, string> env = 9;
+
+  // Main container resource quantities or request..limit ranges
+  map<string, google.protobuf.Value> resources = 10;
 }
 
 
