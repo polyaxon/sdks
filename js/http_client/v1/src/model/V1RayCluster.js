@@ -68,7 +68,7 @@ class V1RayCluster {
                 obj['head'] = V1RayReplica.constructFromObject(data['head']);
             }
             if (data.hasOwnProperty('workers')) {
-                obj['workers'] = ApiClient.convertToType(data['workers'], [V1RayReplica]);
+                obj['workers'] = ApiClient.convertToType(data['workers'], {'String': V1RayReplica});
             }
             if (data.hasOwnProperty('enableInTreeAutoscaling')) {
                 obj['enableInTreeAutoscaling'] = ApiClient.convertToType(data['enableInTreeAutoscaling'], 'Boolean');
@@ -101,16 +101,6 @@ class V1RayCluster {
         // validate the optional field `head`
         if (data['head']) { // data not null
           V1RayReplica.validateJSON(data['head']);
-        }
-        if (data['workers']) { // data not null
-            // ensure the json data is an array
-            if (!Array.isArray(data['workers'])) {
-                throw new Error("Expected the field `workers` to be an array in the JSON data but got " + data['workers']);
-            }
-            // validate the optional field `workers` (array)
-            for (const item of data['workers']) {
-                V1RayReplica.validateJSON(item);
-            };
         }
         // validate the optional field `autoscalerOptions`
         if (data['autoscalerOptions']) { // data not null
@@ -157,7 +147,7 @@ V1RayCluster.prototype['rayVersion'] = undefined;
 V1RayCluster.prototype['head'] = undefined;
 
 /**
- * @member {Array.<module:model/V1RayReplica>} workers
+ * @member {Object.<String, module:model/V1RayReplica>} workers
  */
 V1RayCluster.prototype['workers'] = undefined;
 

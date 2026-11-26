@@ -20,11 +20,17 @@ import (
 // swagger:model v1RayReplica
 type V1RayReplica struct {
 
+	// Main container shell command, as a string or a list of lines
+	Cmd any `json:"cmd,omitempty"`
+
 	// Optional connections section
 	Connections []string `json:"connections"`
 
 	// Optional container to run
 	Container V1Container `json:"container,omitempty"`
+
+	// Main container environment variables
+	Env map[string]string `json:"env,omitempty"`
 
 	// Optional environment section
 	Environment *V1Environment `json:"environment,omitempty"`
@@ -46,6 +52,9 @@ type V1RayReplica struct {
 
 	// Number of replicas
 	Replicas int32 `json:"replicas,omitempty"`
+
+	// Main container resource quantities or request..limit ranges
+	Resources map[string]any `json:"resources,omitempty"`
 
 	// Optional sidecars section
 	Sidecars []V1Container `json:"sidecars"`

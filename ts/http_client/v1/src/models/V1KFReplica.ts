@@ -74,6 +74,24 @@ export interface V1KFReplica {
      * @memberof V1KFReplica
      */
     container?: object;
+    /**
+     * 
+     * @type {any}
+     * @memberof V1KFReplica
+     */
+    cmd?: any | null;
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof V1KFReplica
+     */
+    env?: { [key: string]: string; };
+    /**
+     * 
+     * @type {{ [key: string]: any; }}
+     * @memberof V1KFReplica
+     */
+    resources?: { [key: string]: any; };
 }
 
 /**
@@ -102,6 +120,9 @@ export function V1KFReplicaFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'init': !exists(json, 'init') ? undefined : ((json['init'] as Array<any>).map(V1InitFromJSON)),
         'sidecars': !exists(json, 'sidecars') ? undefined : json['sidecars'],
         'container': !exists(json, 'container') ? undefined : json['container'],
+        'cmd': !exists(json, 'cmd') ? undefined : json['cmd'],
+        'env': !exists(json, 'env') ? undefined : json['env'],
+        'resources': !exists(json, 'resources') ? undefined : json['resources'],
     };
 }
 
@@ -121,6 +142,9 @@ export function V1KFReplicaToJSON(value?: V1KFReplica | null): any {
         'init': value.init === undefined ? undefined : ((value.init as Array<any>).map(V1InitToJSON)),
         'sidecars': value.sidecars,
         'container': value.container,
+        'cmd': value.cmd,
+        'env': value.env,
+        'resources': value.resources,
     };
 }
 

@@ -82,6 +82,15 @@ class V1Service {
             if (data.hasOwnProperty('replicas')) {
                 obj['replicas'] = ApiClient.convertToType(data['replicas'], 'Number');
             }
+            if (data.hasOwnProperty('cmd')) {
+                obj['cmd'] = ApiClient.convertToType(data['cmd'], Object);
+            }
+            if (data.hasOwnProperty('env')) {
+                obj['env'] = ApiClient.convertToType(data['env'], {'String': 'String'});
+            }
+            if (data.hasOwnProperty('resources')) {
+                obj['resources'] = ApiClient.convertToType(data['resources'], {'String': Object});
+            }
         }
         return obj;
     }
@@ -193,6 +202,21 @@ V1Service.prototype['isExternal'] = undefined;
  * @member {Number} replicas
  */
 V1Service.prototype['replicas'] = undefined;
+
+/**
+ * @member {Object} cmd
+ */
+V1Service.prototype['cmd'] = undefined;
+
+/**
+ * @member {Object.<String, String>} env
+ */
+V1Service.prototype['env'] = undefined;
+
+/**
+ * @member {Object.<String, Object>} resources
+ */
+V1Service.prototype['resources'] = undefined;
 
 
 

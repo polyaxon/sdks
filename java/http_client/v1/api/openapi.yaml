@@ -30188,6 +30188,11 @@ components:
           volumes:
           - null
           - null
+          resources:
+            key: ""
+          cmd: ""
+          env:
+            key: env
           connections:
           - connections
           - connections
@@ -30352,6 +30357,11 @@ components:
           volumes:
           - null
           - null
+          resources:
+            key: ""
+          cmd: ""
+          env:
+            key: env
           connections:
           - connections
           - connections
@@ -30535,6 +30545,11 @@ components:
         volumes:
         - null
         - null
+        resources:
+          key: ""
+        cmd: ""
+        env:
+          key: env
         connections:
         - connections
         - connections
@@ -30567,6 +30582,17 @@ components:
           type: array
         container:
           title: Placeholder for Container
+          type: object
+        cmd:
+          title: "Main container shell command, as a string or a list of lines"
+        env:
+          additionalProperties:
+            type: string
+          title: Main container environment variables
+          type: object
+        resources:
+          additionalProperties: {}
+          title: Main container resource quantities or request..limit ranges
           type: object
       title: Dask replica definition
       type: object
@@ -33013,6 +33039,11 @@ components:
         volumes:
         - null
         - null
+        resources:
+          key: ""
+        cmd: ""
+        env:
+          key: env
         connections:
         - connections
         - connections
@@ -33045,6 +33076,17 @@ components:
           type: array
         container:
           title: Placeholder for Container
+          type: object
+        cmd:
+          title: "Main container shell command, as a string or a list of lines"
+        env:
+          additionalProperties:
+            type: string
+          title: Main container environment variables
+          type: object
+        resources:
+          additionalProperties: {}
+          title: Main container resource quantities or request..limit ranges
           type: object
       title: Job specification
       type: object
@@ -33276,6 +33318,11 @@ components:
         volumes:
         - null
         - null
+        resources:
+          key: ""
+        cmd: ""
+        env:
+          key: env
         connections:
         - connections
         - connections
@@ -33308,6 +33355,17 @@ components:
           type: array
         container:
           title: Placeholder for Container
+          type: object
+        cmd:
+          title: "Main container shell command, as a string or a list of lines"
+        env:
+          additionalProperties:
+            type: string
+          title: Main container environment variables
+          type: object
+        resources:
+          additionalProperties: {}
+          title: Main container resource quantities or request..limit ranges
           type: object
       title: Distributed Replica specification
       type: object
@@ -35817,6 +35875,11 @@ components:
           volumes:
           - null
           - null
+          resources:
+            key: ""
+          cmd: ""
+          env:
+            key: env
           connections:
           - connections
           - connections
@@ -35984,6 +36047,11 @@ components:
           volumes:
           - null
           - null
+          resources:
+            key: ""
+          cmd: ""
+          env:
+            key: env
           connections:
           - connections
           - connections
@@ -39173,6 +39241,11 @@ components:
           volumes:
           - null
           - null
+          resources:
+            key: ""
+          cmd: ""
+          env:
+            key: env
           connections:
           - connections
           - connections
@@ -39340,6 +39413,11 @@ components:
           volumes:
           - null
           - null
+          resources:
+            key: ""
+          cmd: ""
+          env:
+            key: env
           connections:
           - connections
           - connections
@@ -39636,6 +39714,14 @@ components:
           sidecars:
           - null
           - null
+          replicas: 3
+          volumes:
+          - null
+          - null
+          resources:
+            key: ""
+          env:
+            key: env
           groupName: groupName
           environment:
             nodeName: nodeName
@@ -39666,12 +39752,9 @@ components:
             affinity: "{}"
             hostPID: hostPID
           minReplicas: 3
-          replicas: 3
-          volumes:
-          - null
-          - null
           rayStartParams:
             key: rayStartParams
+          cmd: ""
           connections:
           - connections
           - connections
@@ -39685,336 +39768,177 @@ components:
         entrypoint: entrypoint
         enableInTreeAutoscaling: true
         workers:
-        - maxReplicas: 9
-          container: "{}"
-          init:
-          - modelRef: modelRef
+          key:
+            maxReplicas: 9
             container: "{}"
-            path: path
-            git:
-              flags:
-              - flags
-              - flags
-              url: url
-              revision: revision
-            file:
-              filename: filename
-              kind: kind
-              chmod: chmod
-              content: content
-            tensorboard:
-              port: 6
-              plugins: plugins
-              use_names: true
-              uuids:
-              - uuids
-              - uuids
-              path_prefix: path_prefix
-            artifactRef: artifactRef
-            paths:
-            - "{}"
-            - "{}"
-            dockerfile:
-              image: image
-              gid: 0
-              workdirPath: workdirPath
-              run:
-              - run
-              - run
-              env:
-                key: env
-              path:
-              - path
-              - path
-              uid: 7
-              filename: filename
-              workdir: workdir
-              shell: shell
-              post_run_copy:
+            init:
+            - modelRef: modelRef
+              container: "{}"
+              path: path
+              git:
+                flags:
+                - flags
+                - flags
+                url: url
+                revision: revision
+              file:
+                filename: filename
+                kind: kind
+                chmod: chmod
+                content: content
+              tensorboard:
+                port: 6
+                plugins: plugins
+                use_names: true
+                uuids:
+                - uuids
+                - uuids
+                path_prefix: path_prefix
+              artifactRef: artifactRef
+              paths:
               - "{}"
               - "{}"
-              langEnv: langEnv
-              copy:
+              dockerfile:
+                image: image
+                gid: 0
+                workdirPath: workdirPath
+                run:
+                - run
+                - run
+                env:
+                  key: env
+                path:
+                - path
+                - path
+                uid: 7
+                filename: filename
+                workdir: workdir
+                shell: shell
+                post_run_copy:
+                - "{}"
+                - "{}"
+                langEnv: langEnv
+                copy:
+                - "{}"
+                - "{}"
+                username: 7
+              connection: connection
+              lineageRef: lineageRef
+              artifacts:
+                files:
+                - "{}"
+                - "{}"
+                dirs:
+                - "{}"
+                - "{}"
+                workers: 3
+            - modelRef: modelRef
+              container: "{}"
+              path: path
+              git:
+                flags:
+                - flags
+                - flags
+                url: url
+                revision: revision
+              file:
+                filename: filename
+                kind: kind
+                chmod: chmod
+                content: content
+              tensorboard:
+                port: 6
+                plugins: plugins
+                use_names: true
+                uuids:
+                - uuids
+                - uuids
+                path_prefix: path_prefix
+              artifactRef: artifactRef
+              paths:
               - "{}"
               - "{}"
-              username: 7
-            connection: connection
-            lineageRef: lineageRef
-            artifacts:
-              files:
-              - "{}"
-              - "{}"
-              dirs:
-              - "{}"
-              - "{}"
-              workers: 3
-          - modelRef: modelRef
-            container: "{}"
-            path: path
-            git:
-              flags:
-              - flags
-              - flags
-              url: url
-              revision: revision
-            file:
-              filename: filename
-              kind: kind
-              chmod: chmod
-              content: content
-            tensorboard:
-              port: 6
-              plugins: plugins
-              use_names: true
-              uuids:
-              - uuids
-              - uuids
-              path_prefix: path_prefix
-            artifactRef: artifactRef
-            paths:
-            - "{}"
-            - "{}"
-            dockerfile:
-              image: image
-              gid: 0
-              workdirPath: workdirPath
-              run:
-              - run
-              - run
-              env:
-                key: env
-              path:
-              - path
-              - path
-              uid: 7
-              filename: filename
-              workdir: workdir
-              shell: shell
-              post_run_copy:
-              - "{}"
-              - "{}"
-              langEnv: langEnv
-              copy:
-              - "{}"
-              - "{}"
-              username: 7
-            connection: connection
-            lineageRef: lineageRef
-            artifacts:
-              files:
-              - "{}"
-              - "{}"
-              dirs:
-              - "{}"
-              - "{}"
-              workers: 3
-          sidecars:
-          - null
-          - null
-          groupName: groupName
-          environment:
-            nodeName: nodeName
-            dnsPolicy: dnsPolicy
-            serviceAccountName: serviceAccountName
-            hostNetwork: true
-            dnsConfig: "{}"
-            imagePullSecrets:
-            - imagePullSecrets
-            - imagePullSecrets
-            priorityClassName: priorityClassName
-            annotations:
-              key: annotations
-            hostAliases:
+              dockerfile:
+                image: image
+                gid: 0
+                workdirPath: workdirPath
+                run:
+                - run
+                - run
+                env:
+                  key: env
+                path:
+                - path
+                - path
+                uid: 7
+                filename: filename
+                workdir: workdir
+                shell: shell
+                post_run_copy:
+                - "{}"
+                - "{}"
+                langEnv: langEnv
+                copy:
+                - "{}"
+                - "{}"
+                username: 7
+              connection: connection
+              lineageRef: lineageRef
+              artifacts:
+                files:
+                - "{}"
+                - "{}"
+                dirs:
+                - "{}"
+                - "{}"
+                workers: 3
+            sidecars:
             - null
             - null
-            securityContext: "{}"
-            priority: 3
-            restartPolicy: restartPolicy
-            labels:
-              key: labels
-            nodeSelector:
-              key: nodeSelector
-            tolerations:
+            replicas: 3
+            volumes:
             - null
             - null
-            schedulerName: schedulerName
-            affinity: "{}"
-            hostPID: hostPID
-          minReplicas: 3
-          replicas: 3
-          volumes:
-          - null
-          - null
-          rayStartParams:
-            key: rayStartParams
-          connections:
-          - connections
-          - connections
-        - maxReplicas: 9
-          container: "{}"
-          init:
-          - modelRef: modelRef
-            container: "{}"
-            path: path
-            git:
-              flags:
-              - flags
-              - flags
-              url: url
-              revision: revision
-            file:
-              filename: filename
-              kind: kind
-              chmod: chmod
-              content: content
-            tensorboard:
-              port: 6
-              plugins: plugins
-              use_names: true
-              uuids:
-              - uuids
-              - uuids
-              path_prefix: path_prefix
-            artifactRef: artifactRef
-            paths:
-            - "{}"
-            - "{}"
-            dockerfile:
-              image: image
-              gid: 0
-              workdirPath: workdirPath
-              run:
-              - run
-              - run
-              env:
-                key: env
-              path:
-              - path
-              - path
-              uid: 7
-              filename: filename
-              workdir: workdir
-              shell: shell
-              post_run_copy:
-              - "{}"
-              - "{}"
-              langEnv: langEnv
-              copy:
-              - "{}"
-              - "{}"
-              username: 7
-            connection: connection
-            lineageRef: lineageRef
-            artifacts:
-              files:
-              - "{}"
-              - "{}"
-              dirs:
-              - "{}"
-              - "{}"
-              workers: 3
-          - modelRef: modelRef
-            container: "{}"
-            path: path
-            git:
-              flags:
-              - flags
-              - flags
-              url: url
-              revision: revision
-            file:
-              filename: filename
-              kind: kind
-              chmod: chmod
-              content: content
-            tensorboard:
-              port: 6
-              plugins: plugins
-              use_names: true
-              uuids:
-              - uuids
-              - uuids
-              path_prefix: path_prefix
-            artifactRef: artifactRef
-            paths:
-            - "{}"
-            - "{}"
-            dockerfile:
-              image: image
-              gid: 0
-              workdirPath: workdirPath
-              run:
-              - run
-              - run
-              env:
-                key: env
-              path:
-              - path
-              - path
-              uid: 7
-              filename: filename
-              workdir: workdir
-              shell: shell
-              post_run_copy:
-              - "{}"
-              - "{}"
-              langEnv: langEnv
-              copy:
-              - "{}"
-              - "{}"
-              username: 7
-            connection: connection
-            lineageRef: lineageRef
-            artifacts:
-              files:
-              - "{}"
-              - "{}"
-              dirs:
-              - "{}"
-              - "{}"
-              workers: 3
-          sidecars:
-          - null
-          - null
-          groupName: groupName
-          environment:
-            nodeName: nodeName
-            dnsPolicy: dnsPolicy
-            serviceAccountName: serviceAccountName
-            hostNetwork: true
-            dnsConfig: "{}"
-            imagePullSecrets:
-            - imagePullSecrets
-            - imagePullSecrets
-            priorityClassName: priorityClassName
-            annotations:
-              key: annotations
-            hostAliases:
-            - null
-            - null
-            securityContext: "{}"
-            priority: 3
-            restartPolicy: restartPolicy
-            labels:
-              key: labels
-            nodeSelector:
-              key: nodeSelector
-            tolerations:
-            - null
-            - null
-            schedulerName: schedulerName
-            affinity: "{}"
-            hostPID: hostPID
-          minReplicas: 3
-          replicas: 3
-          volumes:
-          - null
-          - null
-          rayStartParams:
-            key: rayStartParams
-          connections:
-          - connections
-          - connections
+            resources:
+              key: ""
+            env:
+              key: env
+            groupName: groupName
+            environment:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
+            minReplicas: 3
+            rayStartParams:
+              key: rayStartParams
+            cmd: ""
+            connections:
+            - connections
+            - connections
         runtimeEnv: "{}"
       properties:
         kind:
@@ -40040,10 +39964,10 @@ components:
         head:
           $ref: '#/components/schemas/v1RayReplica'
         workers:
-          items:
+          additionalProperties:
             $ref: '#/components/schemas/v1RayReplica'
-          title: Ray workers group section
-          type: array
+          title: Ray worker groups keyed by name
+          type: object
         enableInTreeAutoscaling:
           title: Enable in-tree autoscaling for the Ray cluster
           type: boolean
@@ -40179,6 +40103,14 @@ components:
         sidecars:
         - null
         - null
+        replicas: 3
+        volumes:
+        - null
+        - null
+        resources:
+          key: ""
+        env:
+          key: env
         groupName: groupName
         environment:
           nodeName: nodeName
@@ -40209,12 +40141,9 @@ components:
           affinity: "{}"
           hostPID: hostPID
         minReplicas: 3
-        replicas: 3
-        volumes:
-        - null
-        - null
         rayStartParams:
           key: rayStartParams
+        cmd: ""
         connections:
         - connections
         - connections
@@ -40259,6 +40188,17 @@ components:
           type: array
         container:
           title: Placeholder for Container
+          type: object
+        cmd:
+          title: "Main container shell command, as a string or a list of lines"
+        env:
+          additionalProperties:
+            type: string
+          title: Main container environment variables
+          type: object
+        resources:
+          additionalProperties: {}
+          title: Main container resource quantities or request..limit ranges
           type: object
       title: Ray replica definition
       type: object
@@ -41119,6 +41059,11 @@ components:
             volumes:
             - null
             - null
+            resources:
+              key: ""
+            cmd: ""
+            env:
+              key: env
             connections:
             - connections
             - connections
@@ -41283,6 +41228,11 @@ components:
             volumes:
             - null
             - null
+            resources:
+              key: ""
+            cmd: ""
+            env:
+              key: env
             connections:
             - connections
             - connections
@@ -41412,6 +41362,20 @@ components:
           sidecars:
           - null
           - null
+          isExternal: true
+          kind: service
+          replicas: 4
+          volumes:
+          - null
+          - null
+          resources:
+            key: ""
+          ports:
+          - 0
+          - 0
+          env:
+            key: env
+          rewritePath: true
           environment:
             nodeName: nodeName
             dnsPolicy: dnsPolicy
@@ -41440,16 +41404,7 @@ components:
             schedulerName: schedulerName
             affinity: "{}"
             hostPID: hostPID
-          isExternal: true
-          kind: service
-          replicas: 4
-          volumes:
-          - null
-          - null
-          ports:
-          - 0
-          - 0
-          rewritePath: true
+          cmd: ""
           connections:
           - connections
           - connections
@@ -41614,6 +41569,11 @@ components:
             volumes:
             - null
             - null
+            resources:
+              key: ""
+            cmd: ""
+            env:
+              key: env
             connections:
             - connections
             - connections
@@ -41776,6 +41736,11 @@ components:
             volumes:
             - null
             - null
+            resources:
+              key: ""
+            cmd: ""
+            env:
+              key: env
             connections:
             - connections
             - connections
@@ -41937,6 +41902,11 @@ components:
             volumes:
             - null
             - null
+            resources:
+              key: ""
+            cmd: ""
+            env:
+              key: env
             connections:
             - connections
             - connections
@@ -42105,6 +42075,11 @@ components:
             volumes:
             - null
             - null
+            resources:
+              key: ""
+            cmd: ""
+            env:
+              key: env
             connections:
             - connections
             - connections
@@ -45760,6 +45735,11 @@ components:
             volumes:
             - null
             - null
+            resources:
+              key: ""
+            cmd: ""
+            env:
+              key: env
             connections:
             - connections
             - connections
@@ -45927,6 +45907,11 @@ components:
             volumes:
             - null
             - null
+            resources:
+              key: ""
+            cmd: ""
+            env:
+              key: env
             connections:
             - connections
             - connections
@@ -46059,6 +46044,14 @@ components:
             sidecars:
             - null
             - null
+            replicas: 3
+            volumes:
+            - null
+            - null
+            resources:
+              key: ""
+            env:
+              key: env
             groupName: groupName
             environment:
               nodeName: nodeName
@@ -46089,12 +46082,9 @@ components:
               affinity: "{}"
               hostPID: hostPID
             minReplicas: 3
-            replicas: 3
-            volumes:
-            - null
-            - null
             rayStartParams:
               key: rayStartParams
+            cmd: ""
             connections:
             - connections
             - connections
@@ -46108,336 +46098,177 @@ components:
           entrypoint: entrypoint
           enableInTreeAutoscaling: true
           workers:
-          - maxReplicas: 9
-            container: "{}"
-            init:
-            - modelRef: modelRef
+            key:
+              maxReplicas: 9
               container: "{}"
-              path: path
-              git:
-                flags:
-                - flags
-                - flags
-                url: url
-                revision: revision
-              file:
-                filename: filename
-                kind: kind
-                chmod: chmod
-                content: content
-              tensorboard:
-                port: 6
-                plugins: plugins
-                use_names: true
-                uuids:
-                - uuids
-                - uuids
-                path_prefix: path_prefix
-              artifactRef: artifactRef
-              paths:
-              - "{}"
-              - "{}"
-              dockerfile:
-                image: image
-                gid: 0
-                workdirPath: workdirPath
-                run:
-                - run
-                - run
-                env:
-                  key: env
-                path:
-                - path
-                - path
-                uid: 7
-                filename: filename
-                workdir: workdir
-                shell: shell
-                post_run_copy:
+              init:
+              - modelRef: modelRef
+                container: "{}"
+                path: path
+                git:
+                  flags:
+                  - flags
+                  - flags
+                  url: url
+                  revision: revision
+                file:
+                  filename: filename
+                  kind: kind
+                  chmod: chmod
+                  content: content
+                tensorboard:
+                  port: 6
+                  plugins: plugins
+                  use_names: true
+                  uuids:
+                  - uuids
+                  - uuids
+                  path_prefix: path_prefix
+                artifactRef: artifactRef
+                paths:
                 - "{}"
                 - "{}"
-                langEnv: langEnv
-                copy:
+                dockerfile:
+                  image: image
+                  gid: 0
+                  workdirPath: workdirPath
+                  run:
+                  - run
+                  - run
+                  env:
+                    key: env
+                  path:
+                  - path
+                  - path
+                  uid: 7
+                  filename: filename
+                  workdir: workdir
+                  shell: shell
+                  post_run_copy:
+                  - "{}"
+                  - "{}"
+                  langEnv: langEnv
+                  copy:
+                  - "{}"
+                  - "{}"
+                  username: 7
+                connection: connection
+                lineageRef: lineageRef
+                artifacts:
+                  files:
+                  - "{}"
+                  - "{}"
+                  dirs:
+                  - "{}"
+                  - "{}"
+                  workers: 3
+              - modelRef: modelRef
+                container: "{}"
+                path: path
+                git:
+                  flags:
+                  - flags
+                  - flags
+                  url: url
+                  revision: revision
+                file:
+                  filename: filename
+                  kind: kind
+                  chmod: chmod
+                  content: content
+                tensorboard:
+                  port: 6
+                  plugins: plugins
+                  use_names: true
+                  uuids:
+                  - uuids
+                  - uuids
+                  path_prefix: path_prefix
+                artifactRef: artifactRef
+                paths:
                 - "{}"
                 - "{}"
-                username: 7
-              connection: connection
-              lineageRef: lineageRef
-              artifacts:
-                files:
-                - "{}"
-                - "{}"
-                dirs:
-                - "{}"
-                - "{}"
-                workers: 3
-            - modelRef: modelRef
-              container: "{}"
-              path: path
-              git:
-                flags:
-                - flags
-                - flags
-                url: url
-                revision: revision
-              file:
-                filename: filename
-                kind: kind
-                chmod: chmod
-                content: content
-              tensorboard:
-                port: 6
-                plugins: plugins
-                use_names: true
-                uuids:
-                - uuids
-                - uuids
-                path_prefix: path_prefix
-              artifactRef: artifactRef
-              paths:
-              - "{}"
-              - "{}"
-              dockerfile:
-                image: image
-                gid: 0
-                workdirPath: workdirPath
-                run:
-                - run
-                - run
-                env:
-                  key: env
-                path:
-                - path
-                - path
-                uid: 7
-                filename: filename
-                workdir: workdir
-                shell: shell
-                post_run_copy:
-                - "{}"
-                - "{}"
-                langEnv: langEnv
-                copy:
-                - "{}"
-                - "{}"
-                username: 7
-              connection: connection
-              lineageRef: lineageRef
-              artifacts:
-                files:
-                - "{}"
-                - "{}"
-                dirs:
-                - "{}"
-                - "{}"
-                workers: 3
-            sidecars:
-            - null
-            - null
-            groupName: groupName
-            environment:
-              nodeName: nodeName
-              dnsPolicy: dnsPolicy
-              serviceAccountName: serviceAccountName
-              hostNetwork: true
-              dnsConfig: "{}"
-              imagePullSecrets:
-              - imagePullSecrets
-              - imagePullSecrets
-              priorityClassName: priorityClassName
-              annotations:
-                key: annotations
-              hostAliases:
+                dockerfile:
+                  image: image
+                  gid: 0
+                  workdirPath: workdirPath
+                  run:
+                  - run
+                  - run
+                  env:
+                    key: env
+                  path:
+                  - path
+                  - path
+                  uid: 7
+                  filename: filename
+                  workdir: workdir
+                  shell: shell
+                  post_run_copy:
+                  - "{}"
+                  - "{}"
+                  langEnv: langEnv
+                  copy:
+                  - "{}"
+                  - "{}"
+                  username: 7
+                connection: connection
+                lineageRef: lineageRef
+                artifacts:
+                  files:
+                  - "{}"
+                  - "{}"
+                  dirs:
+                  - "{}"
+                  - "{}"
+                  workers: 3
+              sidecars:
               - null
               - null
-              securityContext: "{}"
-              priority: 3
-              restartPolicy: restartPolicy
-              labels:
-                key: labels
-              nodeSelector:
-                key: nodeSelector
-              tolerations:
+              replicas: 3
+              volumes:
               - null
               - null
-              schedulerName: schedulerName
-              affinity: "{}"
-              hostPID: hostPID
-            minReplicas: 3
-            replicas: 3
-            volumes:
-            - null
-            - null
-            rayStartParams:
-              key: rayStartParams
-            connections:
-            - connections
-            - connections
-          - maxReplicas: 9
-            container: "{}"
-            init:
-            - modelRef: modelRef
-              container: "{}"
-              path: path
-              git:
-                flags:
-                - flags
-                - flags
-                url: url
-                revision: revision
-              file:
-                filename: filename
-                kind: kind
-                chmod: chmod
-                content: content
-              tensorboard:
-                port: 6
-                plugins: plugins
-                use_names: true
-                uuids:
-                - uuids
-                - uuids
-                path_prefix: path_prefix
-              artifactRef: artifactRef
-              paths:
-              - "{}"
-              - "{}"
-              dockerfile:
-                image: image
-                gid: 0
-                workdirPath: workdirPath
-                run:
-                - run
-                - run
-                env:
-                  key: env
-                path:
-                - path
-                - path
-                uid: 7
-                filename: filename
-                workdir: workdir
-                shell: shell
-                post_run_copy:
-                - "{}"
-                - "{}"
-                langEnv: langEnv
-                copy:
-                - "{}"
-                - "{}"
-                username: 7
-              connection: connection
-              lineageRef: lineageRef
-              artifacts:
-                files:
-                - "{}"
-                - "{}"
-                dirs:
-                - "{}"
-                - "{}"
-                workers: 3
-            - modelRef: modelRef
-              container: "{}"
-              path: path
-              git:
-                flags:
-                - flags
-                - flags
-                url: url
-                revision: revision
-              file:
-                filename: filename
-                kind: kind
-                chmod: chmod
-                content: content
-              tensorboard:
-                port: 6
-                plugins: plugins
-                use_names: true
-                uuids:
-                - uuids
-                - uuids
-                path_prefix: path_prefix
-              artifactRef: artifactRef
-              paths:
-              - "{}"
-              - "{}"
-              dockerfile:
-                image: image
-                gid: 0
-                workdirPath: workdirPath
-                run:
-                - run
-                - run
-                env:
-                  key: env
-                path:
-                - path
-                - path
-                uid: 7
-                filename: filename
-                workdir: workdir
-                shell: shell
-                post_run_copy:
-                - "{}"
-                - "{}"
-                langEnv: langEnv
-                copy:
-                - "{}"
-                - "{}"
-                username: 7
-              connection: connection
-              lineageRef: lineageRef
-              artifacts:
-                files:
-                - "{}"
-                - "{}"
-                dirs:
-                - "{}"
-                - "{}"
-                workers: 3
-            sidecars:
-            - null
-            - null
-            groupName: groupName
-            environment:
-              nodeName: nodeName
-              dnsPolicy: dnsPolicy
-              serviceAccountName: serviceAccountName
-              hostNetwork: true
-              dnsConfig: "{}"
-              imagePullSecrets:
-              - imagePullSecrets
-              - imagePullSecrets
-              priorityClassName: priorityClassName
-              annotations:
-                key: annotations
-              hostAliases:
-              - null
-              - null
-              securityContext: "{}"
-              priority: 3
-              restartPolicy: restartPolicy
-              labels:
-                key: labels
-              nodeSelector:
-                key: nodeSelector
-              tolerations:
-              - null
-              - null
-              schedulerName: schedulerName
-              affinity: "{}"
-              hostPID: hostPID
-            minReplicas: 3
-            replicas: 3
-            volumes:
-            - null
-            - null
-            rayStartParams:
-              key: rayStartParams
-            connections:
-            - connections
-            - connections
+              resources:
+                key: ""
+              env:
+                key: env
+              groupName: groupName
+              environment:
+                nodeName: nodeName
+                dnsPolicy: dnsPolicy
+                serviceAccountName: serviceAccountName
+                hostNetwork: true
+                dnsConfig: "{}"
+                imagePullSecrets:
+                - imagePullSecrets
+                - imagePullSecrets
+                priorityClassName: priorityClassName
+                annotations:
+                  key: annotations
+                hostAliases:
+                - null
+                - null
+                securityContext: "{}"
+                priority: 3
+                restartPolicy: restartPolicy
+                labels:
+                  key: labels
+                nodeSelector:
+                  key: nodeSelector
+                tolerations:
+                - null
+                - null
+                schedulerName: schedulerName
+                affinity: "{}"
+                hostPID: hostPID
+              minReplicas: 3
+              rayStartParams:
+                key: rayStartParams
+              cmd: ""
+              connections:
+              - connections
+              - connections
           runtimeEnv: "{}"
         job:
           container: "{}"
@@ -46597,6 +46428,11 @@ components:
           volumes:
           - null
           - null
+          resources:
+            key: ""
+          cmd: ""
+          env:
+            key: env
           connections:
           - connections
           - connections
@@ -46762,6 +46598,11 @@ components:
             volumes:
             - null
             - null
+            resources:
+              key: ""
+            cmd: ""
+            env:
+              key: env
             connections:
             - connections
             - connections
@@ -46929,6 +46770,11 @@ components:
             volumes:
             - null
             - null
+            resources:
+              key: ""
+            cmd: ""
+            env:
+              key: env
             connections:
             - connections
             - connections
@@ -47290,6 +47136,11 @@ components:
               volumes:
               - null
               - null
+              resources:
+                key: ""
+              cmd: ""
+              env:
+                key: env
               connections:
               - connections
               - connections
@@ -47454,6 +47305,11 @@ components:
               volumes:
               - null
               - null
+              resources:
+                key: ""
+              cmd: ""
+              env:
+                key: env
               connections:
               - connections
               - connections
@@ -47583,6 +47439,20 @@ components:
             sidecars:
             - null
             - null
+            isExternal: true
+            kind: service
+            replicas: 4
+            volumes:
+            - null
+            - null
+            resources:
+              key: ""
+            ports:
+            - 0
+            - 0
+            env:
+              key: env
+            rewritePath: true
             environment:
               nodeName: nodeName
               dnsPolicy: dnsPolicy
@@ -47611,16 +47481,7 @@ components:
               schedulerName: schedulerName
               affinity: "{}"
               hostPID: hostPID
-            isExternal: true
-            kind: service
-            replicas: 4
-            volumes:
-            - null
-            - null
-            ports:
-            - 0
-            - 0
-            rewritePath: true
+            cmd: ""
             connections:
             - connections
             - connections
@@ -47785,6 +47646,11 @@ components:
               volumes:
               - null
               - null
+              resources:
+                key: ""
+              cmd: ""
+              env:
+                key: env
               connections:
               - connections
               - connections
@@ -47947,6 +47813,11 @@ components:
               volumes:
               - null
               - null
+              resources:
+                key: ""
+              cmd: ""
+              env:
+                key: env
               connections:
               - connections
               - connections
@@ -48108,6 +47979,11 @@ components:
               volumes:
               - null
               - null
+              resources:
+                key: ""
+              cmd: ""
+              env:
+                key: env
               connections:
               - connections
               - connections
@@ -48276,6 +48152,11 @@ components:
               volumes:
               - null
               - null
+              resources:
+                key: ""
+              cmd: ""
+              env:
+                key: env
               connections:
               - connections
               - connections
@@ -51931,6 +51812,11 @@ components:
               volumes:
               - null
               - null
+              resources:
+                key: ""
+              cmd: ""
+              env:
+                key: env
               connections:
               - connections
               - connections
@@ -52098,6 +51984,11 @@ components:
               volumes:
               - null
               - null
+              resources:
+                key: ""
+              cmd: ""
+              env:
+                key: env
               connections:
               - connections
               - connections
@@ -52230,6 +52121,14 @@ components:
               sidecars:
               - null
               - null
+              replicas: 3
+              volumes:
+              - null
+              - null
+              resources:
+                key: ""
+              env:
+                key: env
               groupName: groupName
               environment:
                 nodeName: nodeName
@@ -52260,12 +52159,9 @@ components:
                 affinity: "{}"
                 hostPID: hostPID
               minReplicas: 3
-              replicas: 3
-              volumes:
-              - null
-              - null
               rayStartParams:
                 key: rayStartParams
+              cmd: ""
               connections:
               - connections
               - connections
@@ -52279,336 +52175,177 @@ components:
             entrypoint: entrypoint
             enableInTreeAutoscaling: true
             workers:
-            - maxReplicas: 9
-              container: "{}"
-              init:
-              - modelRef: modelRef
+              key:
+                maxReplicas: 9
                 container: "{}"
-                path: path
-                git:
-                  flags:
-                  - flags
-                  - flags
-                  url: url
-                  revision: revision
-                file:
-                  filename: filename
-                  kind: kind
-                  chmod: chmod
-                  content: content
-                tensorboard:
-                  port: 6
-                  plugins: plugins
-                  use_names: true
-                  uuids:
-                  - uuids
-                  - uuids
-                  path_prefix: path_prefix
-                artifactRef: artifactRef
-                paths:
-                - "{}"
-                - "{}"
-                dockerfile:
-                  image: image
-                  gid: 0
-                  workdirPath: workdirPath
-                  run:
-                  - run
-                  - run
-                  env:
-                    key: env
-                  path:
-                  - path
-                  - path
-                  uid: 7
-                  filename: filename
-                  workdir: workdir
-                  shell: shell
-                  post_run_copy:
+                init:
+                - modelRef: modelRef
+                  container: "{}"
+                  path: path
+                  git:
+                    flags:
+                    - flags
+                    - flags
+                    url: url
+                    revision: revision
+                  file:
+                    filename: filename
+                    kind: kind
+                    chmod: chmod
+                    content: content
+                  tensorboard:
+                    port: 6
+                    plugins: plugins
+                    use_names: true
+                    uuids:
+                    - uuids
+                    - uuids
+                    path_prefix: path_prefix
+                  artifactRef: artifactRef
+                  paths:
                   - "{}"
                   - "{}"
-                  langEnv: langEnv
-                  copy:
+                  dockerfile:
+                    image: image
+                    gid: 0
+                    workdirPath: workdirPath
+                    run:
+                    - run
+                    - run
+                    env:
+                      key: env
+                    path:
+                    - path
+                    - path
+                    uid: 7
+                    filename: filename
+                    workdir: workdir
+                    shell: shell
+                    post_run_copy:
+                    - "{}"
+                    - "{}"
+                    langEnv: langEnv
+                    copy:
+                    - "{}"
+                    - "{}"
+                    username: 7
+                  connection: connection
+                  lineageRef: lineageRef
+                  artifacts:
+                    files:
+                    - "{}"
+                    - "{}"
+                    dirs:
+                    - "{}"
+                    - "{}"
+                    workers: 3
+                - modelRef: modelRef
+                  container: "{}"
+                  path: path
+                  git:
+                    flags:
+                    - flags
+                    - flags
+                    url: url
+                    revision: revision
+                  file:
+                    filename: filename
+                    kind: kind
+                    chmod: chmod
+                    content: content
+                  tensorboard:
+                    port: 6
+                    plugins: plugins
+                    use_names: true
+                    uuids:
+                    - uuids
+                    - uuids
+                    path_prefix: path_prefix
+                  artifactRef: artifactRef
+                  paths:
                   - "{}"
                   - "{}"
-                  username: 7
-                connection: connection
-                lineageRef: lineageRef
-                artifacts:
-                  files:
-                  - "{}"
-                  - "{}"
-                  dirs:
-                  - "{}"
-                  - "{}"
-                  workers: 3
-              - modelRef: modelRef
-                container: "{}"
-                path: path
-                git:
-                  flags:
-                  - flags
-                  - flags
-                  url: url
-                  revision: revision
-                file:
-                  filename: filename
-                  kind: kind
-                  chmod: chmod
-                  content: content
-                tensorboard:
-                  port: 6
-                  plugins: plugins
-                  use_names: true
-                  uuids:
-                  - uuids
-                  - uuids
-                  path_prefix: path_prefix
-                artifactRef: artifactRef
-                paths:
-                - "{}"
-                - "{}"
-                dockerfile:
-                  image: image
-                  gid: 0
-                  workdirPath: workdirPath
-                  run:
-                  - run
-                  - run
-                  env:
-                    key: env
-                  path:
-                  - path
-                  - path
-                  uid: 7
-                  filename: filename
-                  workdir: workdir
-                  shell: shell
-                  post_run_copy:
-                  - "{}"
-                  - "{}"
-                  langEnv: langEnv
-                  copy:
-                  - "{}"
-                  - "{}"
-                  username: 7
-                connection: connection
-                lineageRef: lineageRef
-                artifacts:
-                  files:
-                  - "{}"
-                  - "{}"
-                  dirs:
-                  - "{}"
-                  - "{}"
-                  workers: 3
-              sidecars:
-              - null
-              - null
-              groupName: groupName
-              environment:
-                nodeName: nodeName
-                dnsPolicy: dnsPolicy
-                serviceAccountName: serviceAccountName
-                hostNetwork: true
-                dnsConfig: "{}"
-                imagePullSecrets:
-                - imagePullSecrets
-                - imagePullSecrets
-                priorityClassName: priorityClassName
-                annotations:
-                  key: annotations
-                hostAliases:
+                  dockerfile:
+                    image: image
+                    gid: 0
+                    workdirPath: workdirPath
+                    run:
+                    - run
+                    - run
+                    env:
+                      key: env
+                    path:
+                    - path
+                    - path
+                    uid: 7
+                    filename: filename
+                    workdir: workdir
+                    shell: shell
+                    post_run_copy:
+                    - "{}"
+                    - "{}"
+                    langEnv: langEnv
+                    copy:
+                    - "{}"
+                    - "{}"
+                    username: 7
+                  connection: connection
+                  lineageRef: lineageRef
+                  artifacts:
+                    files:
+                    - "{}"
+                    - "{}"
+                    dirs:
+                    - "{}"
+                    - "{}"
+                    workers: 3
+                sidecars:
                 - null
                 - null
-                securityContext: "{}"
-                priority: 3
-                restartPolicy: restartPolicy
-                labels:
-                  key: labels
-                nodeSelector:
-                  key: nodeSelector
-                tolerations:
+                replicas: 3
+                volumes:
                 - null
                 - null
-                schedulerName: schedulerName
-                affinity: "{}"
-                hostPID: hostPID
-              minReplicas: 3
-              replicas: 3
-              volumes:
-              - null
-              - null
-              rayStartParams:
-                key: rayStartParams
-              connections:
-              - connections
-              - connections
-            - maxReplicas: 9
-              container: "{}"
-              init:
-              - modelRef: modelRef
-                container: "{}"
-                path: path
-                git:
-                  flags:
-                  - flags
-                  - flags
-                  url: url
-                  revision: revision
-                file:
-                  filename: filename
-                  kind: kind
-                  chmod: chmod
-                  content: content
-                tensorboard:
-                  port: 6
-                  plugins: plugins
-                  use_names: true
-                  uuids:
-                  - uuids
-                  - uuids
-                  path_prefix: path_prefix
-                artifactRef: artifactRef
-                paths:
-                - "{}"
-                - "{}"
-                dockerfile:
-                  image: image
-                  gid: 0
-                  workdirPath: workdirPath
-                  run:
-                  - run
-                  - run
-                  env:
-                    key: env
-                  path:
-                  - path
-                  - path
-                  uid: 7
-                  filename: filename
-                  workdir: workdir
-                  shell: shell
-                  post_run_copy:
-                  - "{}"
-                  - "{}"
-                  langEnv: langEnv
-                  copy:
-                  - "{}"
-                  - "{}"
-                  username: 7
-                connection: connection
-                lineageRef: lineageRef
-                artifacts:
-                  files:
-                  - "{}"
-                  - "{}"
-                  dirs:
-                  - "{}"
-                  - "{}"
-                  workers: 3
-              - modelRef: modelRef
-                container: "{}"
-                path: path
-                git:
-                  flags:
-                  - flags
-                  - flags
-                  url: url
-                  revision: revision
-                file:
-                  filename: filename
-                  kind: kind
-                  chmod: chmod
-                  content: content
-                tensorboard:
-                  port: 6
-                  plugins: plugins
-                  use_names: true
-                  uuids:
-                  - uuids
-                  - uuids
-                  path_prefix: path_prefix
-                artifactRef: artifactRef
-                paths:
-                - "{}"
-                - "{}"
-                dockerfile:
-                  image: image
-                  gid: 0
-                  workdirPath: workdirPath
-                  run:
-                  - run
-                  - run
-                  env:
-                    key: env
-                  path:
-                  - path
-                  - path
-                  uid: 7
-                  filename: filename
-                  workdir: workdir
-                  shell: shell
-                  post_run_copy:
-                  - "{}"
-                  - "{}"
-                  langEnv: langEnv
-                  copy:
-                  - "{}"
-                  - "{}"
-                  username: 7
-                connection: connection
-                lineageRef: lineageRef
-                artifacts:
-                  files:
-                  - "{}"
-                  - "{}"
-                  dirs:
-                  - "{}"
-                  - "{}"
-                  workers: 3
-              sidecars:
-              - null
-              - null
-              groupName: groupName
-              environment:
-                nodeName: nodeName
-                dnsPolicy: dnsPolicy
-                serviceAccountName: serviceAccountName
-                hostNetwork: true
-                dnsConfig: "{}"
-                imagePullSecrets:
-                - imagePullSecrets
-                - imagePullSecrets
-                priorityClassName: priorityClassName
-                annotations:
-                  key: annotations
-                hostAliases:
-                - null
-                - null
-                securityContext: "{}"
-                priority: 3
-                restartPolicy: restartPolicy
-                labels:
-                  key: labels
-                nodeSelector:
-                  key: nodeSelector
-                tolerations:
-                - null
-                - null
-                schedulerName: schedulerName
-                affinity: "{}"
-                hostPID: hostPID
-              minReplicas: 3
-              replicas: 3
-              volumes:
-              - null
-              - null
-              rayStartParams:
-                key: rayStartParams
-              connections:
-              - connections
-              - connections
+                resources:
+                  key: ""
+                env:
+                  key: env
+                groupName: groupName
+                environment:
+                  nodeName: nodeName
+                  dnsPolicy: dnsPolicy
+                  serviceAccountName: serviceAccountName
+                  hostNetwork: true
+                  dnsConfig: "{}"
+                  imagePullSecrets:
+                  - imagePullSecrets
+                  - imagePullSecrets
+                  priorityClassName: priorityClassName
+                  annotations:
+                    key: annotations
+                  hostAliases:
+                  - null
+                  - null
+                  securityContext: "{}"
+                  priority: 3
+                  restartPolicy: restartPolicy
+                  labels:
+                    key: labels
+                  nodeSelector:
+                    key: nodeSelector
+                  tolerations:
+                  - null
+                  - null
+                  schedulerName: schedulerName
+                  affinity: "{}"
+                  hostPID: hostPID
+                minReplicas: 3
+                rayStartParams:
+                  key: rayStartParams
+                cmd: ""
+                connections:
+                - connections
+                - connections
             runtimeEnv: "{}"
           job:
             container: "{}"
@@ -52768,6 +52505,11 @@ components:
             volumes:
             - null
             - null
+            resources:
+              key: ""
+            cmd: ""
+            env:
+              key: env
             connections:
             - connections
             - connections
@@ -52933,6 +52675,11 @@ components:
               volumes:
               - null
               - null
+              resources:
+                key: ""
+              cmd: ""
+              env:
+                key: env
               connections:
               - connections
               - connections
@@ -53100,6 +52847,11 @@ components:
               volumes:
               - null
               - null
+              resources:
+                key: ""
+              cmd: ""
+              env:
+                key: env
               connections:
               - connections
               - connections
@@ -55602,6 +55354,20 @@ components:
         sidecars:
         - null
         - null
+        isExternal: true
+        kind: service
+        replicas: 4
+        volumes:
+        - null
+        - null
+        resources:
+          key: ""
+        ports:
+        - 0
+        - 0
+        env:
+          key: env
+        rewritePath: true
         environment:
           nodeName: nodeName
           dnsPolicy: dnsPolicy
@@ -55630,16 +55396,7 @@ components:
           schedulerName: schedulerName
           affinity: "{}"
           hostPID: hostPID
-        isExternal: true
-        kind: service
-        replicas: 4
-        volumes:
-        - null
-        - null
-        ports:
-        - 0
-        - 0
-        rewritePath: true
+        cmd: ""
         connections:
         - connections
         - connections
@@ -55693,6 +55450,17 @@ components:
           format: int32
           title: Optional value to provision more than a single replica for the service
           type: integer
+        cmd:
+          title: "Main container shell command, as a string or a list of lines"
+        env:
+          additionalProperties:
+            type: string
+          title: Main container environment variables
+          type: object
+        resources:
+          additionalProperties: {}
+          title: Main container resource quantities or request..limit ranges
+          type: object
       title: Service specification
       type: object
     v1ServiceAccount:
@@ -56146,6 +55914,11 @@ components:
           volumes:
           - null
           - null
+          resources:
+            key: ""
+          cmd: ""
+          env:
+            key: env
           connections:
           - connections
           - connections
@@ -56308,6 +56081,11 @@ components:
           volumes:
           - null
           - null
+          resources:
+            key: ""
+          cmd: ""
+          env:
+            key: env
           connections:
           - connections
           - connections
@@ -56469,6 +56247,11 @@ components:
           volumes:
           - null
           - null
+          resources:
+            key: ""
+          cmd: ""
+          env:
+            key: env
           connections:
           - connections
           - connections
@@ -56637,6 +56420,11 @@ components:
           volumes:
           - null
           - null
+          resources:
+            key: ""
+          cmd: ""
+          env:
+            key: env
           connections:
           - connections
           - connections

@@ -15,6 +15,9 @@ Name | Type | Description | Notes
 **init** | [**List[V1Init]**](V1Init.md) |  | [optional] 
 **sidecars** | **List[object]** |  | [optional] 
 **container** | **object** |  | [optional] 
+**cmd** | **object** |  | [optional] 
+**env** | **Dict[str, str]** |  | [optional] 
+**resources** | **Dict[str, object]** |  | [optional] 
 
 ## Example
 

@@ -36,7 +36,10 @@ class V1DaskReplica(BaseModel):
     init: Optional[conlist(V1Init)] = None
     sidecars: Optional[conlist(Dict[str, Any])] = None
     container: Optional[Dict[str, Any]] = None
-    __properties = ["replicas", "environment", "connections", "volumes", "init", "sidecars", "container"]
+    cmd: Optional[Any] = None
+    env: Optional[Dict[str, StrictStr]] = None
+    resources: Optional[Dict[str, Any]] = None
+    __properties = ["replicas", "environment", "connections", "volumes", "init", "sidecars", "container", "cmd", "env", "resources"]
 
     class Config:
         allow_population_by_field_name = True
@@ -71,6 +74,11 @@ class V1DaskReplica(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['init'] = _items
+        # set to None if cmd (nullable) is None
+        # and __fields_set__ contains the field
+        if self.cmd is None and "cmd" in self.__fields_set__:
+            _dict['cmd'] = None
+
         return _dict
 
     @classmethod
@@ -89,7 +97,10 @@ class V1DaskReplica(BaseModel):
             "volumes": obj.get("volumes"),
             "init": [V1Init.from_dict(_item) for _item in obj.get("init")] if obj.get("init") is not None else None,
             "sidecars": obj.get("sidecars"),
-            "container": obj.get("container")
+            "container": obj.get("container"),
+            "cmd": obj.get("cmd"),
+            "env": obj.get("env"),
+            "resources": obj.get("resources")
         })
         return _obj
 

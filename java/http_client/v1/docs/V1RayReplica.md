@@ -18,6 +18,9 @@
 |**init** | [**List&lt;V1Init&gt;**](V1Init.md) |  |  [optional] |
 |**sidecars** | **List&lt;Object&gt;** |  |  [optional] |
 |**container** | **Object** |  |  [optional] |
+|**cmd** | **Object** |  |  [optional] |
+|**env** | **Map&lt;String, String&gt;** |  |  [optional] |
+|**resources** | **Map&lt;String, Object&gt;** |  |  [optional] |
 
 
 

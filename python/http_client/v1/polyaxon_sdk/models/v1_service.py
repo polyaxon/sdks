@@ -40,7 +40,10 @@ class V1Service(BaseModel):
     rewrite_path: Optional[StrictBool] = Field(None, alias="rewritePath", description="Rewrite path to remove polyaxon base url(i.e. /v1/services/namespace/owner/project/). Default is false, the service shoud handle a base url.")
     is_external: Optional[StrictBool] = Field(None, alias="isExternal", description="Optional flag to signal to Polyaxon that this service should not go through Polyaxon's auth Default is false, the service will be controlled by Polyaxon's auth.")
     replicas: Optional[StrictInt] = None
-    __properties = ["kind", "environment", "connections", "volumes", "init", "sidecars", "container", "ports", "rewritePath", "isExternal", "replicas"]
+    cmd: Optional[Any] = None
+    env: Optional[Dict[str, StrictStr]] = None
+    resources: Optional[Dict[str, Any]] = None
+    __properties = ["kind", "environment", "connections", "volumes", "init", "sidecars", "container", "ports", "rewritePath", "isExternal", "replicas", "cmd", "env", "resources"]
 
     class Config:
         allow_population_by_field_name = True
@@ -75,6 +78,11 @@ class V1Service(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['init'] = _items
+        # set to None if cmd (nullable) is None
+        # and __fields_set__ contains the field
+        if self.cmd is None and "cmd" in self.__fields_set__:
+            _dict['cmd'] = None
+
         return _dict
 
     @classmethod
@@ -97,7 +105,10 @@ class V1Service(BaseModel):
             "ports": obj.get("ports"),
             "rewrite_path": obj.get("rewritePath"),
             "is_external": obj.get("isExternal"),
-            "replicas": obj.get("replicas")
+            "replicas": obj.get("replicas"),
+            "cmd": obj.get("cmd"),
+            "env": obj.get("env"),
+            "resources": obj.get("resources")
         })
         return _obj
 

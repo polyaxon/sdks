@@ -98,6 +98,24 @@ export interface V1RayReplica {
      * @memberof V1RayReplica
      */
     container?: object;
+    /**
+     * 
+     * @type {any}
+     * @memberof V1RayReplica
+     */
+    cmd?: any | null;
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof V1RayReplica
+     */
+    env?: { [key: string]: string; };
+    /**
+     * 
+     * @type {{ [key: string]: any; }}
+     * @memberof V1RayReplica
+     */
+    resources?: { [key: string]: any; };
 }
 
 /**
@@ -130,6 +148,9 @@ export function V1RayReplicaFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'init': !exists(json, 'init') ? undefined : ((json['init'] as Array<any>).map(V1InitFromJSON)),
         'sidecars': !exists(json, 'sidecars') ? undefined : json['sidecars'],
         'container': !exists(json, 'container') ? undefined : json['container'],
+        'cmd': !exists(json, 'cmd') ? undefined : json['cmd'],
+        'env': !exists(json, 'env') ? undefined : json['env'],
+        'resources': !exists(json, 'resources') ? undefined : json['resources'],
     };
 }
 
@@ -153,6 +174,9 @@ export function V1RayReplicaToJSON(value?: V1RayReplica | null): any {
         'init': value.init === undefined ? undefined : ((value.init as Array<any>).map(V1InitToJSON)),
         'sidecars': value.sidecars,
         'container': value.container,
+        'cmd': value.cmd,
+        'env': value.env,
+        'resources': value.resources,
     };
 }
 

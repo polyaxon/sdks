@@ -70,6 +70,15 @@ class V1DaskReplica {
             if (data.hasOwnProperty('container')) {
                 obj['container'] = ApiClient.convertToType(data['container'], Object);
             }
+            if (data.hasOwnProperty('cmd')) {
+                obj['cmd'] = ApiClient.convertToType(data['cmd'], Object);
+            }
+            if (data.hasOwnProperty('env')) {
+                obj['env'] = ApiClient.convertToType(data['env'], {'String': 'String'});
+            }
+            if (data.hasOwnProperty('resources')) {
+                obj['resources'] = ApiClient.convertToType(data['resources'], {'String': Object});
+            }
         }
         return obj;
     }
@@ -149,6 +158,21 @@ V1DaskReplica.prototype['sidecars'] = undefined;
  * @member {Object} container
  */
 V1DaskReplica.prototype['container'] = undefined;
+
+/**
+ * @member {Object} cmd
+ */
+V1DaskReplica.prototype['cmd'] = undefined;
+
+/**
+ * @member {Object.<String, String>} env
+ */
+V1DaskReplica.prototype['env'] = undefined;
+
+/**
+ * @member {Object.<String, Object>} resources
+ */
+V1DaskReplica.prototype['resources'] = undefined;
 
 
 

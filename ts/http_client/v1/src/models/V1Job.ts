@@ -74,6 +74,24 @@ export interface V1Job {
      * @memberof V1Job
      */
     container?: object;
+    /**
+     * 
+     * @type {any}
+     * @memberof V1Job
+     */
+    cmd?: any | null;
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof V1Job
+     */
+    env?: { [key: string]: string; };
+    /**
+     * 
+     * @type {{ [key: string]: any; }}
+     * @memberof V1Job
+     */
+    resources?: { [key: string]: any; };
 }
 
 /**
@@ -102,6 +120,9 @@ export function V1JobFromJSONTyped(json: any, ignoreDiscriminator: boolean): V1J
         'init': !exists(json, 'init') ? undefined : ((json['init'] as Array<any>).map(V1InitFromJSON)),
         'sidecars': !exists(json, 'sidecars') ? undefined : json['sidecars'],
         'container': !exists(json, 'container') ? undefined : json['container'],
+        'cmd': !exists(json, 'cmd') ? undefined : json['cmd'],
+        'env': !exists(json, 'env') ? undefined : json['env'],
+        'resources': !exists(json, 'resources') ? undefined : json['resources'],
     };
 }
 
@@ -121,6 +142,9 @@ export function V1JobToJSON(value?: V1Job | null): any {
         'init': value.init === undefined ? undefined : ((value.init as Array<any>).map(V1InitToJSON)),
         'sidecars': value.sidecars,
         'container': value.container,
+        'cmd': value.cmd,
+        'env': value.env,
+        'resources': value.resources,
     };
 }
 

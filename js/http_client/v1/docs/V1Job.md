@@ -11,5 +11,8 @@ Name | Type | Description | Notes
 **init** | [**[V1Init]**](V1Init.md) |  | [optional] 
 **sidecars** | **[Object]** |  | [optional] 
 **container** | **Object** |  | [optional] 
+**cmd** | **Object** |  | [optional] 
+**env** | **{String: String}** |  | [optional] 
+**resources** | **{String: Object}** |  | [optional] 
 
 

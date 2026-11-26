@@ -21,9 +21,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import org.openapitools.client.model.V1RayAutoscalerOptions;
 import org.openapitools.client.model.V1RayReplica;
@@ -80,7 +78,7 @@ public class V1RayCluster {
 
   public static final String SERIALIZED_NAME_WORKERS = "workers";
   @SerializedName(SERIALIZED_NAME_WORKERS)
-  private List<V1RayReplica> workers;
+  private Map<String, V1RayReplica> workers = new HashMap<>();
 
   public static final String SERIALIZED_NAME_ENABLE_IN_TREE_AUTOSCALING = "enableInTreeAutoscaling";
   @SerializedName(SERIALIZED_NAME_ENABLE_IN_TREE_AUTOSCALING)
@@ -233,17 +231,17 @@ public class V1RayCluster {
   }
 
 
-  public V1RayCluster workers(List<V1RayReplica> workers) {
+  public V1RayCluster workers(Map<String, V1RayReplica> workers) {
     
     this.workers = workers;
     return this;
   }
 
-  public V1RayCluster addWorkersItem(V1RayReplica workersItem) {
+  public V1RayCluster putWorkersItem(String key, V1RayReplica workersItem) {
     if (this.workers == null) {
-      this.workers = new ArrayList<>();
+      this.workers = new HashMap<>();
     }
-    this.workers.add(workersItem);
+    this.workers.put(key, workersItem);
     return this;
   }
 
@@ -253,12 +251,12 @@ public class V1RayCluster {
   **/
   @javax.annotation.Nullable
 
-  public List<V1RayReplica> getWorkers() {
+  public Map<String, V1RayReplica> getWorkers() {
     return workers;
   }
 
 
-  public void setWorkers(List<V1RayReplica> workers) {
+  public void setWorkers(Map<String, V1RayReplica> workers) {
     this.workers = workers;
   }
 
@@ -414,20 +412,6 @@ public class V1RayCluster {
       // validate the optional field `head`
       if (jsonObj.get("head") != null && !jsonObj.get("head").isJsonNull()) {
         V1RayReplica.validateJsonObject(jsonObj.getAsJsonObject("head"));
-      }
-      if (jsonObj.get("workers") != null && !jsonObj.get("workers").isJsonNull()) {
-        JsonArray jsonArrayworkers = jsonObj.getAsJsonArray("workers");
-        if (jsonArrayworkers != null) {
-          // ensure the json data is an array
-          if (!jsonObj.get("workers").isJsonArray()) {
-            throw new IllegalArgumentException(String.format("Expected the field `workers` to be an array in the JSON string but got `%s`", jsonObj.get("workers").toString()));
-          }
-
-          // validate the optional field `workers` (array)
-          for (int i = 0; i < jsonArrayworkers.size(); i++) {
-            V1RayReplica.validateJsonObject(jsonArrayworkers.get(i).getAsJsonObject());
-          };
-        }
       }
       // validate the optional field `autoscalerOptions`
       if (jsonObj.get("autoscalerOptions") != null && !jsonObj.get("autoscalerOptions").isJsonNull()) {

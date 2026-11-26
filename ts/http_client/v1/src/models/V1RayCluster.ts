@@ -70,10 +70,10 @@ export interface V1RayCluster {
     head?: V1RayReplica;
     /**
      * 
-     * @type {Array<V1RayReplica>}
+     * @type {{ [key: string]: V1RayReplica; }}
      * @memberof V1RayCluster
      */
-    workers?: Array<V1RayReplica>;
+    workers?: { [key: string]: V1RayReplica; };
     /**
      * 
      * @type {boolean}
@@ -113,7 +113,7 @@ export function V1RayClusterFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'metadata': !exists(json, 'metadata') ? undefined : json['metadata'],
         'rayVersion': !exists(json, 'rayVersion') ? undefined : json['rayVersion'],
         'head': !exists(json, 'head') ? undefined : V1RayReplicaFromJSON(json['head']),
-        'workers': !exists(json, 'workers') ? undefined : ((json['workers'] as Array<any>).map(V1RayReplicaFromJSON)),
+        'workers': !exists(json, 'workers') ? undefined : (mapValues(json['workers'], V1RayReplicaFromJSON)),
         'enableInTreeAutoscaling': !exists(json, 'enableInTreeAutoscaling') ? undefined : json['enableInTreeAutoscaling'],
         'autoscalerOptions': !exists(json, 'autoscalerOptions') ? undefined : V1RayAutoscalerOptionsFromJSON(json['autoscalerOptions']),
     };
@@ -134,7 +134,7 @@ export function V1RayClusterToJSON(value?: V1RayCluster | null): any {
         'metadata': value.metadata,
         'rayVersion': value.rayVersion,
         'head': V1RayReplicaToJSON(value.head),
-        'workers': value.workers === undefined ? undefined : ((value.workers as Array<any>).map(V1RayReplicaToJSON)),
+        'workers': value.workers === undefined ? undefined : (mapValues(value.workers, V1RayReplicaToJSON)),
         'enableInTreeAutoscaling': value.enableInTreeAutoscaling,
         'autoscalerOptions': V1RayAutoscalerOptionsToJSON(value.autoscalerOptions),
     };

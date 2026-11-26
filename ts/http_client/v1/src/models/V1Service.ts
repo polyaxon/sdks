@@ -100,6 +100,24 @@ export interface V1Service {
      * @memberof V1Service
      */
     replicas?: number;
+    /**
+     * 
+     * @type {any}
+     * @memberof V1Service
+     */
+    cmd?: any | null;
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof V1Service
+     */
+    env?: { [key: string]: string; };
+    /**
+     * 
+     * @type {{ [key: string]: any; }}
+     * @memberof V1Service
+     */
+    resources?: { [key: string]: any; };
 }
 
 /**
@@ -132,6 +150,9 @@ export function V1ServiceFromJSONTyped(json: any, ignoreDiscriminator: boolean):
         'rewritePath': !exists(json, 'rewritePath') ? undefined : json['rewritePath'],
         'isExternal': !exists(json, 'isExternal') ? undefined : json['isExternal'],
         'replicas': !exists(json, 'replicas') ? undefined : json['replicas'],
+        'cmd': !exists(json, 'cmd') ? undefined : json['cmd'],
+        'env': !exists(json, 'env') ? undefined : json['env'],
+        'resources': !exists(json, 'resources') ? undefined : json['resources'],
     };
 }
 
@@ -155,6 +176,9 @@ export function V1ServiceToJSON(value?: V1Service | null): any {
         'rewritePath': value.rewritePath,
         'isExternal': value.isExternal,
         'replicas': value.replicas,
+        'cmd': value.cmd,
+        'env': value.env,
+        'resources': value.resources,
     };
 }
 

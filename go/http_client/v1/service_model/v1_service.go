@@ -20,11 +20,17 @@ import (
 // swagger:model v1Service
 type V1Service struct {
 
+	// Main container shell command, as a string or a list of lines
+	Cmd any `json:"cmd,omitempty"`
+
 	// Optional connections section
 	Connections []string `json:"connections"`
 
 	// Optional container to notification
 	Container V1Container `json:"container,omitempty"`
+
+	// Main container environment variables
+	Env map[string]string `json:"env,omitempty"`
 
 	// Optional environment section
 	Environment *V1Environment `json:"environment,omitempty"`
@@ -44,6 +50,9 @@ type V1Service struct {
 
 	// Optional value to provision more than a single replica for the service
 	Replicas int32 `json:"replicas,omitempty"`
+
+	// Main container resource quantities or request..limit ranges
+	Resources map[string]any `json:"resources,omitempty"`
 
 	// Rewrite path to remove polyaxon base url(i.e. /v1/services/namespace/owner/project/).
 	// Default is false, the service shoud handle a base url.

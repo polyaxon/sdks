@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Map;
 import org.openapitools.client.model.V1Environment;
 import org.openapitools.client.model.V1Init;
+import org.openapitools.jackson.nullable.JsonNullable;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -129,6 +130,30 @@ public class V1RayReplicaTest {
     @Test
     public void containerTest() {
         // TODO: test container
+    }
+
+    /**
+     * Test the property 'cmd'
+     */
+    @Test
+    public void cmdTest() {
+        // TODO: test cmd
+    }
+
+    /**
+     * Test the property 'env'
+     */
+    @Test
+    public void envTest() {
+        // TODO: test env
+    }
+
+    /**
+     * Test the property 'resources'
+     */
+    @Test
+    public void resourcesTest() {
+        // TODO: test resources
     }
 
 }

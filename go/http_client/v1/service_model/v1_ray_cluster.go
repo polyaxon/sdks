@@ -8,11 +8,11 @@ package service_model
 import (
 	"context"
 	stderrors "errors"
-	"strconv"
 
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag"
+	"github.com/go-openapi/validate"
 )
 
 // V1RayCluster Ray specification
@@ -44,8 +44,8 @@ type V1RayCluster struct {
 	// Optional run environment section to install pip packages or expose env vars
 	RuntimeEnv any `json:"runtimeEnv,omitempty"`
 
-	// Ray workers group section
-	Workers []*V1RayReplica `json:"workers"`
+	// Ray worker groups keyed by name
+	Workers map[string]V1RayReplica `json:"workers,omitempty"`
 }
 
 // Validate validates this v1 ray cluster
@@ -121,20 +121,20 @@ func (m *V1RayCluster) validateWorkers(formats strfmt.Registry) error {
 		return nil
 	}
 
-	for i := 0; i < len(m.Workers); i++ {
-		if swag.IsZero(m.Workers[i]) { // not required
-			continue
-		}
+	for k := range m.Workers {
 
-		if m.Workers[i] != nil {
-			if err := m.Workers[i].Validate(formats); err != nil {
+		if err := validate.Required("workers"+"."+k, "body", m.Workers[k]); err != nil {
+			return err
+		}
+		if val, ok := m.Workers[k]; ok {
+			if err := val.Validate(formats); err != nil {
 				ve := new(errors.Validation)
 				if stderrors.As(err, &ve) {
-					return ve.ValidateName("workers" + "." + strconv.Itoa(i))
+					return ve.ValidateName("workers" + "." + k)
 				}
 				ce := new(errors.CompositeError)
 				if stderrors.As(err, &ce) {
-					return ce.ValidateName("workers" + "." + strconv.Itoa(i))
+					return ce.ValidateName("workers" + "." + k)
 				}
 
 				return err
@@ -220,24 +220,10 @@ func (m *V1RayCluster) contextValidateHead(ctx context.Context, formats strfmt.R
 
 func (m *V1RayCluster) contextValidateWorkers(ctx context.Context, formats strfmt.Registry) error {
 
-	for i := 0; i < len(m.Workers); i++ {
+	for k := range m.Workers {
 
-		if m.Workers[i] != nil {
-
-			if swag.IsZero(m.Workers[i]) { // not required
-				return nil
-			}
-
-			if err := m.Workers[i].ContextValidate(ctx, formats); err != nil {
-				ve := new(errors.Validation)
-				if stderrors.As(err, &ve) {
-					return ve.ValidateName("workers" + "." + strconv.Itoa(i))
-				}
-				ce := new(errors.CompositeError)
-				if stderrors.As(err, &ce) {
-					return ce.ValidateName("workers" + "." + strconv.Itoa(i))
-				}
-
+		if val, ok := m.Workers[k]; ok {
+			if err := val.ContextValidate(ctx, formats); err != nil {
 				return err
 			}
 		}

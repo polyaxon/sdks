@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Map;
 import org.openapitools.client.model.V1Environment;
 import org.openapitools.client.model.V1Init;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -97,6 +98,18 @@ public class V1RayReplica {
   public static final String SERIALIZED_NAME_CONTAINER = "container";
   @SerializedName(SERIALIZED_NAME_CONTAINER)
   private Object container;
+
+  public static final String SERIALIZED_NAME_CMD = "cmd";
+  @SerializedName(SERIALIZED_NAME_CMD)
+  private Object cmd = null;
+
+  public static final String SERIALIZED_NAME_ENV = "env";
+  @SerializedName(SERIALIZED_NAME_ENV)
+  private Map<String, String> env = new HashMap<>();
+
+  public static final String SERIALIZED_NAME_RESOURCES = "resources";
+  @SerializedName(SERIALIZED_NAME_RESOURCES)
+  private Map<String, Object> resources = new HashMap<>();
 
   public V1RayReplica() {
   }
@@ -383,6 +396,88 @@ public class V1RayReplica {
   }
 
 
+  public V1RayReplica cmd(Object cmd) {
+    
+    this.cmd = cmd;
+    return this;
+  }
+
+   /**
+   * Get cmd
+   * @return cmd
+  **/
+  @javax.annotation.Nullable
+
+  public Object getCmd() {
+    return cmd;
+  }
+
+
+  public void setCmd(Object cmd) {
+    this.cmd = cmd;
+  }
+
+
+  public V1RayReplica env(Map<String, String> env) {
+    
+    this.env = env;
+    return this;
+  }
+
+  public V1RayReplica putEnvItem(String key, String envItem) {
+    if (this.env == null) {
+      this.env = new HashMap<>();
+    }
+    this.env.put(key, envItem);
+    return this;
+  }
+
+   /**
+   * Get env
+   * @return env
+  **/
+  @javax.annotation.Nullable
+
+  public Map<String, String> getEnv() {
+    return env;
+  }
+
+
+  public void setEnv(Map<String, String> env) {
+    this.env = env;
+  }
+
+
+  public V1RayReplica resources(Map<String, Object> resources) {
+    
+    this.resources = resources;
+    return this;
+  }
+
+  public V1RayReplica putResourcesItem(String key, Object resourcesItem) {
+    if (this.resources == null) {
+      this.resources = new HashMap<>();
+    }
+    this.resources.put(key, resourcesItem);
+    return this;
+  }
+
+   /**
+   * Get resources
+   * @return resources
+  **/
+  @javax.annotation.Nullable
+
+  public Map<String, Object> getResources() {
+    return resources;
+  }
+
+
+  public void setResources(Map<String, Object> resources) {
+    this.resources = resources;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -403,12 +498,26 @@ public class V1RayReplica {
         Objects.equals(this.volumes, v1RayReplica.volumes) &&
         Objects.equals(this.init, v1RayReplica.init) &&
         Objects.equals(this.sidecars, v1RayReplica.sidecars) &&
-        Objects.equals(this.container, v1RayReplica.container);
+        Objects.equals(this.container, v1RayReplica.container) &&
+        Objects.equals(this.cmd, v1RayReplica.cmd) &&
+        Objects.equals(this.env, v1RayReplica.env) &&
+        Objects.equals(this.resources, v1RayReplica.resources);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(replicas, minReplicas, maxReplicas, groupName, rayStartParams, environment, connections, volumes, init, sidecars, container);
+    return Objects.hash(replicas, minReplicas, maxReplicas, groupName, rayStartParams, environment, connections, volumes, init, sidecars, container, cmd, env, resources);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -426,6 +535,9 @@ public class V1RayReplica {
     sb.append("    init: ").append(toIndentedString(init)).append("\n");
     sb.append("    sidecars: ").append(toIndentedString(sidecars)).append("\n");
     sb.append("    container: ").append(toIndentedString(container)).append("\n");
+    sb.append("    cmd: ").append(toIndentedString(cmd)).append("\n");
+    sb.append("    env: ").append(toIndentedString(env)).append("\n");
+    sb.append("    resources: ").append(toIndentedString(resources)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -459,6 +571,9 @@ public class V1RayReplica {
     openapiFields.add("init");
     openapiFields.add("sidecars");
     openapiFields.add("container");
+    openapiFields.add("cmd");
+    openapiFields.add("env");
+    openapiFields.add("resources");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

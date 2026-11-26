@@ -120,6 +120,24 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property cmd (base name: "cmd")', function() {
+      // uncomment below and update the code to test the property cmd
+      //var instance = new PolyaxonSdk.V1Service();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property env (base name: "env")', function() {
+      // uncomment below and update the code to test the property env
+      //var instance = new PolyaxonSdk.V1Service();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property resources (base name: "resources")', function() {
+      // uncomment below and update the code to test the property resources
+      //var instance = new PolyaxonSdk.V1Service();
+      //expect(instance).to.be();
+    });
+
   });
 
 }));

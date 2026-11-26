@@ -20,8 +20,8 @@ import re  # noqa: F401
 import json
 
 
-from typing import Any, Dict, List, Optional
-from pydantic import BaseModel, Field, StrictBool, StrictStr, conlist
+from typing import Any, Dict, Optional
+from pydantic import BaseModel, Field, StrictBool, StrictStr
 from polyaxon_sdk.models.v1_ray_autoscaler_options import V1RayAutoscalerOptions
 from polyaxon_sdk.models.v1_ray_replica import V1RayReplica
 
@@ -35,7 +35,7 @@ class V1RayCluster(BaseModel):
     metadata: Optional[Dict[str, StrictStr]] = None
     ray_version: Optional[StrictStr] = Field(None, alias="rayVersion")
     head: Optional[V1RayReplica] = None
-    workers: Optional[conlist(V1RayReplica)] = None
+    workers: Optional[Dict[str, V1RayReplica]] = None
     enable_in_tree_autoscaling: Optional[StrictBool] = Field(None, alias="enableInTreeAutoscaling")
     autoscaler_options: Optional[V1RayAutoscalerOptions] = Field(None, alias="autoscalerOptions")
     __properties = ["kind", "entrypoint", "runtimeEnv", "metadata", "rayVersion", "head", "workers", "enableInTreeAutoscaling", "autoscalerOptions"]
@@ -66,13 +66,13 @@ class V1RayCluster(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of head
         if self.head:
             _dict['head'] = self.head.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of each item in workers (list)
-        _items = []
+        # override the default output from pydantic by calling `to_dict()` of each value in workers (dict)
+        _field_dict = {}
         if self.workers:
-            for _item in self.workers:
-                if _item:
-                    _items.append(_item.to_dict())
-            _dict['workers'] = _items
+            for _key in self.workers:
+                if self.workers[_key]:
+                    _field_dict[_key] = self.workers[_key].to_dict()
+            _dict['workers'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of autoscaler_options
         if self.autoscaler_options:
             _dict['autoscalerOptions'] = self.autoscaler_options.to_dict()
@@ -94,7 +94,7 @@ class V1RayCluster(BaseModel):
             "metadata": obj.get("metadata"),
             "ray_version": obj.get("rayVersion"),
             "head": V1RayReplica.from_dict(obj.get("head")) if obj.get("head") is not None else None,
-            "workers": [V1RayReplica.from_dict(_item) for _item in obj.get("workers")] if obj.get("workers") is not None else None,
+            "workers": dict((_k, V1RayReplica.from_dict(_v)) for _k, _v in obj.get("workers").items()) if obj.get("workers") is not None else None,
             "enable_in_tree_autoscaling": obj.get("enableInTreeAutoscaling"),
             "autoscaler_options": V1RayAutoscalerOptions.from_dict(obj.get("autoscalerOptions")) if obj.get("autoscalerOptions") is not None else None
         })
