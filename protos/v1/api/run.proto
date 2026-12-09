@@ -222,6 +222,9 @@ message OperationBody {
 
     // Meta
     google.protobuf.Struct meta_info = 8;
+
+    // Optional, the uuid of the manual pipeline this run belongs to
+    string pipeline = 9;
 }
 
 // Request data to create run
