@@ -102,6 +102,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property pipeline (base name: "pipeline")', function() {
+      // uncomment below and update the code to test the property pipeline
+      //var instance = new PolyaxonSdk.V1OperationBody();
+      //expect(instance).to.be();
+    });
+
   });
 
 }));

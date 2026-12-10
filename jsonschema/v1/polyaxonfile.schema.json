@@ -9534,6 +9534,10 @@
           "$ref": "#/definitions/v1RunPending",
           "title": "Optional, if the run is approved, true by default, this flag should be false if a run requires human validation"
         },
+        "pipeline": {
+          "title": "Optional, the uuid of the manual pipeline this run belongs to",
+          "type": "string"
+        },
         "tags": {
           "items": {
             "type": "string"

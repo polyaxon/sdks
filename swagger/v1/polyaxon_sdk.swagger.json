@@ -26824,6 +26824,10 @@
         "meta_info": {
           "type": "object",
           "title": "Meta"
+        },
+        "pipeline": {
+          "type": "string",
+          "title": "Optional, the uuid of the manual pipeline this run belongs to"
         }
       },
       "title": "Operation creation"

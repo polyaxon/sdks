@@ -40241,6 +40241,10 @@
             "title": "Meta",
             "type": "object",
             "properties": {}
+          },
+          "pipeline": {
+            "title": "Optional, the uuid of the manual pipeline this run belongs to",
+            "type": "string"
           }
         }
       },

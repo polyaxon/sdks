@@ -105,4 +105,12 @@ public class V1OperationBodyTest {
         // TODO: test metaInfo
     }
 
+    /**
+     * Test the property 'pipeline'
+     */
+    @Test
+    public void pipelineTest() {
+        // TODO: test pipeline
+    }
+
 }

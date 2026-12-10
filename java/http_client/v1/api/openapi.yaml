@@ -37743,6 +37743,9 @@ components:
           properties: {}
           title: Meta
           type: object
+        pipeline:
+          title: "Optional, the uuid of the manual pipeline this run belongs to"
+          type: string
       title: Operation creation
       type: object
     v1Optimization:

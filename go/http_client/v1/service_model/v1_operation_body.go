@@ -40,6 +40,9 @@ type V1OperationBody struct {
 	// Optional, if the run is approved, true by default, this flag should be false if a run requires human validation
 	Pending *V1RunPending `json:"pending,omitempty"`
 
+	// Optional, the uuid of the manual pipeline this run belongs to
+	Pipeline string `json:"pipeline,omitempty"`
+
 	// Optional
 	Tags []string `json:"tags"`
 }

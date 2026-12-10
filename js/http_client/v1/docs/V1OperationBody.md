@@ -12,5 +12,6 @@ Name | Type | Description | Notes
 **description** | **String** |  | [optional] 
 **tags** | **[String]** |  | [optional] 
 **meta_info** | **Object** |  | [optional] 
+**pipeline** | **String** |  | [optional] 
 
 

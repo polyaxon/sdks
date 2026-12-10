@@ -73,6 +73,9 @@ class V1OperationBody {
             if (data.hasOwnProperty('meta_info')) {
                 obj['meta_info'] = ApiClient.convertToType(data['meta_info'], Object);
             }
+            if (data.hasOwnProperty('pipeline')) {
+                obj['pipeline'] = ApiClient.convertToType(data['pipeline'], 'String');
+            }
         }
         return obj;
     }
@@ -98,6 +101,10 @@ class V1OperationBody {
         // ensure the json data is an array
         if (!Array.isArray(data['tags'])) {
             throw new Error("Expected the field `tags` to be an array in the JSON data but got " + data['tags']);
+        }
+        // ensure the json data is a string
+        if (data['pipeline'] && !(typeof data['pipeline'] === 'string' || data['pipeline'] instanceof String)) {
+            throw new Error("Expected the field `pipeline` to be a primitive type in the JSON string but got " + data['pipeline']);
         }
 
         return true;
@@ -147,6 +154,11 @@ V1OperationBody.prototype['tags'] = undefined;
  * @member {Object} meta_info
  */
 V1OperationBody.prototype['meta_info'] = undefined;
+
+/**
+ * @member {String} pipeline
+ */
+V1OperationBody.prototype['pipeline'] = undefined;
 
 
 

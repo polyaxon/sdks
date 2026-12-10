@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **description** | **str** |  | [optional] 
 **tags** | **List[str]** |  | [optional] 
 **meta_info** | **object** |  | [optional] 
+**pipeline** | **str** |  | [optional] 
 
 ## Example
 

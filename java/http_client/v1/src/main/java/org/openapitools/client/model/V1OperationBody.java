@@ -84,6 +84,10 @@ public class V1OperationBody {
   @SerializedName(SERIALIZED_NAME_META_INFO)
   private Object metaInfo;
 
+  public static final String SERIALIZED_NAME_PIPELINE = "pipeline";
+  @SerializedName(SERIALIZED_NAME_PIPELINE)
+  private String pipeline;
+
   public V1OperationBody() {
   }
 
@@ -271,6 +275,28 @@ public class V1OperationBody {
   }
 
 
+  public V1OperationBody pipeline(String pipeline) {
+    
+    this.pipeline = pipeline;
+    return this;
+  }
+
+   /**
+   * Get pipeline
+   * @return pipeline
+  **/
+  @javax.annotation.Nullable
+
+  public String getPipeline() {
+    return pipeline;
+  }
+
+
+  public void setPipeline(String pipeline) {
+    this.pipeline = pipeline;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -288,12 +314,13 @@ public class V1OperationBody {
         Objects.equals(this.name, v1OperationBody.name) &&
         Objects.equals(this.description, v1OperationBody.description) &&
         Objects.equals(this.tags, v1OperationBody.tags) &&
-        Objects.equals(this.metaInfo, v1OperationBody.metaInfo);
+        Objects.equals(this.metaInfo, v1OperationBody.metaInfo) &&
+        Objects.equals(this.pipeline, v1OperationBody.pipeline);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(content, isManaged, managedBy, pending, name, description, tags, metaInfo);
+    return Objects.hash(content, isManaged, managedBy, pending, name, description, tags, metaInfo, pipeline);
   }
 
   @Override
@@ -308,6 +335,7 @@ public class V1OperationBody {
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    metaInfo: ").append(toIndentedString(metaInfo)).append("\n");
+    sb.append("    pipeline: ").append(toIndentedString(pipeline)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -338,6 +366,7 @@ public class V1OperationBody {
     openapiFields.add("description");
     openapiFields.add("tags");
     openapiFields.add("meta_info");
+    openapiFields.add("pipeline");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -375,6 +404,9 @@ public class V1OperationBody {
       // ensure the optional json data is an array if present
       if (jsonObj.get("tags") != null && !jsonObj.get("tags").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `tags` to be an array in the JSON string but got `%s`", jsonObj.get("tags").toString()));
+      }
+      if ((jsonObj.get("pipeline") != null && !jsonObj.get("pipeline").isJsonNull()) && !jsonObj.get("pipeline").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `pipeline` to be a primitive type in the JSON string but got `%s`", jsonObj.get("pipeline").toString()));
       }
   }
 

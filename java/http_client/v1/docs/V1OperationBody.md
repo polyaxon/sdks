@@ -15,6 +15,7 @@
 |**description** | **String** |  |  [optional] |
 |**tags** | **List&lt;String&gt;** |  |  [optional] |
 |**metaInfo** | **Object** |  |  [optional] |
+|**pipeline** | **String** |  |  [optional] |
 
 
 
