@@ -22885,6 +22885,10 @@
           "items": {},
           "title": "Local upload paths: strings or objects with from/to fields"
         },
+        "symlinkMode": {
+          "type": "string",
+          "title": "How uploads treat symlinks: resolve-safe, skip, error or resolve-all; skip by default"
+        },
         "container": {
           "$ref": "#/definitions/v1Container",
           "title": "Shortcut for run.container"
@@ -25340,6 +25344,10 @@
             "type": "object"
           },
           "title": "(Deprecated) An optional field to provide possible values for validation"
+        },
+        "verbatim": {
+          "type": "boolean",
+          "title": "A flag to pass the value as written, type-validated but neither rendered nor evaluated"
         }
       },
       "title": "Inputs/Outputs specification"
@@ -26418,6 +26426,10 @@
         "nameSuffix": {
           "type": "string",
           "title": "Optional suffix for the names of the generated runs, defaults to a short id per run"
+        },
+        "verbatim": {
+          "type": "boolean",
+          "title": "A flag to pass the values as written, type-validated but neither rendered nor evaluated"
         }
       },
       "title": "Matrix based on map/array either specified manually by the user or passed from another step"
@@ -26725,6 +26737,10 @@
           "items": {},
           "title": "Local upload paths: strings or objects with from/to fields"
         },
+        "symlinkMode": {
+          "type": "string",
+          "title": "How uploads treat symlinks: resolve-safe, skip, error or resolve-all; skip by default"
+        },
         "container": {
           "$ref": "#/definitions/v1Container",
           "title": "Shortcut for run.container"
@@ -26828,6 +26844,10 @@
         "pipeline": {
           "type": "string",
           "title": "Optional, the uuid of the manual pipeline this run belongs to"
+        },
+        "upstream": {
+          "type": "string",
+          "title": "Optional, the uuid of the run in `pipeline` that made the call,\nlinked to this run with a `call` edge"
         }
       },
       "title": "Operation creation"
@@ -27036,6 +27056,10 @@
           "type": "boolean",
           "title": "A flag to signal to Polyaxon that this param should not be validated against io",
           "x-nullable": true
+        },
+        "verbatim": {
+          "type": "boolean",
+          "title": "A flag to pass the value as written, type-validated but neither rendered nor evaluated"
         }
       },
       "title": "Param specification"
@@ -28555,7 +28579,8 @@
         "run",
         "tb",
         "build",
-        "manual"
+        "manual",
+        "call"
       ],
       "default": "action"
     },

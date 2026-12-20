@@ -107,6 +107,10 @@ public class V1IO {
   @SerializedName(SERIALIZED_NAME_OPTIONS)
   private List<Object> options;
 
+  public static final String SERIALIZED_NAME_VERBATIM = "verbatim";
+  @SerializedName(SERIALIZED_NAME_VERBATIM)
+  private Boolean verbatim;
+
   public V1IO() {
   }
 
@@ -426,6 +430,28 @@ public class V1IO {
   }
 
 
+  public V1IO verbatim(Boolean verbatim) {
+    
+    this.verbatim = verbatim;
+    return this;
+  }
+
+   /**
+   * Get verbatim
+   * @return verbatim
+  **/
+  @javax.annotation.Nullable
+
+  public Boolean getVerbatim() {
+    return verbatim;
+  }
+
+
+  public void setVerbatim(Boolean verbatim) {
+    this.verbatim = verbatim;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -449,12 +475,13 @@ public class V1IO {
         Objects.equals(this.toEnv, v1IO.toEnv) &&
         Objects.equals(this.validation, v1IO.validation) &&
         Objects.equals(this.delayValidation, v1IO.delayValidation) &&
-        Objects.equals(this.options, v1IO.options);
+        Objects.equals(this.options, v1IO.options) &&
+        Objects.equals(this.verbatim, v1IO.verbatim);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, description, type, value, isOptional, isList, isFlag, argFormat, connection, toInit, toEnv, validation, delayValidation, options);
+    return Objects.hash(name, description, type, value, isOptional, isList, isFlag, argFormat, connection, toInit, toEnv, validation, delayValidation, options, verbatim);
   }
 
   @Override
@@ -475,6 +502,7 @@ public class V1IO {
     sb.append("    validation: ").append(toIndentedString(validation)).append("\n");
     sb.append("    delayValidation: ").append(toIndentedString(delayValidation)).append("\n");
     sb.append("    options: ").append(toIndentedString(options)).append("\n");
+    sb.append("    verbatim: ").append(toIndentedString(verbatim)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -511,6 +539,7 @@ public class V1IO {
     openapiFields.add("validation");
     openapiFields.add("delayValidation");
     openapiFields.add("options");
+    openapiFields.add("verbatim");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

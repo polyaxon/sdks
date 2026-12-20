@@ -148,6 +148,9 @@ type V1Component struct {
 	// Optional flag to reject params without a matching input or output declaration
 	StrictParams *bool `json:"strictParams,omitempty"`
 
+	// How uploads treat symlinks: resolve-safe, skip, error or resolve-all; skip by default
+	SymlinkMode string `json:"symlinkMode,omitempty"`
+
 	// Optional component tags
 	Tags []string `json:"tags"`
 

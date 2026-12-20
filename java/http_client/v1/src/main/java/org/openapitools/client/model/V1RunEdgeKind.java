@@ -45,7 +45,9 @@ public enum V1RunEdgeKind {
   
   BUILD("build"),
   
-  MANUAL("manual");
+  MANUAL("manual"),
+  
+  CALL("call");
 
   private String value;
 

@@ -39,4 +39,5 @@ class V1RunEdgeKind(str, Enum):
     TB = 'tb'
     BUILD = 'build'
     MANUAL = 'manual'
+    CALL = 'call'
 

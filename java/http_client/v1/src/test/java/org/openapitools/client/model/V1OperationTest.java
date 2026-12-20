@@ -364,6 +364,14 @@ public class V1OperationTest {
     }
 
     /**
+     * Test the property 'symlinkMode'
+     */
+    @Test
+    public void symlinkModeTest() {
+        // TODO: test symlinkMode
+    }
+
+    /**
      * Test the property 'container'
      */
     @Test

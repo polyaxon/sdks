@@ -221,6 +221,10 @@ public class V1Component {
   @SerializedName(SERIALIZED_NAME_MOUNT)
   private List<Object> mount;
 
+  public static final String SERIALIZED_NAME_SYMLINK_MODE = "symlinkMode";
+  @SerializedName(SERIALIZED_NAME_SYMLINK_MODE)
+  private String symlinkMode;
+
   public static final String SERIALIZED_NAME_CONTAINER = "container";
   @SerializedName(SERIALIZED_NAME_CONTAINER)
   private Object container;
@@ -1184,6 +1188,28 @@ public class V1Component {
   }
 
 
+  public V1Component symlinkMode(String symlinkMode) {
+    
+    this.symlinkMode = symlinkMode;
+    return this;
+  }
+
+   /**
+   * Get symlinkMode
+   * @return symlinkMode
+  **/
+  @javax.annotation.Nullable
+
+  public String getSymlinkMode() {
+    return symlinkMode;
+  }
+
+
+  public void setSymlinkMode(String symlinkMode) {
+    this.symlinkMode = symlinkMode;
+  }
+
+
   public V1Component container(Object container) {
     
     this.container = container;
@@ -1522,6 +1548,7 @@ public class V1Component {
         Objects.equals(this.urlRef, v1Component.urlRef) &&
         Objects.equals(this.component, v1Component.component) &&
         Objects.equals(this.mount, v1Component.mount) &&
+        Objects.equals(this.symlinkMode, v1Component.symlinkMode) &&
         Objects.equals(this.container, v1Component.container) &&
         Objects.equals(this.cmd, v1Component.cmd) &&
         Objects.equals(this.env, v1Component.env) &&
@@ -1541,7 +1568,7 @@ public class V1Component {
 
   @Override
   public int hashCode() {
-    return Objects.hash(version, kind, name, description, tags, presets, queue, cache, namespace, termination, plugins, schedule, events, hooks, dependencies, trigger, conditions, skipOnUpstreamSkip, inputs, outputs, matrix, joins, params, strictParams, runPatch, patchStrategy, isPreset, isApproved, template, build, cost, run, pathRef, hubRef, dagRef, urlRef, component, mount, container, cmd, env, resources, dag, service, environment, init, connections, sidecars, volumes);
+    return Objects.hash(version, kind, name, description, tags, presets, queue, cache, namespace, termination, plugins, schedule, events, hooks, dependencies, trigger, conditions, skipOnUpstreamSkip, inputs, outputs, matrix, joins, params, strictParams, runPatch, patchStrategy, isPreset, isApproved, template, build, cost, run, pathRef, hubRef, dagRef, urlRef, component, mount, symlinkMode, container, cmd, env, resources, dag, service, environment, init, connections, sidecars, volumes);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1593,6 +1620,7 @@ public class V1Component {
     sb.append("    urlRef: ").append(toIndentedString(urlRef)).append("\n");
     sb.append("    component: ").append(toIndentedString(component)).append("\n");
     sb.append("    mount: ").append(toIndentedString(mount)).append("\n");
+    sb.append("    symlinkMode: ").append(toIndentedString(symlinkMode)).append("\n");
     sb.append("    container: ").append(toIndentedString(container)).append("\n");
     sb.append("    cmd: ").append(toIndentedString(cmd)).append("\n");
     sb.append("    env: ").append(toIndentedString(env)).append("\n");
@@ -1664,6 +1692,7 @@ public class V1Component {
     openapiFields.add("urlRef");
     openapiFields.add("component");
     openapiFields.add("mount");
+    openapiFields.add("symlinkMode");
     openapiFields.add("container");
     openapiFields.add("cmd");
     openapiFields.add("env");
@@ -1825,6 +1854,9 @@ public class V1Component {
       // ensure the optional json data is an array if present
       if (jsonObj.get("mount") != null && !jsonObj.get("mount").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `mount` to be an array in the JSON string but got `%s`", jsonObj.get("mount").toString()));
+      }
+      if ((jsonObj.get("symlinkMode") != null && !jsonObj.get("symlinkMode").isJsonNull()) && !jsonObj.get("symlinkMode").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `symlinkMode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("symlinkMode").toString()));
       }
       // validate the optional field `dag`
       if (jsonObj.get("dag") != null && !jsonObj.get("dag").isJsonNull()) {

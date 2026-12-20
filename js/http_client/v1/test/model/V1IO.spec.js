@@ -138,6 +138,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property verbatim (base name: "verbatim")', function() {
+      // uncomment below and update the code to test the property verbatim
+      //var instance = new PolyaxonSdk.V1IO();
+      //expect(instance).to.be();
+    });
+
   });
 
 }));

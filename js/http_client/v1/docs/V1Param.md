@@ -10,5 +10,6 @@ Name | Type | Description | Notes
 **toInit** | **Boolean** |  | [optional] 
 **toEnv** | **String** |  | [optional] 
 **contextOnly** | **Boolean** |  | [optional] 
+**verbatim** | **Boolean** |  | [optional] 
 
 

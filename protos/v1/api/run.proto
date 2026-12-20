@@ -225,6 +225,10 @@ message OperationBody {
 
     // Optional, the uuid of the manual pipeline this run belongs to
     string pipeline = 9;
+
+    // Optional, the uuid of the run in `pipeline` that made the call,
+    // linked to this run with a `call` edge
+    string upstream = 10;
 }
 
 // Request data to create run
@@ -359,6 +363,7 @@ message RunEdge {
       tb = 6;  // tensorboard
       build = 7;
       manual = 8;
+      call = 9;  // a nested `.remote()` call
   }
 
   // Optional uuid of the edge run

@@ -55,6 +55,12 @@ export interface V1Param {
      * @memberof V1Param
      */
     contextOnly?: boolean | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof V1Param
+     */
+    verbatim?: boolean;
 }
 
 /**
@@ -82,6 +88,7 @@ export function V1ParamFromJSONTyped(json: any, ignoreDiscriminator: boolean): V
         'toInit': !exists(json, 'toInit') ? undefined : json['toInit'],
         'toEnv': !exists(json, 'toEnv') ? undefined : json['toEnv'],
         'contextOnly': !exists(json, 'contextOnly') ? undefined : json['contextOnly'],
+        'verbatim': !exists(json, 'verbatim') ? undefined : json['verbatim'],
     };
 }
 
@@ -100,6 +107,7 @@ export function V1ParamToJSON(value?: V1Param | null): any {
         'toInit': value.toInit,
         'toEnv': value.toEnv,
         'contextOnly': value.contextOnly,
+        'verbatim': value.verbatim,
     };
 }
 

@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **validation** | [**V1Validation**](V1Validation.md) |  | [optional] 
 **delay_validation** | **bool** |  | [optional] 
 **options** | **List[object]** |  | [optional] 
+**verbatim** | **bool** |  | [optional] 
 
 ## Example
 

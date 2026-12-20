@@ -60,6 +60,9 @@ type V1IO struct {
 
 	// The value of the input/output should be compatible with the type
 	Value any `json:"value,omitempty"`
+
+	// A flag to pass the value as written, type-validated but neither rendered nor evaluated
+	Verbatim bool `json:"verbatim,omitempty"`
 }
 
 // Validate validates this v1 i o

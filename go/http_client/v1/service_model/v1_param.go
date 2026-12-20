@@ -34,6 +34,9 @@ type V1Param struct {
 
 	// The value to pass, if no ref or search is passed then it corresponds to a literal value
 	Value any `json:"value,omitempty"`
+
+	// A flag to pass the value as written, type-validated but neither rendered nor evaluated
+	Verbatim bool `json:"verbatim,omitempty"`
 }
 
 // Validate validates this v1 param

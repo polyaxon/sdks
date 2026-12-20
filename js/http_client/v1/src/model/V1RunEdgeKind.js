@@ -82,6 +82,13 @@ export default class V1RunEdgeKind {
         "manual" = "manual";
 
     
+        /**
+         * value: "call"
+         * @const
+         */
+        "call" = "call";
+
+    
 
     /**
     * Returns a <code>V1RunEdgeKind</code> enum value from a Javascript object name.

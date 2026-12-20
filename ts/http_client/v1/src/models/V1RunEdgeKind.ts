@@ -26,7 +26,8 @@ export const V1RunEdgeKind = {
     Run: 'run',
     Tb: 'tb',
     Build: 'build',
-    Manual: 'manual'
+    Manual: 'manual',
+    Call: 'call'
 } as const;
 export type V1RunEdgeKind = typeof V1RunEdgeKind[keyof typeof V1RunEdgeKind];
 

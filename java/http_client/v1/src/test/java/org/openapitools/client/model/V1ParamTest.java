@@ -86,4 +86,12 @@ public class V1ParamTest {
         // TODO: test contextOnly
     }
 
+    /**
+     * Test the property 'verbatim'
+     */
+    @Test
+    public void verbatimTest() {
+        // TODO: test verbatim
+    }
+
 }

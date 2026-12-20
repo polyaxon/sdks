@@ -110,6 +110,12 @@ export interface V1IO {
      * @memberof V1IO
      */
     options?: Array<object>;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof V1IO
+     */
+    verbatim?: boolean;
 }
 
 /**
@@ -145,6 +151,7 @@ export function V1IOFromJSONTyped(json: any, ignoreDiscriminator: boolean): V1IO
         'validation': !exists(json, 'validation') ? undefined : V1ValidationFromJSON(json['validation']),
         'delayValidation': !exists(json, 'delayValidation') ? undefined : json['delayValidation'],
         'options': !exists(json, 'options') ? undefined : json['options'],
+        'verbatim': !exists(json, 'verbatim') ? undefined : json['verbatim'],
     };
 }
 
@@ -171,6 +178,7 @@ export function V1IOToJSON(value?: V1IO | null): any {
         'validation': V1ValidationToJSON(value.validation),
         'delayValidation': value.delayValidation,
         'options': value.options,
+        'verbatim': value.verbatim,
     };
 }
 

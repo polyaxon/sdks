@@ -38,7 +38,8 @@ class V1OperationBody(BaseModel):
     tags: Optional[conlist(StrictStr)] = None
     meta_info: Optional[Dict[str, Any]] = None
     pipeline: Optional[StrictStr] = None
-    __properties = ["content", "is_managed", "managed_by", "pending", "name", "description", "tags", "meta_info", "pipeline"]
+    upstream: Optional[StrictStr] = None
+    __properties = ["content", "is_managed", "managed_by", "pending", "name", "description", "tags", "meta_info", "pipeline", "upstream"]
 
     class Config:
         allow_population_by_field_name = True
@@ -83,7 +84,8 @@ class V1OperationBody(BaseModel):
             "description": obj.get("description"),
             "tags": obj.get("tags"),
             "meta_info": obj.get("meta_info"),
-            "pipeline": obj.get("pipeline")
+            "pipeline": obj.get("pipeline"),
+            "upstream": obj.get("upstream")
         })
         return _obj
 

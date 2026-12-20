@@ -113,4 +113,12 @@ public class V1OperationBodyTest {
         // TODO: test pipeline
     }
 
+    /**
+     * Test the property 'upstream'
+     */
+    @Test
+    public void upstreamTest() {
+        // TODO: test upstream
+    }
+
 }

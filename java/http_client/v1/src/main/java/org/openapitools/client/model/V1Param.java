@@ -73,6 +73,10 @@ public class V1Param {
   @SerializedName(SERIALIZED_NAME_CONTEXT_ONLY)
   private Boolean contextOnly;
 
+  public static final String SERIALIZED_NAME_VERBATIM = "verbatim";
+  @SerializedName(SERIALIZED_NAME_VERBATIM)
+  private Boolean verbatim;
+
   public V1Param() {
   }
 
@@ -208,6 +212,28 @@ public class V1Param {
   }
 
 
+  public V1Param verbatim(Boolean verbatim) {
+    
+    this.verbatim = verbatim;
+    return this;
+  }
+
+   /**
+   * Get verbatim
+   * @return verbatim
+  **/
+  @javax.annotation.Nullable
+
+  public Boolean getVerbatim() {
+    return verbatim;
+  }
+
+
+  public void setVerbatim(Boolean verbatim) {
+    this.verbatim = verbatim;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -223,7 +249,8 @@ public class V1Param {
         Objects.equals(this.connection, v1Param.connection) &&
         Objects.equals(this.toInit, v1Param.toInit) &&
         Objects.equals(this.toEnv, v1Param.toEnv) &&
-        Objects.equals(this.contextOnly, v1Param.contextOnly);
+        Objects.equals(this.contextOnly, v1Param.contextOnly) &&
+        Objects.equals(this.verbatim, v1Param.verbatim);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -232,7 +259,7 @@ public class V1Param {
 
   @Override
   public int hashCode() {
-    return Objects.hash(value, ref, connection, toInit, toEnv, contextOnly);
+    return Objects.hash(value, ref, connection, toInit, toEnv, contextOnly, verbatim);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -252,6 +279,7 @@ public class V1Param {
     sb.append("    toInit: ").append(toIndentedString(toInit)).append("\n");
     sb.append("    toEnv: ").append(toIndentedString(toEnv)).append("\n");
     sb.append("    contextOnly: ").append(toIndentedString(contextOnly)).append("\n");
+    sb.append("    verbatim: ").append(toIndentedString(verbatim)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -280,6 +308,7 @@ public class V1Param {
     openapiFields.add("toInit");
     openapiFields.add("toEnv");
     openapiFields.add("contextOnly");
+    openapiFields.add("verbatim");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

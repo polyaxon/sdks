@@ -21,6 +21,7 @@
 |**validation** | [**V1Validation**](V1Validation.md) |  |  [optional] |
 |**delayValidation** | **Boolean** |  |  [optional] |
 |**options** | **List&lt;Object&gt;** |  |  [optional] |
+|**verbatim** | **Boolean** |  |  [optional] |
 
 
 

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **to_init** | **bool** |  | [optional] 
 **to_env** | **str** |  | [optional] 
 **context_only** | **bool** |  | [optional] 
+**verbatim** | **bool** |  | [optional] 
 
 ## Example
 

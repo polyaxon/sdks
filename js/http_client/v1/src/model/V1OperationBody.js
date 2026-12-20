@@ -76,6 +76,9 @@ class V1OperationBody {
             if (data.hasOwnProperty('pipeline')) {
                 obj['pipeline'] = ApiClient.convertToType(data['pipeline'], 'String');
             }
+            if (data.hasOwnProperty('upstream')) {
+                obj['upstream'] = ApiClient.convertToType(data['upstream'], 'String');
+            }
         }
         return obj;
     }
@@ -105,6 +108,10 @@ class V1OperationBody {
         // ensure the json data is a string
         if (data['pipeline'] && !(typeof data['pipeline'] === 'string' || data['pipeline'] instanceof String)) {
             throw new Error("Expected the field `pipeline` to be a primitive type in the JSON string but got " + data['pipeline']);
+        }
+        // ensure the json data is a string
+        if (data['upstream'] && !(typeof data['upstream'] === 'string' || data['upstream'] instanceof String)) {
+            throw new Error("Expected the field `upstream` to be a primitive type in the JSON string but got " + data['upstream']);
         }
 
         return true;
@@ -159,6 +166,11 @@ V1OperationBody.prototype['meta_info'] = undefined;
  * @member {String} pipeline
  */
 V1OperationBody.prototype['pipeline'] = undefined;
+
+/**
+ * @member {String} upstream
+ */
+V1OperationBody.prototype['upstream'] = undefined;
 
 
 

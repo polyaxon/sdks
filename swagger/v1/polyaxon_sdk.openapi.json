@@ -36310,6 +36310,10 @@
             "type": "array",
             "items": {}
           },
+          "symlinkMode": {
+            "title": "How uploads treat symlinks: resolve-safe, skip, error or resolve-all; skip by default",
+            "type": "string"
+          },
           "container": {
             "$ref": "#/components/schemas/v1Container"
           },
@@ -38775,6 +38779,10 @@
               "type": "object",
               "properties": {}
             }
+          },
+          "verbatim": {
+            "title": "A flag to pass the value as written, type-validated but neither rendered nor evaluated",
+            "type": "boolean"
           }
         }
       },
@@ -39844,6 +39852,10 @@
           "nameSuffix": {
             "title": "Optional suffix for the names of the generated runs, defaults to a short id per run",
             "type": "string"
+          },
+          "verbatim": {
+            "title": "A flag to pass the values as written, type-validated but neither rendered nor evaluated",
+            "type": "boolean"
           }
         }
       },
@@ -40147,6 +40159,10 @@
             "type": "array",
             "items": {}
           },
+          "symlinkMode": {
+            "title": "How uploads treat symlinks: resolve-safe, skip, error or resolve-all; skip by default",
+            "type": "string"
+          },
           "container": {
             "$ref": "#/components/schemas/v1Container"
           },
@@ -40244,6 +40260,10 @@
           },
           "pipeline": {
             "title": "Optional, the uuid of the manual pipeline this run belongs to",
+            "type": "string"
+          },
+          "upstream": {
+            "title": "Optional, the uuid of the run in `pipeline` that made the call,\nlinked to this run with a `call` edge",
             "type": "string"
           }
         }
@@ -40455,6 +40475,10 @@
             "title": "A flag to signal to Polyaxon that this param should not be validated against io",
             "type": "boolean",
             "nullable": true
+          },
+          "verbatim": {
+            "title": "A flag to pass the value as written, type-validated but neither rendered nor evaluated",
+            "type": "boolean"
           }
         }
       },
@@ -41961,7 +41985,8 @@
           "run",
           "tb",
           "build",
-          "manual"
+          "manual",
+          "call"
         ],
         "default": "action"
       },

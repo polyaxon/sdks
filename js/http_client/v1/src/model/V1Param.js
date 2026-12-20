@@ -65,6 +65,9 @@ class V1Param {
             if (data.hasOwnProperty('contextOnly')) {
                 obj['contextOnly'] = ApiClient.convertToType(data['contextOnly'], 'Boolean');
             }
+            if (data.hasOwnProperty('verbatim')) {
+                obj['verbatim'] = ApiClient.convertToType(data['verbatim'], 'Boolean');
+            }
         }
         return obj;
     }
@@ -125,6 +128,11 @@ V1Param.prototype['toEnv'] = undefined;
  * @member {Boolean} contextOnly
  */
 V1Param.prototype['contextOnly'] = undefined;
+
+/**
+ * @member {Boolean} verbatim
+ */
+V1Param.prototype['verbatim'] = undefined;
 
 
 

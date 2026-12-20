@@ -56,6 +56,9 @@ const (
 
 	// V1RunEdgeKindManual captures enum value "manual"
 	V1RunEdgeKindManual V1RunEdgeKind = "manual"
+
+	// V1RunEdgeKindCall captures enum value "call"
+	V1RunEdgeKindCall V1RunEdgeKind = "call"
 )
 
 // for schema
@@ -63,7 +66,7 @@ var v1RunEdgeKindEnum []any
 
 func init() {
 	var res []V1RunEdgeKind
-	if err := json.Unmarshal([]byte(`["action","event","hook","dag","join","run","tb","build","manual"]`), &res); err != nil {
+	if err := json.Unmarshal([]byte(`["action","event","hook","dag","join","run","tb","build","manual","call"]`), &res); err != nil {
 		panic(err)
 	}
 	for _, v := range res {

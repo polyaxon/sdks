@@ -282,6 +282,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property symlinkMode (base name: "symlinkMode")', function() {
+      // uncomment below and update the code to test the property symlinkMode
+      //var instance = new PolyaxonSdk.V1Component();
+      //expect(instance).to.be();
+    });
+
     it('should have the property container (base name: "container")', function() {
       // uncomment below and update the code to test the property container
       //var instance = new PolyaxonSdk.V1Component();

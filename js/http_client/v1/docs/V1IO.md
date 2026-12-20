@@ -18,5 +18,6 @@ Name | Type | Description | Notes
 **validation** | [**V1Validation**](V1Validation.md) |  | [optional] 
 **delayValidation** | **Boolean** |  | [optional] 
 **options** | **[Object]** |  | [optional] 
+**verbatim** | **Boolean** |  | [optional] 
 
 

@@ -90,6 +90,9 @@ class V1IO {
             if (data.hasOwnProperty('options')) {
                 obj['options'] = ApiClient.convertToType(data['options'], [Object]);
             }
+            if (data.hasOwnProperty('verbatim')) {
+                obj['verbatim'] = ApiClient.convertToType(data['verbatim'], 'Boolean');
+            }
         }
         return obj;
     }
@@ -210,6 +213,11 @@ V1IO.prototype['delayValidation'] = undefined;
  * @member {Array.<Object>} options
  */
 V1IO.prototype['options'] = undefined;
+
+/**
+ * @member {Boolean} verbatim
+ */
+V1IO.prototype['verbatim'] = undefined;
 
 
 

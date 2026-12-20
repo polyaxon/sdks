@@ -352,6 +352,12 @@ export interface V1Operation {
     mount?: Array<any>;
     /**
      * 
+     * @type {string}
+     * @memberof V1Operation
+     */
+    symlinkMode?: string;
+    /**
+     * 
      * @type {object}
      * @memberof V1Operation
      */
@@ -475,6 +481,7 @@ export function V1OperationFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'urlRef': !exists(json, 'urlRef') ? undefined : json['urlRef'],
         'component': !exists(json, 'component') ? undefined : V1ComponentFromJSON(json['component']),
         'mount': !exists(json, 'mount') ? undefined : json['mount'],
+        'symlinkMode': !exists(json, 'symlinkMode') ? undefined : json['symlinkMode'],
         'container': !exists(json, 'container') ? undefined : json['container'],
         'cmd': !exists(json, 'cmd') ? undefined : json['cmd'],
         'env': !exists(json, 'env') ? undefined : json['env'],
@@ -536,6 +543,7 @@ export function V1OperationToJSON(value?: V1Operation | null): any {
         'urlRef': value.urlRef,
         'component': V1ComponentToJSON(value.component),
         'mount': value.mount,
+        'symlinkMode': value.symlinkMode,
         'container': value.container,
         'cmd': value.cmd,
         'env': value.env,

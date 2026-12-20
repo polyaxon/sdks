@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **tags** | **List[str]** |  | [optional] 
 **meta_info** | **object** |  | [optional] 
 **pipeline** | **str** |  | [optional] 
+**upstream** | **str** |  | [optional] 
 
 ## Example
 

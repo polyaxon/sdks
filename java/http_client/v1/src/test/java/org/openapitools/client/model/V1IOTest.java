@@ -152,4 +152,12 @@ public class V1IOTest {
         // TODO: test options
     }
 
+    /**
+     * Test the property 'verbatim'
+     */
+    @Test
+    public void verbatimTest() {
+        // TODO: test verbatim
+    }
+
 }

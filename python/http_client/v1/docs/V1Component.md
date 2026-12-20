@@ -42,6 +42,7 @@ Name | Type | Description | Notes
 **url_ref** | **str** |  | [optional] 
 **component** | [**V1Component**](V1Component.md) |  | [optional] 
 **mount** | **List[object]** |  | [optional] 
+**symlink_mode** | **str** |  | [optional] 
 **container** | **object** |  | [optional] 
 **cmd** | **object** |  | [optional] 
 **env** | **Dict[str, str]** |  | [optional] 

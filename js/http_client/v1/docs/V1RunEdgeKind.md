@@ -21,4 +21,6 @@
 
 * `manual` (value: `"manual"`)
 
+* `call` (value: `"call"`)
+
 

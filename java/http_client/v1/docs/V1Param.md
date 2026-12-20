@@ -13,6 +13,7 @@
 |**toInit** | **Boolean** |  |  [optional] |
 |**toEnv** | **String** |  |  [optional] |
 |**contextOnly** | **Boolean** |  |  [optional] |
+|**verbatim** | **Boolean** |  |  [optional] |
 
 
 

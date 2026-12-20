@@ -82,6 +82,7 @@ class V1Operation(BaseModel):
     url_ref: Optional[StrictStr] = Field(None, alias="urlRef")
     component: Optional[V1Component] = None
     mount: Optional[conlist(Any)] = None
+    symlink_mode: Optional[StrictStr] = Field(None, alias="symlinkMode")
     container: Optional[Dict[str, Any]] = None
     cmd: Optional[Any] = None
     env: Optional[Dict[str, StrictStr]] = None
@@ -93,7 +94,7 @@ class V1Operation(BaseModel):
     connections: Optional[conlist(StrictStr)] = None
     sidecars: Optional[conlist(Dict[str, Any])] = None
     volumes: Optional[conlist(Dict[str, Any])] = None
-    __properties = ["version", "kind", "name", "description", "tags", "presets", "queue", "cache", "namespace", "termination", "plugins", "schedule", "events", "hooks", "dependencies", "trigger", "conditions", "skipOnUpstreamSkip", "inputs", "outputs", "matrix", "joins", "params", "strictParams", "runPatch", "patchStrategy", "isPreset", "isApproved", "template", "build", "cost", "run", "pathRef", "hubRef", "dagRef", "urlRef", "component", "mount", "container", "cmd", "env", "resources", "dag", "service", "environment", "init", "connections", "sidecars", "volumes"]
+    __properties = ["version", "kind", "name", "description", "tags", "presets", "queue", "cache", "namespace", "termination", "plugins", "schedule", "events", "hooks", "dependencies", "trigger", "conditions", "skipOnUpstreamSkip", "inputs", "outputs", "matrix", "joins", "params", "strictParams", "runPatch", "patchStrategy", "isPreset", "isApproved", "template", "build", "cost", "run", "pathRef", "hubRef", "dagRef", "urlRef", "component", "mount", "symlinkMode", "container", "cmd", "env", "resources", "dag", "service", "environment", "init", "connections", "sidecars", "volumes"]
 
     class Config:
         allow_population_by_field_name = True
@@ -254,6 +255,7 @@ class V1Operation(BaseModel):
             "url_ref": obj.get("urlRef"),
             "component": V1Component.from_dict(obj.get("component")) if obj.get("component") is not None else None,
             "mount": obj.get("mount"),
+            "symlink_mode": obj.get("symlinkMode"),
             "container": obj.get("container"),
             "cmd": obj.get("cmd"),
             "env": obj.get("env"),

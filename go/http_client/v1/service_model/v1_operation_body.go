@@ -45,6 +45,10 @@ type V1OperationBody struct {
 
 	// Optional
 	Tags []string `json:"tags"`
+
+	// Optional, the uuid of the run in `pipeline` that made the call,
+	// linked to this run with a `call` edge
+	Upstream string `json:"upstream,omitempty"`
 }
 
 // Validate validates this v1 operation body

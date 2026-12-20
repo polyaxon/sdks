@@ -244,6 +244,9 @@ message Mapping {
 
     // Optional suffix for the names of the generated runs, defaults to a short id per run
     string nameSuffix = 8;
+
+    // A flag to pass the values as written, type-validated but neither rendered nor evaluated
+    bool verbatim = 9;
 }
 
 // All Schemas message

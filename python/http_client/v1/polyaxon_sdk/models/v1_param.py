@@ -33,7 +33,8 @@ class V1Param(BaseModel):
     to_init: Optional[StrictBool] = Field(None, alias="toInit")
     to_env: Optional[StrictStr] = Field(None, alias="toEnv")
     context_only: Optional[StrictBool] = Field(None, alias="contextOnly")
-    __properties = ["value", "ref", "connection", "toInit", "toEnv", "contextOnly"]
+    verbatim: Optional[StrictBool] = None
+    __properties = ["value", "ref", "connection", "toInit", "toEnv", "contextOnly", "verbatim"]
 
     class Config:
         allow_population_by_field_name = True
@@ -80,7 +81,8 @@ class V1Param(BaseModel):
             "connection": obj.get("connection"),
             "to_init": obj.get("toInit"),
             "to_env": obj.get("toEnv"),
-            "context_only": obj.get("contextOnly")
+            "context_only": obj.get("contextOnly"),
+            "verbatim": obj.get("verbatim")
         })
         return _obj
 

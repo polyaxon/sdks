@@ -24427,6 +24427,7 @@ components:
               connection: connection
               toInit: true
               value: "{}"
+              verbatim: true
           queue: queue
         seed: 9
         metric:
@@ -24526,6 +24527,7 @@ components:
             connection: connection
             toInit: true
             value: "{}"
+            verbatim: true
         queue: queue
       properties:
         hubRef:
@@ -24694,6 +24696,7 @@ components:
           isOptional: true
           type: type
           isList: true
+          verbatim: true
           isFlag: true
           argFormat: argFormat
           name: name
@@ -24742,6 +24745,7 @@ components:
           isOptional: true
           type: type
           isList: true
+          verbatim: true
           isFlag: true
           argFormat: argFormat
           name: name
@@ -24828,6 +24832,7 @@ components:
           isOptional: true
           type: type
           isList: true
+          verbatim: true
           isFlag: true
           argFormat: argFormat
           name: name
@@ -24876,6 +24881,7 @@ components:
           isOptional: true
           type: type
           isList: true
+          verbatim: true
           isFlag: true
           argFormat: argFormat
           name: name
@@ -24927,6 +24933,7 @@ components:
           isOptional: true
           type: type
           isList: true
+          verbatim: true
           isFlag: true
           argFormat: argFormat
           name: name
@@ -24975,6 +24982,7 @@ components:
           isOptional: true
           type: type
           isList: true
+          verbatim: true
           isFlag: true
           argFormat: argFormat
           name: name
@@ -25037,6 +25045,7 @@ components:
               connection: connection
               toInit: true
               value: "{}"
+              verbatim: true
           queue: queue
         - presets:
           - presets
@@ -25055,6 +25064,7 @@ components:
               connection: connection
               toInit: true
               value: "{}"
+              verbatim: true
           queue: queue
         events:
         - ref: ref
@@ -25130,6 +25140,7 @@ components:
               connection: connection
               toInit: true
               value: "{}"
+              verbatim: true
           queue: queue
         name: name
         namespace: namespace
@@ -25253,6 +25264,7 @@ components:
           isOptional: true
           type: type
           isList: true
+          verbatim: true
           isFlag: true
           argFormat: argFormat
           name: name
@@ -25301,6 +25313,7 @@ components:
           isOptional: true
           type: type
           isList: true
+          verbatim: true
           isFlag: true
           argFormat: argFormat
           name: name
@@ -25406,6 +25419,7 @@ components:
           isOptional: true
           type: type
           isList: true
+          verbatim: true
           isFlag: true
           argFormat: argFormat
           name: name
@@ -25454,6 +25468,7 @@ components:
           isOptional: true
           type: type
           isList: true
+          verbatim: true
           isFlag: true
           argFormat: argFormat
           name: name
@@ -25677,6 +25692,7 @@ components:
             connection: connection
             toInit: true
             value: "{}"
+            verbatim: true
         version: 3.9015453
         mount:
         - ""
@@ -25700,6 +25716,7 @@ components:
           - fields
           - fields
           enabled: true
+        symlinkMode: symlinkMode
         hubRef: hubRef
         description: description
         matrix: "{}"
@@ -25722,6 +25739,7 @@ components:
               connection: connection
               toInit: true
               value: "{}"
+              verbatim: true
           queue: queue
         - presets:
           - presets
@@ -25740,6 +25758,7 @@ components:
               connection: connection
               toInit: true
               value: "{}"
+              verbatim: true
           queue: queue
         cost: 0.43431398
         isPreset: true
@@ -25807,6 +25826,7 @@ components:
               connection: connection
               toInit: true
               value: "{}"
+              verbatim: true
           queue: queue
         service:
           isExternal: true
@@ -25955,6 +25975,10 @@ components:
           items: {}
           title: "Local upload paths: strings or objects with from/to fields"
           type: array
+        symlinkMode:
+          title: "How uploads treat symlinks: resolve-safe, skip, error or resolve-all;\
+            \ skip by default"
+          type: string
         container:
           title: Placeholder for Container
           type: object
@@ -26306,6 +26330,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -26354,6 +26379,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -26459,6 +26485,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -26507,6 +26534,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -26730,6 +26758,7 @@ components:
               connection: connection
               toInit: true
               value: "{}"
+              verbatim: true
           version: 3.9015453
           mount:
           - ""
@@ -26753,6 +26782,7 @@ components:
             - fields
             - fields
             enabled: true
+          symlinkMode: symlinkMode
           hubRef: hubRef
           description: description
           matrix: "{}"
@@ -26775,6 +26805,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           - presets:
             - presets
@@ -26793,6 +26824,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           cost: 0.43431398
           isPreset: true
@@ -26860,6 +26892,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           service:
             isExternal: true
@@ -26878,6 +26911,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -26926,6 +26960,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -27031,6 +27066,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -27079,6 +27115,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -27302,6 +27339,7 @@ components:
               connection: connection
               toInit: true
               value: "{}"
+              verbatim: true
           version: 3.9015453
           mount:
           - ""
@@ -27325,6 +27363,7 @@ components:
             - fields
             - fields
             enabled: true
+          symlinkMode: symlinkMode
           hubRef: hubRef
           description: description
           matrix: "{}"
@@ -27347,6 +27386,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           - presets:
             - presets
@@ -27365,6 +27405,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           cost: 0.43431398
           isPreset: true
@@ -27432,6 +27473,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           service:
             isExternal: true
@@ -27479,6 +27521,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -27527,6 +27570,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -27632,6 +27676,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -27680,6 +27725,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -27903,6 +27949,7 @@ components:
               connection: connection
               toInit: true
               value: "{}"
+              verbatim: true
           version: 8.969579
           mount:
           - ""
@@ -27926,6 +27973,7 @@ components:
             - fields
             - fields
             enabled: true
+          symlinkMode: symlinkMode
           hubRef: hubRef
           description: description
           matrix: "{}"
@@ -27948,6 +27996,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           - presets:
             - presets
@@ -27966,6 +28015,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           cost: 4.459605
           isPreset: true
@@ -27983,6 +28033,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -28031,6 +28082,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -28136,6 +28188,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -28184,6 +28237,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -28407,6 +28461,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             version: 3.9015453
             mount:
             - ""
@@ -28430,6 +28485,7 @@ components:
               - fields
               - fields
               enabled: true
+            symlinkMode: symlinkMode
             hubRef: hubRef
             description: description
             matrix: "{}"
@@ -28452,6 +28508,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             - presets:
               - presets
@@ -28470,6 +28527,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             cost: 0.43431398
             isPreset: true
@@ -28537,6 +28595,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             service:
               isExternal: true
@@ -28605,6 +28664,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           service:
             isExternal: true
@@ -28623,6 +28683,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -28671,6 +28732,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -28776,6 +28838,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -28824,6 +28887,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -29047,6 +29111,7 @@ components:
               connection: connection
               toInit: true
               value: "{}"
+              verbatim: true
           version: 8.969579
           mount:
           - ""
@@ -29070,6 +29135,7 @@ components:
             - fields
             - fields
             enabled: true
+          symlinkMode: symlinkMode
           hubRef: hubRef
           description: description
           matrix: "{}"
@@ -29092,6 +29158,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           - presets:
             - presets
@@ -29110,6 +29177,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           cost: 4.459605
           isPreset: true
@@ -29127,6 +29195,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -29175,6 +29244,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -29280,6 +29350,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -29328,6 +29399,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -29551,6 +29623,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             version: 3.9015453
             mount:
             - ""
@@ -29574,6 +29647,7 @@ components:
               - fields
               - fields
               enabled: true
+            symlinkMode: symlinkMode
             hubRef: hubRef
             description: description
             matrix: "{}"
@@ -29596,6 +29670,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             - presets:
               - presets
@@ -29614,6 +29689,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             cost: 0.43431398
             isPreset: true
@@ -29681,6 +29757,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             service:
               isExternal: true
@@ -29749,6 +29826,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           service:
             isExternal: true
@@ -32046,6 +32124,7 @@ components:
             connection: connection
             toInit: true
             value: "{}"
+            verbatim: true
         queue: queue
       properties:
         hubRef:
@@ -32475,6 +32554,7 @@ components:
               connection: connection
               toInit: true
               value: "{}"
+              verbatim: true
           queue: queue
         seed: 9
         resource:
@@ -32548,6 +32628,7 @@ components:
         isOptional: true
         type: type
         isList: true
+        verbatim: true
         isFlag: true
         argFormat: argFormat
         name: name
@@ -32641,6 +32722,10 @@ components:
             type: object
           title: (Deprecated) An optional field to provide possible values for validation
           type: array
+        verbatim:
+          title: "A flag to pass the value as written, type-validated but neither\
+            \ rendered nor evaluated"
+          type: boolean
       title: Inputs/Outputs specification
       type: object
     v1Init:
@@ -32831,6 +32916,7 @@ components:
               connection: connection
               toInit: true
               value: "{}"
+              verbatim: true
           queue: queue
         seed: 6
         kind: iterative
@@ -36152,6 +36238,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           seed: 9
           resource:
@@ -36205,6 +36292,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           seed: 1
           numRuns: 3
@@ -36235,6 +36323,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           seed: 6
           kind: iterative
@@ -36261,6 +36350,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           seed: 9
           metric:
@@ -36398,6 +36488,7 @@ components:
           isOptional: true
           type: type
           isList: true
+          verbatim: true
           isFlag: true
           argFormat: argFormat
           name: name
@@ -36446,6 +36537,7 @@ components:
           isOptional: true
           type: type
           isList: true
+          verbatim: true
           isFlag: true
           argFormat: argFormat
           name: name
@@ -36551,6 +36643,7 @@ components:
           isOptional: true
           type: type
           isList: true
+          verbatim: true
           isFlag: true
           argFormat: argFormat
           name: name
@@ -36599,6 +36692,7 @@ components:
           isOptional: true
           type: type
           isList: true
+          verbatim: true
           isFlag: true
           argFormat: argFormat
           name: name
@@ -36822,6 +36916,7 @@ components:
             connection: connection
             toInit: true
             value: "{}"
+            verbatim: true
         version: 8.969579
         mount:
         - ""
@@ -36845,6 +36940,7 @@ components:
           - fields
           - fields
           enabled: true
+        symlinkMode: symlinkMode
         hubRef: hubRef
         description: description
         matrix: "{}"
@@ -36867,6 +36963,7 @@ components:
               connection: connection
               toInit: true
               value: "{}"
+              verbatim: true
           queue: queue
         - presets:
           - presets
@@ -36885,6 +36982,7 @@ components:
               connection: connection
               toInit: true
               value: "{}"
+              verbatim: true
           queue: queue
         cost: 4.459605
         isPreset: true
@@ -36902,6 +37000,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -36950,6 +37049,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -37055,6 +37155,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -37103,6 +37204,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -37326,6 +37428,7 @@ components:
               connection: connection
               toInit: true
               value: "{}"
+              verbatim: true
           version: 3.9015453
           mount:
           - ""
@@ -37349,6 +37452,7 @@ components:
             - fields
             - fields
             enabled: true
+          symlinkMode: symlinkMode
           hubRef: hubRef
           description: description
           matrix: "{}"
@@ -37371,6 +37475,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           - presets:
             - presets
@@ -37389,6 +37494,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           cost: 0.43431398
           isPreset: true
@@ -37456,6 +37562,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           service:
             isExternal: true
@@ -37524,6 +37631,7 @@ components:
               connection: connection
               toInit: true
               value: "{}"
+              verbatim: true
           queue: queue
         service:
           isExternal: true
@@ -37671,6 +37779,10 @@ components:
           items: {}
           title: "Local upload paths: strings or objects with from/to fields"
           type: array
+        symlinkMode:
+          title: "How uploads treat symlinks: resolve-safe, skip, error or resolve-all;\
+            \ skip by default"
+          type: string
         container:
           title: Placeholder for Container
           type: object
@@ -37745,6 +37857,11 @@ components:
           type: object
         pipeline:
           title: "Optional, the uuid of the manual pipeline this run belongs to"
+          type: string
+        upstream:
+          title: |-
+            Optional, the uuid of the run in `pipeline` that made the call,
+            linked to this run with a `call` edge
           type: string
       title: Operation creation
       type: object
@@ -37926,6 +38043,7 @@ components:
         connection: connection
         toInit: true
         value: "{}"
+        verbatim: true
       properties:
         value:
           properties: {}
@@ -37950,6 +38068,10 @@ components:
           nullable: true
           title: A flag to signal to Polyaxon that this param should not be validated
             against io
+          type: boolean
+        verbatim:
+          title: "A flag to pass the value as written, type-validated but neither\
+            \ rendered nor evaluated"
           type: boolean
       title: Param specification
       type: object
@@ -40800,6 +40922,7 @@ components:
       - tb
       - build
       - manual
+      - call
       type: string
     v1RunEdgeLineage:
       properties:
@@ -42095,6 +42218,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -42143,6 +42267,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -42248,6 +42373,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -42296,6 +42422,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -42519,6 +42646,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             version: 3.9015453
             mount:
             - ""
@@ -42542,6 +42670,7 @@ components:
               - fields
               - fields
               enabled: true
+            symlinkMode: symlinkMode
             hubRef: hubRef
             description: description
             matrix: "{}"
@@ -42564,6 +42693,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             - presets:
               - presets
@@ -42582,6 +42712,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             cost: 0.43431398
             isPreset: true
@@ -42649,6 +42780,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             service:
               isExternal: true
@@ -42667,6 +42799,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -42715,6 +42848,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -42820,6 +42954,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -42868,6 +43003,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -43091,6 +43227,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             version: 3.9015453
             mount:
             - ""
@@ -43114,6 +43251,7 @@ components:
               - fields
               - fields
               enabled: true
+            symlinkMode: symlinkMode
             hubRef: hubRef
             description: description
             matrix: "{}"
@@ -43136,6 +43274,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             - presets:
               - presets
@@ -43154,6 +43293,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             cost: 0.43431398
             isPreset: true
@@ -43221,6 +43361,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             service:
               isExternal: true
@@ -43268,6 +43409,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -43316,6 +43458,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -43421,6 +43564,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -43469,6 +43613,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -43692,6 +43837,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             version: 8.969579
             mount:
             - ""
@@ -43715,6 +43861,7 @@ components:
               - fields
               - fields
               enabled: true
+            symlinkMode: symlinkMode
             hubRef: hubRef
             description: description
             matrix: "{}"
@@ -43737,6 +43884,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             - presets:
               - presets
@@ -43755,6 +43903,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             cost: 4.459605
             isPreset: true
@@ -43772,6 +43921,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -43820,6 +43970,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -43925,6 +44076,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -43973,6 +44125,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -44196,6 +44349,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               version: 3.9015453
               mount:
               - ""
@@ -44219,6 +44373,7 @@ components:
                 - fields
                 - fields
                 enabled: true
+              symlinkMode: symlinkMode
               hubRef: hubRef
               description: description
               matrix: "{}"
@@ -44241,6 +44396,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 queue: queue
               - presets:
                 - presets
@@ -44259,6 +44415,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 queue: queue
               cost: 0.43431398
               isPreset: true
@@ -44326,6 +44483,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 queue: queue
               service:
                 isExternal: true
@@ -44394,6 +44552,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             service:
               isExternal: true
@@ -44412,6 +44571,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -44460,6 +44620,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -44565,6 +44726,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -44613,6 +44775,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -44836,6 +44999,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             version: 8.969579
             mount:
             - ""
@@ -44859,6 +45023,7 @@ components:
               - fields
               - fields
               enabled: true
+            symlinkMode: symlinkMode
             hubRef: hubRef
             description: description
             matrix: "{}"
@@ -44881,6 +45046,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             - presets:
               - presets
@@ -44899,6 +45065,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             cost: 4.459605
             isPreset: true
@@ -44916,6 +45083,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -44964,6 +45132,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -45069,6 +45238,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -45117,6 +45287,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -45340,6 +45511,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               version: 3.9015453
               mount:
               - ""
@@ -45363,6 +45535,7 @@ components:
                 - fields
                 - fields
                 enabled: true
+              symlinkMode: symlinkMode
               hubRef: hubRef
               description: description
               matrix: "{}"
@@ -45385,6 +45558,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 queue: queue
               - presets:
                 - presets
@@ -45403,6 +45577,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 queue: queue
               cost: 0.43431398
               isPreset: true
@@ -45470,6 +45645,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 queue: queue
               service:
                 isExternal: true
@@ -45538,6 +45714,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             service:
               isExternal: true
@@ -48172,6 +48349,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -48220,6 +48398,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -48325,6 +48504,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -48373,6 +48553,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -48596,6 +48777,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               version: 3.9015453
               mount:
               - ""
@@ -48619,6 +48801,7 @@ components:
                 - fields
                 - fields
                 enabled: true
+              symlinkMode: symlinkMode
               hubRef: hubRef
               description: description
               matrix: "{}"
@@ -48641,6 +48824,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 queue: queue
               - presets:
                 - presets
@@ -48659,6 +48843,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 queue: queue
               cost: 0.43431398
               isPreset: true
@@ -48726,6 +48911,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 queue: queue
               service:
                 isExternal: true
@@ -48744,6 +48930,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -48792,6 +48979,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -48897,6 +49085,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -48945,6 +49134,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -49168,6 +49358,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               version: 3.9015453
               mount:
               - ""
@@ -49191,6 +49382,7 @@ components:
                 - fields
                 - fields
                 enabled: true
+              symlinkMode: symlinkMode
               hubRef: hubRef
               description: description
               matrix: "{}"
@@ -49213,6 +49405,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 queue: queue
               - presets:
                 - presets
@@ -49231,6 +49424,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 queue: queue
               cost: 0.43431398
               isPreset: true
@@ -49298,6 +49492,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 queue: queue
               service:
                 isExternal: true
@@ -49345,6 +49540,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -49393,6 +49589,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -49498,6 +49695,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -49546,6 +49744,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -49769,6 +49968,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               version: 8.969579
               mount:
               - ""
@@ -49792,6 +49992,7 @@ components:
                 - fields
                 - fields
                 enabled: true
+              symlinkMode: symlinkMode
               hubRef: hubRef
               description: description
               matrix: "{}"
@@ -49814,6 +50015,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 queue: queue
               - presets:
                 - presets
@@ -49832,6 +50034,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 queue: queue
               cost: 4.459605
               isPreset: true
@@ -49849,6 +50052,7 @@ components:
                   isOptional: true
                   type: type
                   isList: true
+                  verbatim: true
                   isFlag: true
                   argFormat: argFormat
                   name: name
@@ -49897,6 +50101,7 @@ components:
                   isOptional: true
                   type: type
                   isList: true
+                  verbatim: true
                   isFlag: true
                   argFormat: argFormat
                   name: name
@@ -50002,6 +50207,7 @@ components:
                   isOptional: true
                   type: type
                   isList: true
+                  verbatim: true
                   isFlag: true
                   argFormat: argFormat
                   name: name
@@ -50050,6 +50256,7 @@ components:
                   isOptional: true
                   type: type
                   isList: true
+                  verbatim: true
                   isFlag: true
                   argFormat: argFormat
                   name: name
@@ -50273,6 +50480,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 version: 3.9015453
                 mount:
                 - ""
@@ -50296,6 +50504,7 @@ components:
                   - fields
                   - fields
                   enabled: true
+                symlinkMode: symlinkMode
                 hubRef: hubRef
                 description: description
                 matrix: "{}"
@@ -50318,6 +50527,7 @@ components:
                       connection: connection
                       toInit: true
                       value: "{}"
+                      verbatim: true
                   queue: queue
                 - presets:
                   - presets
@@ -50336,6 +50546,7 @@ components:
                       connection: connection
                       toInit: true
                       value: "{}"
+                      verbatim: true
                   queue: queue
                 cost: 0.43431398
                 isPreset: true
@@ -50403,6 +50614,7 @@ components:
                       connection: connection
                       toInit: true
                       value: "{}"
+                      verbatim: true
                   queue: queue
                 service:
                   isExternal: true
@@ -50471,6 +50683,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 queue: queue
               service:
                 isExternal: true
@@ -50489,6 +50702,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -50537,6 +50751,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -50642,6 +50857,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -50690,6 +50906,7 @@ components:
                 isOptional: true
                 type: type
                 isList: true
+                verbatim: true
                 isFlag: true
                 argFormat: argFormat
                 name: name
@@ -50913,6 +51130,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               version: 8.969579
               mount:
               - ""
@@ -50936,6 +51154,7 @@ components:
                 - fields
                 - fields
                 enabled: true
+              symlinkMode: symlinkMode
               hubRef: hubRef
               description: description
               matrix: "{}"
@@ -50958,6 +51177,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 queue: queue
               - presets:
                 - presets
@@ -50976,6 +51196,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 queue: queue
               cost: 4.459605
               isPreset: true
@@ -50993,6 +51214,7 @@ components:
                   isOptional: true
                   type: type
                   isList: true
+                  verbatim: true
                   isFlag: true
                   argFormat: argFormat
                   name: name
@@ -51041,6 +51263,7 @@ components:
                   isOptional: true
                   type: type
                   isList: true
+                  verbatim: true
                   isFlag: true
                   argFormat: argFormat
                   name: name
@@ -51146,6 +51369,7 @@ components:
                   isOptional: true
                   type: type
                   isList: true
+                  verbatim: true
                   isFlag: true
                   argFormat: argFormat
                   name: name
@@ -51194,6 +51418,7 @@ components:
                   isOptional: true
                   type: type
                   isList: true
+                  verbatim: true
                   isFlag: true
                   argFormat: argFormat
                   name: name
@@ -51417,6 +51642,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 version: 3.9015453
                 mount:
                 - ""
@@ -51440,6 +51666,7 @@ components:
                   - fields
                   - fields
                   enabled: true
+                symlinkMode: symlinkMode
                 hubRef: hubRef
                 description: description
                 matrix: "{}"
@@ -51462,6 +51689,7 @@ components:
                       connection: connection
                       toInit: true
                       value: "{}"
+                      verbatim: true
                   queue: queue
                 - presets:
                   - presets
@@ -51480,6 +51708,7 @@ components:
                       connection: connection
                       toInit: true
                       value: "{}"
+                      verbatim: true
                   queue: queue
                 cost: 0.43431398
                 isPreset: true
@@ -51547,6 +51776,7 @@ components:
                       connection: connection
                       toInit: true
                       value: "{}"
+                      verbatim: true
                   queue: queue
                 service:
                   isExternal: true
@@ -51615,6 +51845,7 @@ components:
                     connection: connection
                     toInit: true
                     value: "{}"
+                    verbatim: true
                 queue: queue
               service:
                 isExternal: true
@@ -52941,6 +53172,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             seed: 9
             resource:
@@ -52994,6 +53226,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             seed: 1
             numRuns: 3
@@ -53024,6 +53257,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             seed: 6
             kind: iterative
@@ -53050,6 +53284,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             seed: 9
             metric:
@@ -53290,6 +53525,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -53338,6 +53574,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -53443,6 +53680,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -53491,6 +53729,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -53714,6 +53953,7 @@ components:
               connection: connection
               toInit: true
               value: "{}"
+              verbatim: true
           version: 8.969579
           mount:
           - ""
@@ -53737,6 +53977,7 @@ components:
             - fields
             - fields
             enabled: true
+          symlinkMode: symlinkMode
           hubRef: hubRef
           description: description
           matrix: "{}"
@@ -53759,6 +54000,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           - presets:
             - presets
@@ -53777,6 +54019,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           cost: 4.459605
           isPreset: true
@@ -53794,6 +54037,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -53842,6 +54086,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -53947,6 +54192,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -53995,6 +54241,7 @@ components:
               isOptional: true
               type: type
               isList: true
+              verbatim: true
               isFlag: true
               argFormat: argFormat
               name: name
@@ -54218,6 +54465,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             version: 3.9015453
             mount:
             - ""
@@ -54241,6 +54489,7 @@ components:
               - fields
               - fields
               enabled: true
+            symlinkMode: symlinkMode
             hubRef: hubRef
             description: description
             matrix: "{}"
@@ -54263,6 +54512,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             - presets:
               - presets
@@ -54281,6 +54531,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             cost: 0.43431398
             isPreset: true
@@ -54348,6 +54599,7 @@ components:
                   connection: connection
                   toInit: true
                   value: "{}"
+                  verbatim: true
               queue: queue
             service:
               isExternal: true
@@ -54416,6 +54668,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           service:
             isExternal: true
@@ -54449,6 +54702,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -54497,6 +54751,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -54583,6 +54838,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -54631,6 +54887,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -54682,6 +54939,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -54730,6 +54988,7 @@ components:
             isOptional: true
             type: type
             isList: true
+            verbatim: true
             isFlag: true
             argFormat: argFormat
             name: name
@@ -54792,6 +55051,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           - presets:
             - presets
@@ -54810,6 +55070,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           events:
           - ref: ref
@@ -54885,6 +55146,7 @@ components:
                 connection: connection
                 toInit: true
                 value: "{}"
+                verbatim: true
             queue: queue
           name: name
           namespace: namespace
@@ -56473,6 +56735,7 @@ components:
               connection: connection
               toInit: true
               value: "{}"
+              verbatim: true
           queue: queue
         seed: 1
         numRuns: 3
@@ -56980,6 +57243,7 @@ components:
             connection: connection
             toInit: true
             value: "{}"
+            verbatim: true
         queue: queue
       properties:
         hubRef:

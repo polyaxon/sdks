@@ -45,6 +45,7 @@
 |**urlRef** | **String** |  |  [optional] |
 |**component** | [**V1Component**](V1Component.md) |  |  [optional] |
 |**mount** | **List&lt;Object&gt;** |  |  [optional] |
+|**symlinkMode** | **String** |  |  [optional] |
 |**container** | **Object** |  |  [optional] |
 |**cmd** | **Object** |  |  [optional] |
 |**env** | **Map&lt;String, String&gt;** |  |  [optional] |

@@ -86,6 +86,12 @@ export interface V1OperationBody {
      * @memberof V1OperationBody
      */
     pipeline?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof V1OperationBody
+     */
+    upstream?: string;
 }
 
 /**
@@ -116,6 +122,7 @@ export function V1OperationBodyFromJSONTyped(json: any, ignoreDiscriminator: boo
         'tags': !exists(json, 'tags') ? undefined : json['tags'],
         'meta_info': !exists(json, 'meta_info') ? undefined : json['meta_info'],
         'pipeline': !exists(json, 'pipeline') ? undefined : json['pipeline'],
+        'upstream': !exists(json, 'upstream') ? undefined : json['upstream'],
     };
 }
 
@@ -137,6 +144,7 @@ export function V1OperationBodyToJSON(value?: V1OperationBody | null): any {
         'tags': value.tags,
         'meta_info': value.meta_info,
         'pipeline': value.pipeline,
+        'upstream': value.upstream,
     };
 }
 

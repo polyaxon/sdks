@@ -5456,6 +5456,10 @@
           "type": "boolean",
           "x-nullable": true
         },
+        "symlinkMode": {
+          "title": "How uploads treat symlinks: resolve-safe, skip, error or resolve-all; skip by default",
+          "type": "string"
+        },
         "tags": {
           "items": {
             "type": "string"
@@ -7920,6 +7924,10 @@
         "value": {
           "title": "The value of the input/output should be compatible with the type",
           "type": "object"
+        },
+        "verbatim": {
+          "title": "A flag to pass the value as written, type-validated but neither rendered nor evaluated",
+          "type": "boolean"
         }
       },
       "title": "Inputs/Outputs specification",
@@ -9019,6 +9027,10 @@
           },
           "title": "The mapping values",
           "type": "array"
+        },
+        "verbatim": {
+          "title": "A flag to pass the values as written, type-validated but neither rendered nor evaluated",
+          "type": "boolean"
         }
       },
       "title": "Matrix based on map/array either specified manually by the user or passed from another step",
@@ -9466,6 +9478,10 @@
           "type": "boolean",
           "x-nullable": true
         },
+        "symlinkMode": {
+          "title": "How uploads treat symlinks: resolve-safe, skip, error or resolve-all; skip by default",
+          "type": "string"
+        },
         "tags": {
           "items": {
             "type": "string"
@@ -9544,6 +9560,10 @@
           },
           "title": "Optional",
           "type": "array"
+        },
+        "upstream": {
+          "title": "Optional, the uuid of the run in `pipeline` that made the call,\nlinked to this run with a `call` edge",
+          "type": "string"
         }
       },
       "title": "Operation creation",
@@ -9752,6 +9772,10 @@
         "value": {
           "title": "The value to pass, if no ref or search is passed then it corresponds to a literal value",
           "type": "object"
+        },
+        "verbatim": {
+          "title": "A flag to pass the value as written, type-validated but neither rendered nor evaluated",
+          "type": "boolean"
         }
       },
       "title": "Param specification",
@@ -11280,7 +11304,8 @@
         "run",
         "tb",
         "build",
-        "manual"
+        "manual",
+        "call"
       ],
       "type": "string"
     },

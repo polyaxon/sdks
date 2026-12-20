@@ -133,38 +133,41 @@ message Component {
     // Local upload paths: strings or objects with from/to fields
     repeated google.protobuf.Value mount = 38;
 
+    // How uploads treat symlinks: resolve-safe, skip, error or resolve-all; skip by default
+    string symlinkMode = 39;
+
     // Shortcut for run.container
-    Container container = 39;
+    Container container = 40;
 
     // Shortcut for the main container's shell command: a string or a list of lines
-    google.protobuf.Value cmd = 40;
+    google.protobuf.Value cmd = 41;
 
     // Shortcut for the main container's env: names to string values
-    map<string, string> env = 41;
+    map<string, string> env = 42;
 
     // Shortcut for the main container's resources: a value or a request..limit range per resource
-    map<string, google.protobuf.Value> resources = 42;
+    map<string, google.protobuf.Value> resources = 43;
 
     // Shortcut for the dag-only run fields, a dag when no runtime is defined
-    DagShortcut dag = 49;
+    DagShortcut dag = 44;
 
     // Shortcut for the service-only run fields, a service when no runtime is defined
-    ServiceShortcut service = 43;
+    ServiceShortcut service = 45;
 
     // Shortcut for run.environment
-    Environment environment = 44;
+    Environment environment = 46;
 
     // Shortcut for run.init
-    repeated Init init = 45;
+    repeated Init init = 47;
 
     // Shortcut for run.connections
-    repeated string connections = 46;
+    repeated string connections = 48;
 
     // Shortcut for run.sidecars
-    repeated Container sidecars = 47;
+    repeated Container sidecars = 49;
 
     // Shortcut for run.volumes
-    repeated Volume volumes = 48;
+    repeated Volume volumes = 50;
 }
 
 // Nodes are structs here because typed nodes would create an import cycle.

@@ -13,5 +13,6 @@ Name | Type | Description | Notes
 **tags** | **[String]** |  | [optional] 
 **meta_info** | **Object** |  | [optional] 
 **pipeline** | **String** |  | [optional] 
+**upstream** | **String** |  | [optional] 
 
 

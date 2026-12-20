@@ -42,6 +42,7 @@ Name | Type | Description | Notes
 **urlRef** | **String** |  | [optional] 
 **component** | [**V1Component**](V1Component.md) |  | [optional] 
 **mount** | **[Object]** |  | [optional] 
+**symlinkMode** | **String** |  | [optional] 
 **container** | **Object** |  | [optional] 
 **cmd** | **Object** |  | [optional] 
 **env** | **{String: String}** |  | [optional] 

@@ -42,7 +42,8 @@ class V1IO(BaseModel):
     validation: Optional[V1Validation] = None
     delay_validation: Optional[StrictBool] = Field(None, alias="delayValidation")
     options: Optional[conlist(Dict[str, Any])] = None
-    __properties = ["name", "description", "type", "value", "isOptional", "isList", "isFlag", "argFormat", "connection", "toInit", "toEnv", "validation", "delayValidation", "options"]
+    verbatim: Optional[StrictBool] = None
+    __properties = ["name", "description", "type", "value", "isOptional", "isList", "isFlag", "argFormat", "connection", "toInit", "toEnv", "validation", "delayValidation", "options", "verbatim"]
 
     class Config:
         allow_population_by_field_name = True
@@ -95,7 +96,8 @@ class V1IO(BaseModel):
             "to_env": obj.get("toEnv"),
             "validation": V1Validation.from_dict(obj.get("validation")) if obj.get("validation") is not None else None,
             "delay_validation": obj.get("delayValidation"),
-            "options": obj.get("options")
+            "options": obj.get("options"),
+            "verbatim": obj.get("verbatim")
         })
         return _obj
 

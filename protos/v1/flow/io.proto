@@ -49,6 +49,9 @@ message IO {
 
     // (Deprecated) An optional field to provide possible values for validation
     repeated google.protobuf.Struct options = 14;
+
+    // A flag to pass the value as written, type-validated but neither rendered nor evaluated
+    bool verbatim = 15;
 }
 
 // Validation specification based on pydantic
@@ -107,4 +110,7 @@ message Param {
 
     // A flag to signal to Polyaxon that this param should not be validated against io
     bool contextOnly = 7;
+
+    // A flag to pass the value as written, type-validated but neither rendered nor evaluated
+    bool verbatim = 8;
 }

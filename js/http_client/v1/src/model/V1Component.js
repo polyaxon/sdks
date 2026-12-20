@@ -177,6 +177,9 @@ class V1Component {
             if (data.hasOwnProperty('mount')) {
                 obj['mount'] = ApiClient.convertToType(data['mount'], [Object]);
             }
+            if (data.hasOwnProperty('symlinkMode')) {
+                obj['symlinkMode'] = ApiClient.convertToType(data['symlinkMode'], 'String');
+            }
             if (data.hasOwnProperty('container')) {
                 obj['container'] = ApiClient.convertToType(data['container'], Object);
             }
@@ -339,6 +342,10 @@ class V1Component {
         // ensure the json data is an array
         if (!Array.isArray(data['mount'])) {
             throw new Error("Expected the field `mount` to be an array in the JSON data but got " + data['mount']);
+        }
+        // ensure the json data is a string
+        if (data['symlinkMode'] && !(typeof data['symlinkMode'] === 'string' || data['symlinkMode'] instanceof String)) {
+            throw new Error("Expected the field `symlinkMode` to be a primitive type in the JSON string but got " + data['symlinkMode']);
         }
         // validate the optional field `dag`
         if (data['dag']) { // data not null
@@ -572,6 +579,11 @@ V1Component.prototype['component'] = undefined;
  * @member {Array.<Object>} mount
  */
 V1Component.prototype['mount'] = undefined;
+
+/**
+ * @member {String} symlinkMode
+ */
+V1Component.prototype['symlinkMode'] = undefined;
 
 /**
  * @member {Object} container

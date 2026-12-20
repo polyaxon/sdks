@@ -108,6 +108,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property upstream (base name: "upstream")', function() {
+      // uncomment below and update the code to test the property upstream
+      //var instance = new PolyaxonSdk.V1OperationBody();
+      //expect(instance).to.be();
+    });
+
   });
 
 }));
