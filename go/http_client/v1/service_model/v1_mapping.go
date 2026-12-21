@@ -31,6 +31,9 @@ type V1Mapping struct {
 
 	// The mapping values
 	Values []any `json:"values"`
+
+	// A flag to pass the values as written, type-validated but neither rendered nor evaluated
+	Verbatim bool `json:"verbatim,omitempty"`
 }
 
 // Validate validates this v1 mapping

@@ -12,6 +12,7 @@
 |**concurrency** | **Integer** |  |  [optional] |
 |**earlyStopping** | **List&lt;Object&gt;** |  |  [optional] |
 |**nameSuffix** | **String** |  |  [optional] |
+|**verbatim** | **Boolean** |  |  [optional] |
 
 
 

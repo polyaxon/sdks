@@ -4790,7 +4790,11 @@
     "v1Cache": {
       "properties": {
         "disable": {
-          "title": "Optional flag to disable cache, Cache is enabled by default",
+          "title": "(Deprecated) Optional flag to disable the cache, please use enable instead",
+          "type": "boolean"
+        },
+        "enable": {
+          "title": "Optional flag to enable the cache, the cache is disabled by default",
           "type": "boolean"
         },
         "io": {

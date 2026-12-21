@@ -4,6 +4,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**enable** | **bool** |  | [optional] 
 **disable** | **bool** |  | [optional] 
 **ttl** | **int** |  | [optional] 
 **io** | **List[str]** |  | [optional] 

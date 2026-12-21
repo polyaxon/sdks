@@ -24,6 +24,12 @@ export interface V1Cache {
      * @type {boolean}
      * @memberof V1Cache
      */
+    enable?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof V1Cache
+     */
     disable?: boolean;
     /**
      * 
@@ -64,6 +70,7 @@ export function V1CacheFromJSONTyped(json: any, ignoreDiscriminator: boolean): V
     }
     return {
         
+        'enable': !exists(json, 'enable') ? undefined : json['enable'],
         'disable': !exists(json, 'disable') ? undefined : json['disable'],
         'ttl': !exists(json, 'ttl') ? undefined : json['ttl'],
         'io': !exists(json, 'io') ? undefined : json['io'],
@@ -80,6 +87,7 @@ export function V1CacheToJSON(value?: V1Cache | null): any {
     }
     return {
         
+        'enable': value.enable,
         'disable': value.disable,
         'ttl': value.ttl,
         'io': value.io,

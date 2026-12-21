@@ -47,6 +47,9 @@ class V1Cache {
         if (data) {
             obj = obj || new V1Cache();
 
+            if (data.hasOwnProperty('enable')) {
+                obj['enable'] = ApiClient.convertToType(data['enable'], 'Boolean');
+            }
             if (data.hasOwnProperty('disable')) {
                 obj['disable'] = ApiClient.convertToType(data['disable'], 'Boolean');
             }
@@ -85,6 +88,11 @@ class V1Cache {
 }
 
 
+
+/**
+ * @member {Boolean} enable
+ */
+V1Cache.prototype['enable'] = undefined;
 
 /**
  * @member {Boolean} disable

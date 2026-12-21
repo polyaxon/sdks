@@ -18,8 +18,11 @@ import (
 // swagger:model v1Cache
 type V1Cache struct {
 
-	// Optional flag to disable cache, Cache is enabled by default
+	// (Deprecated) Optional flag to disable the cache, please use enable instead
 	Disable bool `json:"disable,omitempty"`
+
+	// Optional flag to enable the cache, the cache is disabled by default
+	Enable bool `json:"enable,omitempty"`
 
 	// Optional Inputs/Outputs' names to consider for the cache, default behavior to consider all inputs/outputs
 	Io []string `json:"io"`

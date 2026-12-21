@@ -24503,6 +24503,7 @@ components:
     v1Build:
       example:
         cache:
+          enable: true
           disable: true
           io:
           - io
@@ -24565,6 +24566,7 @@ components:
       type: object
     v1Cache:
       example:
+        enable: true
         disable: true
         io:
         - io
@@ -24574,8 +24576,12 @@ components:
         - sections
         - sections
       properties:
+        enable:
+          title: "Optional flag to enable the cache, the cache is disabled by default"
+          type: boolean
         disable:
-          title: "Optional flag to disable cache, Cache is enabled by default"
+          title: "(Deprecated) Optional flag to disable the cache, please use enable\
+            \ instead"
           type: boolean
         ttl:
           format: int32
@@ -25091,6 +25097,7 @@ components:
               - command
           podFailurePolicy: "{}"
         cache:
+          enable: true
           disable: true
           io:
           - io
@@ -25116,6 +25123,7 @@ components:
         skipOnUpstreamSkip: true
         build:
           cache:
+            enable: true
             disable: true
             io:
             - io
@@ -25672,6 +25680,7 @@ components:
             - "{}"
             workers: 3
         cache:
+          enable: true
           disable: true
           io:
           - io
@@ -25802,6 +25811,7 @@ components:
         - presets
         build:
           cache:
+            enable: true
             disable: true
             io:
             - io
@@ -26738,6 +26748,7 @@ components:
               - "{}"
               workers: 3
           cache:
+            enable: true
             disable: true
             io:
             - io
@@ -26868,6 +26879,7 @@ components:
           - presets
           build:
             cache:
+              enable: true
               disable: true
               io:
               - io
@@ -27319,6 +27331,7 @@ components:
               - "{}"
               workers: 3
           cache:
+            enable: true
             disable: true
             io:
             - io
@@ -27449,6 +27462,7 @@ components:
           - presets
           build:
             cache:
+              enable: true
               disable: true
               io:
               - io
@@ -27929,6 +27943,7 @@ components:
               - "{}"
               workers: 3
           cache:
+            enable: true
             disable: true
             io:
             - io
@@ -28441,6 +28456,7 @@ components:
                 - "{}"
                 workers: 3
             cache:
+              enable: true
               disable: true
               io:
               - io
@@ -28571,6 +28587,7 @@ components:
             - presets
             build:
               cache:
+                enable: true
                 disable: true
                 io:
                 - io
@@ -28640,6 +28657,7 @@ components:
           - presets
           build:
             cache:
+              enable: true
               disable: true
               io:
               - io
@@ -29091,6 +29109,7 @@ components:
               - "{}"
               workers: 3
           cache:
+            enable: true
             disable: true
             io:
             - io
@@ -29603,6 +29622,7 @@ components:
                 - "{}"
                 workers: 3
             cache:
+              enable: true
               disable: true
               io:
               - io
@@ -29733,6 +29753,7 @@ components:
             - presets
             build:
               cache:
+                enable: true
                 disable: true
                 io:
                 - io
@@ -29802,6 +29823,7 @@ components:
           - presets
           build:
             cache:
+              enable: true
               disable: true
               io:
               - io
@@ -36177,6 +36199,7 @@ components:
         earlyStopping:
         - "{}"
         - "{}"
+        verbatim: true
         concurrency: 6
       properties:
         kind:
@@ -36204,6 +36227,10 @@ components:
           title: "Optional suffix for the names of the generated runs, defaults to\
             \ a short id per run"
           type: string
+        verbatim:
+          title: "A flag to pass the values as written, type-validated but neither\
+            \ rendered nor evaluated"
+          type: boolean
       title: Matrix based on map/array either specified manually by the user or passed
         from another step
       type: object
@@ -36264,6 +36291,7 @@ components:
           earlyStopping:
           - "{}"
           - "{}"
+          verbatim: true
           concurrency: 6
         grid:
           seed: 7
@@ -36896,6 +36924,7 @@ components:
             - "{}"
             workers: 3
         cache:
+          enable: true
           disable: true
           io:
           - io
@@ -37408,6 +37437,7 @@ components:
               - "{}"
               workers: 3
           cache:
+            enable: true
             disable: true
             io:
             - io
@@ -37538,6 +37568,7 @@ components:
           - presets
           build:
             cache:
+              enable: true
               disable: true
               io:
               - io
@@ -37607,6 +37638,7 @@ components:
         - presets
         build:
           cache:
+            enable: true
             disable: true
             io:
             - io
@@ -42626,6 +42658,7 @@ components:
                 - "{}"
                 workers: 3
             cache:
+              enable: true
               disable: true
               io:
               - io
@@ -42756,6 +42789,7 @@ components:
             - presets
             build:
               cache:
+                enable: true
                 disable: true
                 io:
                 - io
@@ -43207,6 +43241,7 @@ components:
                 - "{}"
                 workers: 3
             cache:
+              enable: true
               disable: true
               io:
               - io
@@ -43337,6 +43372,7 @@ components:
             - presets
             build:
               cache:
+                enable: true
                 disable: true
                 io:
                 - io
@@ -43817,6 +43853,7 @@ components:
                 - "{}"
                 workers: 3
             cache:
+              enable: true
               disable: true
               io:
               - io
@@ -44329,6 +44366,7 @@ components:
                   - "{}"
                   workers: 3
               cache:
+                enable: true
                 disable: true
                 io:
                 - io
@@ -44459,6 +44497,7 @@ components:
               - presets
               build:
                 cache:
+                  enable: true
                   disable: true
                   io:
                   - io
@@ -44528,6 +44567,7 @@ components:
             - presets
             build:
               cache:
+                enable: true
                 disable: true
                 io:
                 - io
@@ -44979,6 +45019,7 @@ components:
                 - "{}"
                 workers: 3
             cache:
+              enable: true
               disable: true
               io:
               - io
@@ -45491,6 +45532,7 @@ components:
                   - "{}"
                   workers: 3
               cache:
+                enable: true
                 disable: true
                 io:
                 - io
@@ -45621,6 +45663,7 @@ components:
               - presets
               build:
                 cache:
+                  enable: true
                   disable: true
                   io:
                   - io
@@ -45690,6 +45733,7 @@ components:
             - presets
             build:
               cache:
+                enable: true
                 disable: true
                 io:
                 - io
@@ -48757,6 +48801,7 @@ components:
                   - "{}"
                   workers: 3
               cache:
+                enable: true
                 disable: true
                 io:
                 - io
@@ -48887,6 +48932,7 @@ components:
               - presets
               build:
                 cache:
+                  enable: true
                   disable: true
                   io:
                   - io
@@ -49338,6 +49384,7 @@ components:
                   - "{}"
                   workers: 3
               cache:
+                enable: true
                 disable: true
                 io:
                 - io
@@ -49468,6 +49515,7 @@ components:
               - presets
               build:
                 cache:
+                  enable: true
                   disable: true
                   io:
                   - io
@@ -49948,6 +49996,7 @@ components:
                   - "{}"
                   workers: 3
               cache:
+                enable: true
                 disable: true
                 io:
                 - io
@@ -50460,6 +50509,7 @@ components:
                     - "{}"
                     workers: 3
                 cache:
+                  enable: true
                   disable: true
                   io:
                   - io
@@ -50590,6 +50640,7 @@ components:
                 - presets
                 build:
                   cache:
+                    enable: true
                     disable: true
                     io:
                     - io
@@ -50659,6 +50710,7 @@ components:
               - presets
               build:
                 cache:
+                  enable: true
                   disable: true
                   io:
                   - io
@@ -51110,6 +51162,7 @@ components:
                   - "{}"
                   workers: 3
               cache:
+                enable: true
                 disable: true
                 io:
                 - io
@@ -51622,6 +51675,7 @@ components:
                     - "{}"
                     workers: 3
                 cache:
+                  enable: true
                   disable: true
                   io:
                   - io
@@ -51752,6 +51806,7 @@ components:
                 - presets
                 build:
                   cache:
+                    enable: true
                     disable: true
                     io:
                     - io
@@ -51821,6 +51876,7 @@ components:
               - presets
               build:
                 cache:
+                  enable: true
                   disable: true
                   io:
                   - io
@@ -53198,6 +53254,7 @@ components:
             earlyStopping:
             - "{}"
             - "{}"
+            verbatim: true
             concurrency: 6
           grid:
             seed: 7
@@ -53933,6 +53990,7 @@ components:
               - "{}"
               workers: 3
           cache:
+            enable: true
             disable: true
             io:
             - io
@@ -54445,6 +54503,7 @@ components:
                 - "{}"
                 workers: 3
             cache:
+              enable: true
               disable: true
               io:
               - io
@@ -54575,6 +54634,7 @@ components:
             - presets
             build:
               cache:
+                enable: true
                 disable: true
                 io:
                 - io
@@ -54644,6 +54704,7 @@ components:
           - presets
           build:
             cache:
+              enable: true
               disable: true
               io:
               - io
@@ -55097,6 +55158,7 @@ components:
                 - command
             podFailurePolicy: "{}"
           cache:
+            enable: true
             disable: true
             io:
             - io
@@ -55122,6 +55184,7 @@ components:
           skipOnUpstreamSkip: true
           build:
             cache:
+              enable: true
               disable: true
               io:
               - io

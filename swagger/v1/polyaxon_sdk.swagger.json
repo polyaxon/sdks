@@ -22454,9 +22454,13 @@
     "v1Cache": {
       "type": "object",
       "properties": {
+        "enable": {
+          "type": "boolean",
+          "title": "Optional flag to enable the cache, the cache is disabled by default"
+        },
         "disable": {
           "type": "boolean",
-          "title": "Optional flag to disable cache, Cache is enabled by default"
+          "title": "(Deprecated) Optional flag to disable the cache, please use enable instead"
         },
         "ttl": {
           "type": "integer",

@@ -7,6 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**enable** | **Boolean** |  |  [optional] |
 |**disable** | **Boolean** |  |  [optional] |
 |**ttl** | **Integer** |  |  [optional] |
 |**io** | **List&lt;String&gt;** |  |  [optional] |

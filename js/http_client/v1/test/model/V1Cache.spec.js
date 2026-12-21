@@ -54,6 +54,12 @@
       //expect(instance).to.be.a(PolyaxonSdk.V1Cache);
     });
 
+    it('should have the property enable (base name: "enable")', function() {
+      // uncomment below and update the code to test the property enable
+      //var instance = new PolyaxonSdk.V1Cache();
+      //expect(instance).to.be();
+    });
+
     it('should have the property disable (base name: "disable")', function() {
       // uncomment below and update the code to test the property disable
       //var instance = new PolyaxonSdk.V1Cache();

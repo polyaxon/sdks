@@ -27,11 +27,12 @@ class V1Cache(BaseModel):
     """
     V1Cache
     """
+    enable: Optional[StrictBool] = None
     disable: Optional[StrictBool] = None
     ttl: Optional[StrictInt] = None
     io: Optional[conlist(StrictStr)] = None
     sections: Optional[conlist(StrictStr)] = None
-    __properties = ["disable", "ttl", "io", "sections"]
+    __properties = ["enable", "disable", "ttl", "io", "sections"]
 
     class Config:
         allow_population_by_field_name = True
@@ -68,6 +69,7 @@ class V1Cache(BaseModel):
             return V1Cache.parse_obj(obj)
 
         _obj = V1Cache.parse_obj({
+            "enable": obj.get("enable"),
             "disable": obj.get("disable"),
             "ttl": obj.get("ttl"),
             "io": obj.get("io"),

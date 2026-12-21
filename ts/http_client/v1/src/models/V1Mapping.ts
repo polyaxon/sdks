@@ -49,6 +49,12 @@ export interface V1Mapping {
      * @memberof V1Mapping
      */
     nameSuffix?: string;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof V1Mapping
+     */
+    verbatim?: boolean;
 }
 
 /**
@@ -75,6 +81,7 @@ export function V1MappingFromJSONTyped(json: any, ignoreDiscriminator: boolean):
         'concurrency': !exists(json, 'concurrency') ? undefined : json['concurrency'],
         'earlyStopping': !exists(json, 'earlyStopping') ? undefined : json['earlyStopping'],
         'nameSuffix': !exists(json, 'nameSuffix') ? undefined : json['nameSuffix'],
+        'verbatim': !exists(json, 'verbatim') ? undefined : json['verbatim'],
     };
 }
 
@@ -92,6 +99,7 @@ export function V1MappingToJSON(value?: V1Mapping | null): any {
         'concurrency': value.concurrency,
         'earlyStopping': value.earlyStopping,
         'nameSuffix': value.nameSuffix,
+        'verbatim': value.verbatim,
     };
 }
 

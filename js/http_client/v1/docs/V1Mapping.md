@@ -9,5 +9,6 @@ Name | Type | Description | Notes
 **concurrency** | **Number** |  | [optional] 
 **earlyStopping** | **[Object]** |  | [optional] 
 **nameSuffix** | **String** |  | [optional] 
+**verbatim** | **Boolean** |  | [optional] 
 
 

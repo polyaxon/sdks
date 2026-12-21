@@ -70,6 +70,10 @@ public class V1Mapping {
   @SerializedName(SERIALIZED_NAME_NAME_SUFFIX)
   private String nameSuffix;
 
+  public static final String SERIALIZED_NAME_VERBATIM = "verbatim";
+  @SerializedName(SERIALIZED_NAME_VERBATIM)
+  private Boolean verbatim;
+
   public V1Mapping() {
   }
 
@@ -199,6 +203,28 @@ public class V1Mapping {
   }
 
 
+  public V1Mapping verbatim(Boolean verbatim) {
+    
+    this.verbatim = verbatim;
+    return this;
+  }
+
+   /**
+   * Get verbatim
+   * @return verbatim
+  **/
+  @javax.annotation.Nullable
+
+  public Boolean getVerbatim() {
+    return verbatim;
+  }
+
+
+  public void setVerbatim(Boolean verbatim) {
+    this.verbatim = verbatim;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -213,12 +239,13 @@ public class V1Mapping {
         Objects.equals(this.values, v1Mapping.values) &&
         Objects.equals(this.concurrency, v1Mapping.concurrency) &&
         Objects.equals(this.earlyStopping, v1Mapping.earlyStopping) &&
-        Objects.equals(this.nameSuffix, v1Mapping.nameSuffix);
+        Objects.equals(this.nameSuffix, v1Mapping.nameSuffix) &&
+        Objects.equals(this.verbatim, v1Mapping.verbatim);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(kind, values, concurrency, earlyStopping, nameSuffix);
+    return Objects.hash(kind, values, concurrency, earlyStopping, nameSuffix, verbatim);
   }
 
   @Override
@@ -230,6 +257,7 @@ public class V1Mapping {
     sb.append("    concurrency: ").append(toIndentedString(concurrency)).append("\n");
     sb.append("    earlyStopping: ").append(toIndentedString(earlyStopping)).append("\n");
     sb.append("    nameSuffix: ").append(toIndentedString(nameSuffix)).append("\n");
+    sb.append("    verbatim: ").append(toIndentedString(verbatim)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -257,6 +285,7 @@ public class V1Mapping {
     openapiFields.add("concurrency");
     openapiFields.add("earlyStopping");
     openapiFields.add("nameSuffix");
+    openapiFields.add("verbatim");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

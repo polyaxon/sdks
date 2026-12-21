@@ -50,6 +50,10 @@ import org.openapitools.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class V1Cache {
+  public static final String SERIALIZED_NAME_ENABLE = "enable";
+  @SerializedName(SERIALIZED_NAME_ENABLE)
+  private Boolean enable;
+
   public static final String SERIALIZED_NAME_DISABLE = "disable";
   @SerializedName(SERIALIZED_NAME_DISABLE)
   private Boolean disable;
@@ -68,6 +72,28 @@ public class V1Cache {
 
   public V1Cache() {
   }
+
+  public V1Cache enable(Boolean enable) {
+    
+    this.enable = enable;
+    return this;
+  }
+
+   /**
+   * Get enable
+   * @return enable
+  **/
+  @javax.annotation.Nullable
+
+  public Boolean getEnable() {
+    return enable;
+  }
+
+
+  public void setEnable(Boolean enable) {
+    this.enable = enable;
+  }
+
 
   public V1Cache disable(Boolean disable) {
     
@@ -183,7 +209,8 @@ public class V1Cache {
       return false;
     }
     V1Cache v1Cache = (V1Cache) o;
-    return Objects.equals(this.disable, v1Cache.disable) &&
+    return Objects.equals(this.enable, v1Cache.enable) &&
+        Objects.equals(this.disable, v1Cache.disable) &&
         Objects.equals(this.ttl, v1Cache.ttl) &&
         Objects.equals(this.io, v1Cache.io) &&
         Objects.equals(this.sections, v1Cache.sections);
@@ -191,13 +218,14 @@ public class V1Cache {
 
   @Override
   public int hashCode() {
-    return Objects.hash(disable, ttl, io, sections);
+    return Objects.hash(enable, disable, ttl, io, sections);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class V1Cache {\n");
+    sb.append("    enable: ").append(toIndentedString(enable)).append("\n");
     sb.append("    disable: ").append(toIndentedString(disable)).append("\n");
     sb.append("    ttl: ").append(toIndentedString(ttl)).append("\n");
     sb.append("    io: ").append(toIndentedString(io)).append("\n");
@@ -224,6 +252,7 @@ public class V1Cache {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
+    openapiFields.add("enable");
     openapiFields.add("disable");
     openapiFields.add("ttl");
     openapiFields.add("io");

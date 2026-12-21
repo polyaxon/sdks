@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **concurrency** | **int** |  | [optional] 
 **early_stopping** | **List[object]** |  | [optional] 
 **name_suffix** | **str** |  | [optional] 
+**verbatim** | **bool** |  | [optional] 
 
 ## Example
 

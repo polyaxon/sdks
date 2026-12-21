@@ -21,7 +21,7 @@ import json
 
 
 from typing import Any, Dict, List, Optional
-from pydantic import BaseModel, Field, StrictInt, StrictStr, conlist
+from pydantic import BaseModel, Field, StrictBool, StrictInt, StrictStr, conlist
 
 class V1Mapping(BaseModel):
     """
@@ -32,7 +32,8 @@ class V1Mapping(BaseModel):
     concurrency: Optional[StrictInt] = None
     early_stopping: Optional[conlist(Dict[str, Any])] = Field(None, alias="earlyStopping")
     name_suffix: Optional[StrictStr] = Field(None, alias="nameSuffix")
-    __properties = ["kind", "values", "concurrency", "earlyStopping", "nameSuffix"]
+    verbatim: Optional[StrictBool] = None
+    __properties = ["kind", "values", "concurrency", "earlyStopping", "nameSuffix", "verbatim"]
 
     class Config:
         allow_population_by_field_name = True
@@ -73,7 +74,8 @@ class V1Mapping(BaseModel):
             "values": obj.get("values"),
             "concurrency": obj.get("concurrency"),
             "early_stopping": obj.get("earlyStopping"),
-            "name_suffix": obj.get("nameSuffix")
+            "name_suffix": obj.get("nameSuffix"),
+            "verbatim": obj.get("verbatim")
         })
         return _obj
 

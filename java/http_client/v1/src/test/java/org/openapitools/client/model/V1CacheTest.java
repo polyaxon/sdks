@@ -40,6 +40,14 @@ public class V1CacheTest {
     }
 
     /**
+     * Test the property 'enable'
+     */
+    @Test
+    public void enableTest() {
+        // TODO: test enable
+    }
+
+    /**
      * Test the property 'disable'
      */
     @Test

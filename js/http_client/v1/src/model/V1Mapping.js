@@ -62,6 +62,9 @@ class V1Mapping {
             if (data.hasOwnProperty('nameSuffix')) {
                 obj['nameSuffix'] = ApiClient.convertToType(data['nameSuffix'], 'String');
             }
+            if (data.hasOwnProperty('verbatim')) {
+                obj['verbatim'] = ApiClient.convertToType(data['verbatim'], 'Boolean');
+            }
         }
         return obj;
     }
@@ -122,6 +125,11 @@ V1Mapping.prototype['earlyStopping'] = undefined;
  * @member {String} nameSuffix
  */
 V1Mapping.prototype['nameSuffix'] = undefined;
+
+/**
+ * @member {Boolean} verbatim
+ */
+V1Mapping.prototype['verbatim'] = undefined;
 
 
 

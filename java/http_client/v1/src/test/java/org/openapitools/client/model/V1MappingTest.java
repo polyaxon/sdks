@@ -79,4 +79,12 @@ public class V1MappingTest {
         // TODO: test nameSuffix
     }
 
+    /**
+     * Test the property 'verbatim'
+     */
+    @Test
+    public void verbatimTest() {
+        // TODO: test verbatim
+    }
+
 }
