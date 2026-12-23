@@ -18,5 +18,6 @@ Name | Type | Description | Notes
 **cmd** | **Object** |  | [optional] 
 **env** | **{String: String}** |  | [optional] 
 **resources** | **{String: Object}** |  | [optional] 
+**kubernetes** | [**V1Environment**](V1Environment.md) |  | [optional] 
 
 

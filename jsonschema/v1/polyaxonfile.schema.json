@@ -5265,6 +5265,10 @@
           "title": "Optional authored kind: component or operation",
           "type": "string"
         },
+        "kubernetes": {
+          "$ref": "#/definitions/v1Environment",
+          "title": "Kubernetes section, environment is its older name"
+        },
         "matrix": {
           "oneOf": [
             {
@@ -5836,6 +5840,10 @@
           "title": "Optional component kind, should be equal to 'dag'",
           "type": "string"
         },
+        "kubernetes": {
+          "$ref": "#/definitions/v1Environment",
+          "title": "Kubernetes section, environment is its older name"
+        },
         "operations": {
           "items": {
             "$ref": "#/definitions/v1Operation"
@@ -6074,6 +6082,10 @@
           },
           "title": "Optional init connections section",
           "type": "array"
+        },
+        "kubernetes": {
+          "$ref": "#/definitions/v1Environment",
+          "title": "Kubernetes section, environment is its older name"
         },
         "replicas": {
           "format": "int32",
@@ -8163,6 +8175,10 @@
           "title": "Optional component kind, should be equal to 'job'",
           "type": "string"
         },
+        "kubernetes": {
+          "$ref": "#/definitions/v1Environment",
+          "title": "Kubernetes section, environment is its older name"
+        },
         "resources": {
           "$ref": "#/definitions/v1Component/properties/resources",
           "additionalProperties": {},
@@ -8283,6 +8299,10 @@
           },
           "title": "Optional init connections section",
           "type": "array"
+        },
+        "kubernetes": {
+          "$ref": "#/definitions/v1Environment",
+          "title": "Kubernetes section, environment is its older name"
         },
         "replicas": {
           "format": "int32",
@@ -9286,6 +9306,10 @@
         "kind": {
           "title": "Optional authored kind: component or operation",
           "type": "string"
+        },
+        "kubernetes": {
+          "$ref": "#/definitions/v1Environment",
+          "title": "Kubernetes section, environment is its older name"
         },
         "matrix": {
           "oneOf": [
@@ -10933,6 +10957,10 @@
           "title": "Optional init connections section",
           "type": "array"
         },
+        "kubernetes": {
+          "$ref": "#/definitions/v1Environment",
+          "title": "Kubernetes section, environment is its older name"
+        },
         "maxReplicas": {
           "format": "int32",
           "type": "integer"
@@ -11872,6 +11900,10 @@
           "default": "service",
           "title": "Optional component kind, should be equal to 'service'",
           "type": "string"
+        },
+        "kubernetes": {
+          "$ref": "#/definitions/v1Environment",
+          "title": "Kubernetes section, environment is its older name"
         },
         "ports": {
           "items": {

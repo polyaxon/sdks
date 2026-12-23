@@ -458,4 +458,12 @@ public class V1ComponentTest {
         // TODO: test volumes
     }
 
+    /**
+     * Test the property 'kubernetes'
+     */
+    @Test
+    public void kubernetesTest() {
+        // TODO: test kubernetes
+    }
+
 }

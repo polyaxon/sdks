@@ -169,4 +169,7 @@ message Operation {
 
     // Shortcut for run.volumes
     repeated Volume volumes = 50;
+
+    // Kubernetes section, environment is its older name
+    Environment kubernetes = 51;
 }

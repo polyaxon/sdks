@@ -92,6 +92,12 @@ export interface V1DaskReplica {
      * @memberof V1DaskReplica
      */
     resources?: { [key: string]: any; };
+    /**
+     * 
+     * @type {V1Environment}
+     * @memberof V1DaskReplica
+     */
+    kubernetes?: V1Environment;
 }
 
 /**
@@ -123,6 +129,7 @@ export function V1DaskReplicaFromJSONTyped(json: any, ignoreDiscriminator: boole
         'cmd': !exists(json, 'cmd') ? undefined : json['cmd'],
         'env': !exists(json, 'env') ? undefined : json['env'],
         'resources': !exists(json, 'resources') ? undefined : json['resources'],
+        'kubernetes': !exists(json, 'kubernetes') ? undefined : V1EnvironmentFromJSON(json['kubernetes']),
     };
 }
 
@@ -145,6 +152,7 @@ export function V1DaskReplicaToJSON(value?: V1DaskReplica | null): any {
         'cmd': value.cmd,
         'env': value.env,
         'resources': value.resources,
+        'kubernetes': V1EnvironmentToJSON(value.kubernetes),
     };
 }
 

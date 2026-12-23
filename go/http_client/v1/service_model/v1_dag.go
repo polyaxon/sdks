@@ -38,6 +38,9 @@ type V1Dag struct {
 	// Optional component kind, should be equal to 'dag'
 	Kind *string `json:"kind,omitempty"`
 
+	// Kubernetes section, environment is its older name
+	Kubernetes *V1Environment `json:"kubernetes,omitempty"`
+
 	// Ops used in the graph
 	Operations []*V1Operation `json:"operations"`
 
@@ -54,6 +57,10 @@ func (m *V1Dag) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateEnvironment(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateKubernetes(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -120,6 +127,29 @@ func (m *V1Dag) validateEnvironment(formats strfmt.Registry) error {
 	return nil
 }
 
+func (m *V1Dag) validateKubernetes(formats strfmt.Registry) error {
+	if swag.IsZero(m.Kubernetes) { // not required
+		return nil
+	}
+
+	if m.Kubernetes != nil {
+		if err := m.Kubernetes.Validate(formats); err != nil {
+			ve := new(errors.Validation)
+			if stderrors.As(err, &ve) {
+				return ve.ValidateName("kubernetes")
+			}
+			ce := new(errors.CompositeError)
+			if stderrors.As(err, &ce) {
+				return ce.ValidateName("kubernetes")
+			}
+
+			return err
+		}
+	}
+
+	return nil
+}
+
 func (m *V1Dag) validateOperations(formats strfmt.Registry) error {
 	if swag.IsZero(m.Operations) { // not required
 		return nil
@@ -159,6 +189,10 @@ func (m *V1Dag) ContextValidate(ctx context.Context, formats strfmt.Registry) er
 	}
 
 	if err := m.contextValidateEnvironment(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateKubernetes(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -217,6 +251,31 @@ func (m *V1Dag) contextValidateEnvironment(ctx context.Context, formats strfmt.R
 			ce := new(errors.CompositeError)
 			if stderrors.As(err, &ce) {
 				return ce.ValidateName("environment")
+			}
+
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *V1Dag) contextValidateKubernetes(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Kubernetes != nil {
+
+		if swag.IsZero(m.Kubernetes) { // not required
+			return nil
+		}
+
+		if err := m.Kubernetes.ContextValidate(ctx, formats); err != nil {
+			ve := new(errors.Validation)
+			if stderrors.As(err, &ve) {
+				return ve.ValidateName("kubernetes")
+			}
+			ce := new(errors.CompositeError)
+			if stderrors.As(err, &ce) {
+				return ce.ValidateName("kubernetes")
 			}
 
 			return err

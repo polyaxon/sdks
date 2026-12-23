@@ -416,6 +416,12 @@ export interface V1Component {
      * @memberof V1Component
      */
     volumes?: Array<object>;
+    /**
+     * 
+     * @type {V1Environment}
+     * @memberof V1Component
+     */
+    kubernetes?: V1Environment;
 }
 
 /**
@@ -487,6 +493,7 @@ export function V1ComponentFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'connections': !exists(json, 'connections') ? undefined : json['connections'],
         'sidecars': !exists(json, 'sidecars') ? undefined : json['sidecars'],
         'volumes': !exists(json, 'volumes') ? undefined : json['volumes'],
+        'kubernetes': !exists(json, 'kubernetes') ? undefined : V1EnvironmentFromJSON(json['kubernetes']),
     };
 }
 
@@ -549,6 +556,7 @@ export function V1ComponentToJSON(value?: V1Component | null): any {
         'connections': value.connections,
         'sidecars': value.sidecars,
         'volumes': value.volumes,
+        'kubernetes': V1EnvironmentToJSON(value.kubernetes),
     };
 }
 

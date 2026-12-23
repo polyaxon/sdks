@@ -111,6 +111,10 @@ public class V1Service {
   @SerializedName(SERIALIZED_NAME_RESOURCES)
   private Map<String, Object> resources = new HashMap<>();
 
+  public static final String SERIALIZED_NAME_KUBERNETES = "kubernetes";
+  @SerializedName(SERIALIZED_NAME_KUBERNETES)
+  private V1Environment kubernetes;
+
   public V1Service() {
   }
 
@@ -478,6 +482,28 @@ public class V1Service {
   }
 
 
+  public V1Service kubernetes(V1Environment kubernetes) {
+    
+    this.kubernetes = kubernetes;
+    return this;
+  }
+
+   /**
+   * Get kubernetes
+   * @return kubernetes
+  **/
+  @javax.annotation.Nullable
+
+  public V1Environment getKubernetes() {
+    return kubernetes;
+  }
+
+
+  public void setKubernetes(V1Environment kubernetes) {
+    this.kubernetes = kubernetes;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -501,7 +527,8 @@ public class V1Service {
         Objects.equals(this.replicas, v1Service.replicas) &&
         Objects.equals(this.cmd, v1Service.cmd) &&
         Objects.equals(this.env, v1Service.env) &&
-        Objects.equals(this.resources, v1Service.resources);
+        Objects.equals(this.resources, v1Service.resources) &&
+        Objects.equals(this.kubernetes, v1Service.kubernetes);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -510,7 +537,7 @@ public class V1Service {
 
   @Override
   public int hashCode() {
-    return Objects.hash(kind, environment, connections, volumes, init, sidecars, container, ports, rewritePath, isExternal, replicas, cmd, env, resources);
+    return Objects.hash(kind, environment, connections, volumes, init, sidecars, container, ports, rewritePath, isExternal, replicas, cmd, env, resources, kubernetes);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -538,6 +565,7 @@ public class V1Service {
     sb.append("    cmd: ").append(toIndentedString(cmd)).append("\n");
     sb.append("    env: ").append(toIndentedString(env)).append("\n");
     sb.append("    resources: ").append(toIndentedString(resources)).append("\n");
+    sb.append("    kubernetes: ").append(toIndentedString(kubernetes)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -574,6 +602,7 @@ public class V1Service {
     openapiFields.add("cmd");
     openapiFields.add("env");
     openapiFields.add("resources");
+    openapiFields.add("kubernetes");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -635,6 +664,10 @@ public class V1Service {
       // ensure the optional json data is an array if present
       if (jsonObj.get("ports") != null && !jsonObj.get("ports").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `ports` to be an array in the JSON string but got `%s`", jsonObj.get("ports").toString()));
+      }
+      // validate the optional field `kubernetes`
+      if (jsonObj.get("kubernetes") != null && !jsonObj.get("kubernetes").isJsonNull()) {
+        V1Environment.validateJsonObject(jsonObj.getAsJsonObject("kubernetes"));
       }
   }
 

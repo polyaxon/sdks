@@ -86,6 +86,12 @@ export interface V1Dag {
      * @memberof V1Dag
      */
     volumes?: Array<object>;
+    /**
+     * 
+     * @type {V1Environment}
+     * @memberof V1Dag
+     */
+    kubernetes?: V1Environment;
 }
 
 /**
@@ -115,6 +121,7 @@ export function V1DagFromJSONTyped(json: any, ignoreDiscriminator: boolean): V1D
         'environment': !exists(json, 'environment') ? undefined : V1EnvironmentFromJSON(json['environment']),
         'connections': !exists(json, 'connections') ? undefined : json['connections'],
         'volumes': !exists(json, 'volumes') ? undefined : json['volumes'],
+        'kubernetes': !exists(json, 'kubernetes') ? undefined : V1EnvironmentFromJSON(json['kubernetes']),
     };
 }
 
@@ -135,6 +142,7 @@ export function V1DagToJSON(value?: V1Dag | null): any {
         'environment': V1EnvironmentToJSON(value.environment),
         'connections': value.connections,
         'volumes': value.volumes,
+        'kubernetes': V1EnvironmentToJSON(value.kubernetes),
     };
 }
 

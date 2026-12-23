@@ -94,7 +94,8 @@ class V1Operation(BaseModel):
     connections: Optional[conlist(StrictStr)] = None
     sidecars: Optional[conlist(Dict[str, Any])] = None
     volumes: Optional[conlist(Dict[str, Any])] = None
-    __properties = ["version", "kind", "name", "description", "tags", "presets", "queue", "cache", "namespace", "termination", "plugins", "schedule", "events", "hooks", "dependencies", "trigger", "conditions", "skipOnUpstreamSkip", "inputs", "outputs", "matrix", "joins", "params", "strictParams", "runPatch", "patchStrategy", "isPreset", "isApproved", "template", "build", "cost", "run", "pathRef", "hubRef", "dagRef", "urlRef", "component", "mount", "symlinkMode", "container", "cmd", "env", "resources", "dag", "service", "environment", "init", "connections", "sidecars", "volumes"]
+    kubernetes: Optional[V1Environment] = None
+    __properties = ["version", "kind", "name", "description", "tags", "presets", "queue", "cache", "namespace", "termination", "plugins", "schedule", "events", "hooks", "dependencies", "trigger", "conditions", "skipOnUpstreamSkip", "inputs", "outputs", "matrix", "joins", "params", "strictParams", "runPatch", "patchStrategy", "isPreset", "isApproved", "template", "build", "cost", "run", "pathRef", "hubRef", "dagRef", "urlRef", "component", "mount", "symlinkMode", "container", "cmd", "env", "resources", "dag", "service", "environment", "init", "connections", "sidecars", "volumes", "kubernetes"]
 
     class Config:
         allow_population_by_field_name = True
@@ -195,6 +196,9 @@ class V1Operation(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['init'] = _items
+        # override the default output from pydantic by calling `to_dict()` of kubernetes
+        if self.kubernetes:
+            _dict['kubernetes'] = self.kubernetes.to_dict()
         # set to None if strict_params (nullable) is None
         # and __fields_set__ contains the field
         if self.strict_params is None and "strict_params" in self.__fields_set__:
@@ -266,7 +270,8 @@ class V1Operation(BaseModel):
             "init": [V1Init.from_dict(_item) for _item in obj.get("init")] if obj.get("init") is not None else None,
             "connections": obj.get("connections"),
             "sidecars": obj.get("sidecars"),
-            "volumes": obj.get("volumes")
+            "volumes": obj.get("volumes"),
+            "kubernetes": V1Environment.from_dict(obj.get("kubernetes")) if obj.get("kubernetes") is not None else None
         })
         return _obj
 

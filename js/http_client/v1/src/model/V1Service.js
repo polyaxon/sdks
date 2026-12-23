@@ -91,6 +91,9 @@ class V1Service {
             if (data.hasOwnProperty('resources')) {
                 obj['resources'] = ApiClient.convertToType(data['resources'], {'String': Object});
             }
+            if (data.hasOwnProperty('kubernetes')) {
+                obj['kubernetes'] = V1Environment.constructFromObject(data['kubernetes']);
+            }
         }
         return obj;
     }
@@ -134,6 +137,10 @@ class V1Service {
         // ensure the json data is an array
         if (!Array.isArray(data['ports'])) {
             throw new Error("Expected the field `ports` to be an array in the JSON data but got " + data['ports']);
+        }
+        // validate the optional field `kubernetes`
+        if (data['kubernetes']) { // data not null
+          V1Environment.validateJSON(data['kubernetes']);
         }
 
         return true;
@@ -217,6 +224,11 @@ V1Service.prototype['env'] = undefined;
  * @member {Object.<String, Object>} resources
  */
 V1Service.prototype['resources'] = undefined;
+
+/**
+ * @member {module:model/V1Environment} kubernetes
+ */
+V1Service.prototype['kubernetes'] = undefined;
 
 
 

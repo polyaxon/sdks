@@ -102,6 +102,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property kubernetes (base name: "kubernetes")', function() {
+      // uncomment below and update the code to test the property kubernetes
+      //var instance = new PolyaxonSdk.V1Dag();
+      //expect(instance).to.be();
+    });
+
   });
 
 }));

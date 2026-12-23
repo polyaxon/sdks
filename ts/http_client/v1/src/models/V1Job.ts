@@ -92,6 +92,12 @@ export interface V1Job {
      * @memberof V1Job
      */
     resources?: { [key: string]: any; };
+    /**
+     * 
+     * @type {V1Environment}
+     * @memberof V1Job
+     */
+    kubernetes?: V1Environment;
 }
 
 /**
@@ -123,6 +129,7 @@ export function V1JobFromJSONTyped(json: any, ignoreDiscriminator: boolean): V1J
         'cmd': !exists(json, 'cmd') ? undefined : json['cmd'],
         'env': !exists(json, 'env') ? undefined : json['env'],
         'resources': !exists(json, 'resources') ? undefined : json['resources'],
+        'kubernetes': !exists(json, 'kubernetes') ? undefined : V1EnvironmentFromJSON(json['kubernetes']),
     };
 }
 
@@ -145,6 +152,7 @@ export function V1JobToJSON(value?: V1Job | null): any {
         'cmd': value.cmd,
         'env': value.env,
         'resources': value.resources,
+        'kubernetes': V1EnvironmentToJSON(value.kubernetes),
     };
 }
 

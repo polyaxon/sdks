@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **environment** | [**V1Environment**](V1Environment.md) |  | [optional] 
 **connections** | **List[str]** |  | [optional] 
 **volumes** | **List[object]** | Volumes is a list of volumes that can be mounted. | [optional] 
+**kubernetes** | [**V1Environment**](V1Environment.md) |  | [optional] 
 
 ## Example
 

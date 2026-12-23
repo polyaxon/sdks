@@ -49,6 +49,9 @@ message RayReplica {
 
   // Main container resource quantities or request..limit ranges
   map<string, google.protobuf.Value> resources = 14;
+
+  // Kubernetes section, environment is its older name
+  Environment kubernetes = 15;
 }
 
 // Autoscaler options for Ray cluster

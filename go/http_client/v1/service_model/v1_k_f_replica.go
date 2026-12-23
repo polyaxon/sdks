@@ -38,6 +38,9 @@ type V1KFReplica struct {
 	// Optional init connections section
 	Init []*V1Init `json:"init"`
 
+	// Kubernetes section, environment is its older name
+	Kubernetes *V1Environment `json:"kubernetes,omitempty"`
+
 	// Number of replicas
 	Replicas int32 `json:"replicas,omitempty"`
 
@@ -60,6 +63,10 @@ func (m *V1KFReplica) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateInit(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateKubernetes(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -122,6 +129,29 @@ func (m *V1KFReplica) validateInit(formats strfmt.Registry) error {
 	return nil
 }
 
+func (m *V1KFReplica) validateKubernetes(formats strfmt.Registry) error {
+	if swag.IsZero(m.Kubernetes) { // not required
+		return nil
+	}
+
+	if m.Kubernetes != nil {
+		if err := m.Kubernetes.Validate(formats); err != nil {
+			ve := new(errors.Validation)
+			if stderrors.As(err, &ve) {
+				return ve.ValidateName("kubernetes")
+			}
+			ce := new(errors.CompositeError)
+			if stderrors.As(err, &ce) {
+				return ce.ValidateName("kubernetes")
+			}
+
+			return err
+		}
+	}
+
+	return nil
+}
+
 // ContextValidate validate this v1 k f replica based on the context it is used
 func (m *V1KFReplica) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
@@ -131,6 +161,10 @@ func (m *V1KFReplica) ContextValidate(ctx context.Context, formats strfmt.Regist
 	}
 
 	if err := m.contextValidateInit(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateKubernetes(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -189,6 +223,31 @@ func (m *V1KFReplica) contextValidateInit(ctx context.Context, formats strfmt.Re
 			}
 		}
 
+	}
+
+	return nil
+}
+
+func (m *V1KFReplica) contextValidateKubernetes(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Kubernetes != nil {
+
+		if swag.IsZero(m.Kubernetes) { // not required
+			return nil
+		}
+
+		if err := m.Kubernetes.ContextValidate(ctx, formats); err != nil {
+			ve := new(errors.Validation)
+			if stderrors.As(err, &ve) {
+				return ve.ValidateName("kubernetes")
+			}
+			ce := new(errors.CompositeError)
+			if stderrors.As(err, &ce) {
+				return ce.ValidateName("kubernetes")
+			}
+
+			return err
+		}
 	}
 
 	return nil

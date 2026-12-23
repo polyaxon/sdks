@@ -36,4 +36,7 @@ message Dag {
 
     // Volumes is a list of volumes that can be mounted.
     repeated Volume volumes = 9;
+
+    // Kubernetes section, environment is its older name
+    Environment kubernetes = 10;
 }

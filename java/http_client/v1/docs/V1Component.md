@@ -57,6 +57,7 @@
 |**connections** | **List&lt;String&gt;** |  |  [optional] |
 |**sidecars** | **List&lt;Object&gt;** |  |  [optional] |
 |**volumes** | **List&lt;Object&gt;** |  |  [optional] |
+|**kubernetes** | [**V1Environment**](V1Environment.md) |  |  [optional] |
 
 
 

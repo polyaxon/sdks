@@ -43,7 +43,8 @@ class V1Service(BaseModel):
     cmd: Optional[Any] = None
     env: Optional[Dict[str, StrictStr]] = None
     resources: Optional[Dict[str, Any]] = None
-    __properties = ["kind", "environment", "connections", "volumes", "init", "sidecars", "container", "ports", "rewritePath", "isExternal", "replicas", "cmd", "env", "resources"]
+    kubernetes: Optional[V1Environment] = None
+    __properties = ["kind", "environment", "connections", "volumes", "init", "sidecars", "container", "ports", "rewritePath", "isExternal", "replicas", "cmd", "env", "resources", "kubernetes"]
 
     class Config:
         allow_population_by_field_name = True
@@ -78,6 +79,9 @@ class V1Service(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict['init'] = _items
+        # override the default output from pydantic by calling `to_dict()` of kubernetes
+        if self.kubernetes:
+            _dict['kubernetes'] = self.kubernetes.to_dict()
         # set to None if cmd (nullable) is None
         # and __fields_set__ contains the field
         if self.cmd is None and "cmd" in self.__fields_set__:
@@ -108,7 +112,8 @@ class V1Service(BaseModel):
             "replicas": obj.get("replicas"),
             "cmd": obj.get("cmd"),
             "env": obj.get("env"),
-            "resources": obj.get("resources")
+            "resources": obj.get("resources"),
+            "kubernetes": V1Environment.from_dict(obj.get("kubernetes")) if obj.get("kubernetes") is not None else None
         })
         return _obj
 

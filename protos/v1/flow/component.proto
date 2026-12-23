@@ -168,6 +168,9 @@ message Component {
 
     // Shortcut for run.volumes
     repeated Volume volumes = 50;
+
+    // Kubernetes section, environment is its older name
+    Environment kubernetes = 51;
 }
 
 // Nodes are structs here because typed nodes would create an import cycle.

@@ -74,6 +74,9 @@ class V1Dag {
             if (data.hasOwnProperty('volumes')) {
                 obj['volumes'] = ApiClient.convertToType(data['volumes'], [Object]);
             }
+            if (data.hasOwnProperty('kubernetes')) {
+                obj['kubernetes'] = V1Environment.constructFromObject(data['kubernetes']);
+            }
         }
         return obj;
     }
@@ -123,6 +126,10 @@ class V1Dag {
         // ensure the json data is an array
         if (!Array.isArray(data['volumes'])) {
             throw new Error("Expected the field `volumes` to be an array in the JSON data but got " + data['volumes']);
+        }
+        // validate the optional field `kubernetes`
+        if (data['kubernetes']) { // data not null
+          V1Environment.validateJSON(data['kubernetes']);
         }
 
         return true;
@@ -174,6 +181,11 @@ V1Dag.prototype['connections'] = undefined;
  * @member {Array.<Object>} volumes
  */
 V1Dag.prototype['volumes'] = undefined;
+
+/**
+ * @member {module:model/V1Environment} kubernetes
+ */
+V1Dag.prototype['kubernetes'] = undefined;
 
 
 

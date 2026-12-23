@@ -25382,6 +25382,34 @@ components:
         sidecars:
         - null
         - null
+        kubernetes:
+          nodeName: nodeName
+          dnsPolicy: dnsPolicy
+          serviceAccountName: serviceAccountName
+          hostNetwork: true
+          dnsConfig: "{}"
+          imagePullSecrets:
+          - imagePullSecrets
+          - imagePullSecrets
+          priorityClassName: priorityClassName
+          annotations:
+            key: annotations
+          hostAliases:
+          - null
+          - null
+          securityContext: "{}"
+          priority: 3
+          restartPolicy: restartPolicy
+          labels:
+            key: labels
+          nodeSelector:
+            key: nodeSelector
+          tolerations:
+          - null
+          - null
+          schedulerName: schedulerName
+          affinity: "{}"
+          hostPID: hostPID
         dagRef: dagRef
         strictParams: true
         plugins:
@@ -26031,6 +26059,8 @@ components:
             $ref: '#/components/schemas/v1Volume'
           title: Shortcut for run.volumes
           type: array
+        kubernetes:
+          $ref: '#/components/schemas/v1Environment'
       title: Component specification
       type: object
     v1ConnectionKind:
@@ -26332,6 +26362,34 @@ components:
       type: object
     v1Dag:
       example:
+        kubernetes:
+          nodeName: nodeName
+          dnsPolicy: dnsPolicy
+          serviceAccountName: serviceAccountName
+          hostNetwork: true
+          dnsConfig: "{}"
+          imagePullSecrets:
+          - imagePullSecrets
+          - imagePullSecrets
+          priorityClassName: priorityClassName
+          annotations:
+            key: annotations
+          hostAliases:
+          - null
+          - null
+          securityContext: "{}"
+          priority: 3
+          restartPolicy: restartPolicy
+          labels:
+            key: labels
+          nodeSelector:
+            key: nodeSelector
+          tolerations:
+          - null
+          - null
+          schedulerName: schedulerName
+          affinity: "{}"
+          hostPID: hostPID
         components:
         - outputs:
           - delayValidation: true
@@ -26450,6 +26508,34 @@ components:
           sidecars:
           - null
           - null
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           dagRef: dagRef
           strictParams: true
           plugins:
@@ -27033,6 +27119,34 @@ components:
           sidecars:
           - null
           - null
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           dagRef: dagRef
           strictParams: true
           plugins:
@@ -27645,6 +27759,34 @@ components:
           sidecars:
           - null
           - null
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           dagRef: dagRef
           strictParams: true
           plugins:
@@ -28158,6 +28300,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             dagRef: dagRef
             strictParams: true
             plugins:
@@ -28811,6 +28981,34 @@ components:
           sidecars:
           - null
           - null
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           dagRef: dagRef
           strictParams: true
           plugins:
@@ -29324,6 +29522,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             dagRef: dagRef
             strictParams: true
             plugins:
@@ -29908,6 +30134,8 @@ components:
           items:
             $ref: '#/components/schemas/v1Volume'
           type: array
+        kubernetes:
+          $ref: '#/components/schemas/v1Environment'
       title: Dag specificaiton
       type: object
     v1DagRef:
@@ -30256,6 +30484,34 @@ components:
           sidecars:
           - null
           - null
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           environment:
             nodeName: nodeName
             dnsPolicy: dnsPolicy
@@ -30425,6 +30681,34 @@ components:
           sidecars:
           - null
           - null
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           environment:
             nodeName: nodeName
             dnsPolicy: dnsPolicy
@@ -30613,6 +30897,34 @@ components:
         sidecars:
         - null
         - null
+        kubernetes:
+          nodeName: nodeName
+          dnsPolicy: dnsPolicy
+          serviceAccountName: serviceAccountName
+          hostNetwork: true
+          dnsConfig: "{}"
+          imagePullSecrets:
+          - imagePullSecrets
+          - imagePullSecrets
+          priorityClassName: priorityClassName
+          annotations:
+            key: annotations
+          hostAliases:
+          - null
+          - null
+          securityContext: "{}"
+          priority: 3
+          restartPolicy: restartPolicy
+          labels:
+            key: labels
+          nodeSelector:
+            key: nodeSelector
+          tolerations:
+          - null
+          - null
+          schedulerName: schedulerName
+          affinity: "{}"
+          hostPID: hostPID
         environment:
           nodeName: nodeName
           dnsPolicy: dnsPolicy
@@ -30694,6 +31006,8 @@ components:
           additionalProperties: {}
           title: Main container resource quantities or request..limit ranges
           type: object
+        kubernetes:
+          $ref: '#/components/schemas/v1Environment'
       title: Dask replica definition
       type: object
     v1DateTimeSchedule:
@@ -33115,6 +33429,34 @@ components:
         sidecars:
         - null
         - null
+        kubernetes:
+          nodeName: nodeName
+          dnsPolicy: dnsPolicy
+          serviceAccountName: serviceAccountName
+          hostNetwork: true
+          dnsConfig: "{}"
+          imagePullSecrets:
+          - imagePullSecrets
+          - imagePullSecrets
+          priorityClassName: priorityClassName
+          annotations:
+            key: annotations
+          hostAliases:
+          - null
+          - null
+          securityContext: "{}"
+          priority: 3
+          restartPolicy: restartPolicy
+          labels:
+            key: labels
+          nodeSelector:
+            key: nodeSelector
+          tolerations:
+          - null
+          - null
+          schedulerName: schedulerName
+          affinity: "{}"
+          hostPID: hostPID
         environment:
           nodeName: nodeName
           dnsPolicy: dnsPolicy
@@ -33196,6 +33538,8 @@ components:
           additionalProperties: {}
           title: Main container resource quantities or request..limit ranges
           type: object
+        kubernetes:
+          $ref: '#/components/schemas/v1Environment'
       title: Job specification
       type: object
     v1Join:
@@ -33394,6 +33738,34 @@ components:
         sidecars:
         - null
         - null
+        kubernetes:
+          nodeName: nodeName
+          dnsPolicy: dnsPolicy
+          serviceAccountName: serviceAccountName
+          hostNetwork: true
+          dnsConfig: "{}"
+          imagePullSecrets:
+          - imagePullSecrets
+          - imagePullSecrets
+          priorityClassName: priorityClassName
+          annotations:
+            key: annotations
+          hostAliases:
+          - null
+          - null
+          securityContext: "{}"
+          priority: 3
+          restartPolicy: restartPolicy
+          labels:
+            key: labels
+          nodeSelector:
+            key: nodeSelector
+          tolerations:
+          - null
+          - null
+          schedulerName: schedulerName
+          affinity: "{}"
+          hostPID: hostPID
         environment:
           nodeName: nodeName
           dnsPolicy: dnsPolicy
@@ -33475,6 +33847,8 @@ components:
           additionalProperties: {}
           title: Main container resource quantities or request..limit ranges
           type: object
+        kubernetes:
+          $ref: '#/components/schemas/v1Environment'
       title: Distributed Replica specification
       type: object
     v1ListActivitiesResponse:
@@ -35951,6 +36325,34 @@ components:
           sidecars:
           - null
           - null
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           environment:
             nodeName: nodeName
             dnsPolicy: dnsPolicy
@@ -36123,6 +36525,34 @@ components:
           sidecars:
           - null
           - null
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           environment:
             nodeName: nodeName
             dnsPolicy: dnsPolicy
@@ -36626,6 +37056,34 @@ components:
         sidecars:
         - null
         - null
+        kubernetes:
+          nodeName: nodeName
+          dnsPolicy: dnsPolicy
+          serviceAccountName: serviceAccountName
+          hostNetwork: true
+          dnsConfig: "{}"
+          imagePullSecrets:
+          - imagePullSecrets
+          - imagePullSecrets
+          priorityClassName: priorityClassName
+          annotations:
+            key: annotations
+          hostAliases:
+          - null
+          - null
+          securityContext: "{}"
+          priority: 3
+          restartPolicy: restartPolicy
+          labels:
+            key: labels
+          nodeSelector:
+            key: nodeSelector
+          tolerations:
+          - null
+          - null
+          schedulerName: schedulerName
+          affinity: "{}"
+          hostPID: hostPID
         dagRef: dagRef
         strictParams: true
         plugins:
@@ -37139,6 +37597,34 @@ components:
           sidecars:
           - null
           - null
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           dagRef: dagRef
           strictParams: true
           plugins:
@@ -37857,6 +38343,8 @@ components:
             $ref: '#/components/schemas/v1Volume'
           title: Shortcut for run.volumes
           type: array
+        kubernetes:
+          $ref: '#/components/schemas/v1Environment'
       title: Operation specification
       type: object
     v1OperationBody:
@@ -39366,6 +39854,34 @@ components:
           sidecars:
           - null
           - null
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           environment:
             nodeName: nodeName
             dnsPolicy: dnsPolicy
@@ -39538,6 +40054,34 @@ components:
           sidecars:
           - null
           - null
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           environment:
             nodeName: nodeName
             dnsPolicy: dnsPolicy
@@ -39871,6 +40415,34 @@ components:
           sidecars:
           - null
           - null
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           replicas: 3
           volumes:
           - null
@@ -40052,6 +40624,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             replicas: 3
             volumes:
             - null
@@ -40260,6 +40860,34 @@ components:
         sidecars:
         - null
         - null
+        kubernetes:
+          nodeName: nodeName
+          dnsPolicy: dnsPolicy
+          serviceAccountName: serviceAccountName
+          hostNetwork: true
+          dnsConfig: "{}"
+          imagePullSecrets:
+          - imagePullSecrets
+          - imagePullSecrets
+          priorityClassName: priorityClassName
+          annotations:
+            key: annotations
+          hostAliases:
+          - null
+          - null
+          securityContext: "{}"
+          priority: 3
+          restartPolicy: restartPolicy
+          labels:
+            key: labels
+          nodeSelector:
+            key: nodeSelector
+          tolerations:
+          - null
+          - null
+          schedulerName: schedulerName
+          affinity: "{}"
+          hostPID: hostPID
         replicas: 3
         volumes:
         - null
@@ -40357,6 +40985,8 @@ components:
           additionalProperties: {}
           title: Main container resource quantities or request..limit ranges
           type: object
+        kubernetes:
+          $ref: '#/components/schemas/v1Environment'
       title: Ray replica definition
       type: object
     v1Reference:
@@ -41185,6 +41815,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             environment:
               nodeName: nodeName
               dnsPolicy: dnsPolicy
@@ -41354,6 +42012,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             environment:
               nodeName: nodeName
               dnsPolicy: dnsPolicy
@@ -41520,6 +42206,34 @@ components:
           sidecars:
           - null
           - null
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           isExternal: true
           kind: service
           replicas: 4
@@ -41695,6 +42409,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             environment:
               nodeName: nodeName
               dnsPolicy: dnsPolicy
@@ -41862,6 +42604,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             environment:
               nodeName: nodeName
               dnsPolicy: dnsPolicy
@@ -42028,6 +42798,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             environment:
               nodeName: nodeName
               dnsPolicy: dnsPolicy
@@ -42201,6 +42999,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             environment:
               nodeName: nodeName
               dnsPolicy: dnsPolicy
@@ -42242,6 +43068,34 @@ components:
             - connections
             - connections
         dag:
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           components:
           - outputs:
             - delayValidation: true
@@ -42360,6 +43214,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             dagRef: dagRef
             strictParams: true
             plugins:
@@ -42943,6 +43825,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             dagRef: dagRef
             strictParams: true
             plugins:
@@ -43555,6 +44465,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             dagRef: dagRef
             strictParams: true
             plugins:
@@ -44068,6 +45006,34 @@ components:
               sidecars:
               - null
               - null
+              kubernetes:
+                nodeName: nodeName
+                dnsPolicy: dnsPolicy
+                serviceAccountName: serviceAccountName
+                hostNetwork: true
+                dnsConfig: "{}"
+                imagePullSecrets:
+                - imagePullSecrets
+                - imagePullSecrets
+                priorityClassName: priorityClassName
+                annotations:
+                  key: annotations
+                hostAliases:
+                - null
+                - null
+                securityContext: "{}"
+                priority: 3
+                restartPolicy: restartPolicy
+                labels:
+                  key: labels
+                nodeSelector:
+                  key: nodeSelector
+                tolerations:
+                - null
+                - null
+                schedulerName: schedulerName
+                affinity: "{}"
+                hostPID: hostPID
               dagRef: dagRef
               strictParams: true
               plugins:
@@ -44721,6 +45687,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             dagRef: dagRef
             strictParams: true
             plugins:
@@ -45234,6 +46228,34 @@ components:
               sidecars:
               - null
               - null
+              kubernetes:
+                nodeName: nodeName
+                dnsPolicy: dnsPolicy
+                serviceAccountName: serviceAccountName
+                hostNetwork: true
+                dnsConfig: "{}"
+                imagePullSecrets:
+                - imagePullSecrets
+                - imagePullSecrets
+                priorityClassName: priorityClassName
+                annotations:
+                  key: annotations
+                hostAliases:
+                - null
+                - null
+                securityContext: "{}"
+                priority: 3
+                restartPolicy: restartPolicy
+                labels:
+                  key: labels
+                nodeSelector:
+                  key: nodeSelector
+                tolerations:
+                - null
+                - null
+                schedulerName: schedulerName
+                affinity: "{}"
+                hostPID: hostPID
               dagRef: dagRef
               strictParams: true
               plugins:
@@ -45927,6 +46949,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             environment:
               nodeName: nodeName
               dnsPolicy: dnsPolicy
@@ -46099,6 +47149,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             environment:
               nodeName: nodeName
               dnsPolicy: dnsPolicy
@@ -46268,6 +47346,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             replicas: 3
             volumes:
             - null
@@ -46449,6 +47555,34 @@ components:
               sidecars:
               - null
               - null
+              kubernetes:
+                nodeName: nodeName
+                dnsPolicy: dnsPolicy
+                serviceAccountName: serviceAccountName
+                hostNetwork: true
+                dnsConfig: "{}"
+                imagePullSecrets:
+                - imagePullSecrets
+                - imagePullSecrets
+                priorityClassName: priorityClassName
+                annotations:
+                  key: annotations
+                hostAliases:
+                - null
+                - null
+                securityContext: "{}"
+                priority: 3
+                restartPolicy: restartPolicy
+                labels:
+                  key: labels
+                nodeSelector:
+                  key: nodeSelector
+                tolerations:
+                - null
+                - null
+                schedulerName: schedulerName
+                affinity: "{}"
+                hostPID: hostPID
               replicas: 3
               volumes:
               - null
@@ -46620,6 +47754,34 @@ components:
           sidecars:
           - null
           - null
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           environment:
             nodeName: nodeName
             dnsPolicy: dnsPolicy
@@ -46790,6 +47952,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             environment:
               nodeName: nodeName
               dnsPolicy: dnsPolicy
@@ -46962,6 +48152,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             environment:
               nodeName: nodeName
               dnsPolicy: dnsPolicy
@@ -47328,6 +48546,34 @@ components:
               sidecars:
               - null
               - null
+              kubernetes:
+                nodeName: nodeName
+                dnsPolicy: dnsPolicy
+                serviceAccountName: serviceAccountName
+                hostNetwork: true
+                dnsConfig: "{}"
+                imagePullSecrets:
+                - imagePullSecrets
+                - imagePullSecrets
+                priorityClassName: priorityClassName
+                annotations:
+                  key: annotations
+                hostAliases:
+                - null
+                - null
+                securityContext: "{}"
+                priority: 3
+                restartPolicy: restartPolicy
+                labels:
+                  key: labels
+                nodeSelector:
+                  key: nodeSelector
+                tolerations:
+                - null
+                - null
+                schedulerName: schedulerName
+                affinity: "{}"
+                hostPID: hostPID
               environment:
                 nodeName: nodeName
                 dnsPolicy: dnsPolicy
@@ -47497,6 +48743,34 @@ components:
               sidecars:
               - null
               - null
+              kubernetes:
+                nodeName: nodeName
+                dnsPolicy: dnsPolicy
+                serviceAccountName: serviceAccountName
+                hostNetwork: true
+                dnsConfig: "{}"
+                imagePullSecrets:
+                - imagePullSecrets
+                - imagePullSecrets
+                priorityClassName: priorityClassName
+                annotations:
+                  key: annotations
+                hostAliases:
+                - null
+                - null
+                securityContext: "{}"
+                priority: 3
+                restartPolicy: restartPolicy
+                labels:
+                  key: labels
+                nodeSelector:
+                  key: nodeSelector
+                tolerations:
+                - null
+                - null
+                schedulerName: schedulerName
+                affinity: "{}"
+                hostPID: hostPID
               environment:
                 nodeName: nodeName
                 dnsPolicy: dnsPolicy
@@ -47663,6 +48937,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             isExternal: true
             kind: service
             replicas: 4
@@ -47838,6 +49140,34 @@ components:
               sidecars:
               - null
               - null
+              kubernetes:
+                nodeName: nodeName
+                dnsPolicy: dnsPolicy
+                serviceAccountName: serviceAccountName
+                hostNetwork: true
+                dnsConfig: "{}"
+                imagePullSecrets:
+                - imagePullSecrets
+                - imagePullSecrets
+                priorityClassName: priorityClassName
+                annotations:
+                  key: annotations
+                hostAliases:
+                - null
+                - null
+                securityContext: "{}"
+                priority: 3
+                restartPolicy: restartPolicy
+                labels:
+                  key: labels
+                nodeSelector:
+                  key: nodeSelector
+                tolerations:
+                - null
+                - null
+                schedulerName: schedulerName
+                affinity: "{}"
+                hostPID: hostPID
               environment:
                 nodeName: nodeName
                 dnsPolicy: dnsPolicy
@@ -48005,6 +49335,34 @@ components:
               sidecars:
               - null
               - null
+              kubernetes:
+                nodeName: nodeName
+                dnsPolicy: dnsPolicy
+                serviceAccountName: serviceAccountName
+                hostNetwork: true
+                dnsConfig: "{}"
+                imagePullSecrets:
+                - imagePullSecrets
+                - imagePullSecrets
+                priorityClassName: priorityClassName
+                annotations:
+                  key: annotations
+                hostAliases:
+                - null
+                - null
+                securityContext: "{}"
+                priority: 3
+                restartPolicy: restartPolicy
+                labels:
+                  key: labels
+                nodeSelector:
+                  key: nodeSelector
+                tolerations:
+                - null
+                - null
+                schedulerName: schedulerName
+                affinity: "{}"
+                hostPID: hostPID
               environment:
                 nodeName: nodeName
                 dnsPolicy: dnsPolicy
@@ -48171,6 +49529,34 @@ components:
               sidecars:
               - null
               - null
+              kubernetes:
+                nodeName: nodeName
+                dnsPolicy: dnsPolicy
+                serviceAccountName: serviceAccountName
+                hostNetwork: true
+                dnsConfig: "{}"
+                imagePullSecrets:
+                - imagePullSecrets
+                - imagePullSecrets
+                priorityClassName: priorityClassName
+                annotations:
+                  key: annotations
+                hostAliases:
+                - null
+                - null
+                securityContext: "{}"
+                priority: 3
+                restartPolicy: restartPolicy
+                labels:
+                  key: labels
+                nodeSelector:
+                  key: nodeSelector
+                tolerations:
+                - null
+                - null
+                schedulerName: schedulerName
+                affinity: "{}"
+                hostPID: hostPID
               environment:
                 nodeName: nodeName
                 dnsPolicy: dnsPolicy
@@ -48344,6 +49730,34 @@ components:
               sidecars:
               - null
               - null
+              kubernetes:
+                nodeName: nodeName
+                dnsPolicy: dnsPolicy
+                serviceAccountName: serviceAccountName
+                hostNetwork: true
+                dnsConfig: "{}"
+                imagePullSecrets:
+                - imagePullSecrets
+                - imagePullSecrets
+                priorityClassName: priorityClassName
+                annotations:
+                  key: annotations
+                hostAliases:
+                - null
+                - null
+                securityContext: "{}"
+                priority: 3
+                restartPolicy: restartPolicy
+                labels:
+                  key: labels
+                nodeSelector:
+                  key: nodeSelector
+                tolerations:
+                - null
+                - null
+                schedulerName: schedulerName
+                affinity: "{}"
+                hostPID: hostPID
               environment:
                 nodeName: nodeName
                 dnsPolicy: dnsPolicy
@@ -48385,6 +49799,34 @@ components:
               - connections
               - connections
           dag:
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             components:
             - outputs:
               - delayValidation: true
@@ -48503,6 +49945,34 @@ components:
               sidecars:
               - null
               - null
+              kubernetes:
+                nodeName: nodeName
+                dnsPolicy: dnsPolicy
+                serviceAccountName: serviceAccountName
+                hostNetwork: true
+                dnsConfig: "{}"
+                imagePullSecrets:
+                - imagePullSecrets
+                - imagePullSecrets
+                priorityClassName: priorityClassName
+                annotations:
+                  key: annotations
+                hostAliases:
+                - null
+                - null
+                securityContext: "{}"
+                priority: 3
+                restartPolicy: restartPolicy
+                labels:
+                  key: labels
+                nodeSelector:
+                  key: nodeSelector
+                tolerations:
+                - null
+                - null
+                schedulerName: schedulerName
+                affinity: "{}"
+                hostPID: hostPID
               dagRef: dagRef
               strictParams: true
               plugins:
@@ -49086,6 +50556,34 @@ components:
               sidecars:
               - null
               - null
+              kubernetes:
+                nodeName: nodeName
+                dnsPolicy: dnsPolicy
+                serviceAccountName: serviceAccountName
+                hostNetwork: true
+                dnsConfig: "{}"
+                imagePullSecrets:
+                - imagePullSecrets
+                - imagePullSecrets
+                priorityClassName: priorityClassName
+                annotations:
+                  key: annotations
+                hostAliases:
+                - null
+                - null
+                securityContext: "{}"
+                priority: 3
+                restartPolicy: restartPolicy
+                labels:
+                  key: labels
+                nodeSelector:
+                  key: nodeSelector
+                tolerations:
+                - null
+                - null
+                schedulerName: schedulerName
+                affinity: "{}"
+                hostPID: hostPID
               dagRef: dagRef
               strictParams: true
               plugins:
@@ -49698,6 +51196,34 @@ components:
               sidecars:
               - null
               - null
+              kubernetes:
+                nodeName: nodeName
+                dnsPolicy: dnsPolicy
+                serviceAccountName: serviceAccountName
+                hostNetwork: true
+                dnsConfig: "{}"
+                imagePullSecrets:
+                - imagePullSecrets
+                - imagePullSecrets
+                priorityClassName: priorityClassName
+                annotations:
+                  key: annotations
+                hostAliases:
+                - null
+                - null
+                securityContext: "{}"
+                priority: 3
+                restartPolicy: restartPolicy
+                labels:
+                  key: labels
+                nodeSelector:
+                  key: nodeSelector
+                tolerations:
+                - null
+                - null
+                schedulerName: schedulerName
+                affinity: "{}"
+                hostPID: hostPID
               dagRef: dagRef
               strictParams: true
               plugins:
@@ -50211,6 +51737,34 @@ components:
                 sidecars:
                 - null
                 - null
+                kubernetes:
+                  nodeName: nodeName
+                  dnsPolicy: dnsPolicy
+                  serviceAccountName: serviceAccountName
+                  hostNetwork: true
+                  dnsConfig: "{}"
+                  imagePullSecrets:
+                  - imagePullSecrets
+                  - imagePullSecrets
+                  priorityClassName: priorityClassName
+                  annotations:
+                    key: annotations
+                  hostAliases:
+                  - null
+                  - null
+                  securityContext: "{}"
+                  priority: 3
+                  restartPolicy: restartPolicy
+                  labels:
+                    key: labels
+                  nodeSelector:
+                    key: nodeSelector
+                  tolerations:
+                  - null
+                  - null
+                  schedulerName: schedulerName
+                  affinity: "{}"
+                  hostPID: hostPID
                 dagRef: dagRef
                 strictParams: true
                 plugins:
@@ -50864,6 +52418,34 @@ components:
               sidecars:
               - null
               - null
+              kubernetes:
+                nodeName: nodeName
+                dnsPolicy: dnsPolicy
+                serviceAccountName: serviceAccountName
+                hostNetwork: true
+                dnsConfig: "{}"
+                imagePullSecrets:
+                - imagePullSecrets
+                - imagePullSecrets
+                priorityClassName: priorityClassName
+                annotations:
+                  key: annotations
+                hostAliases:
+                - null
+                - null
+                securityContext: "{}"
+                priority: 3
+                restartPolicy: restartPolicy
+                labels:
+                  key: labels
+                nodeSelector:
+                  key: nodeSelector
+                tolerations:
+                - null
+                - null
+                schedulerName: schedulerName
+                affinity: "{}"
+                hostPID: hostPID
               dagRef: dagRef
               strictParams: true
               plugins:
@@ -51377,6 +52959,34 @@ components:
                 sidecars:
                 - null
                 - null
+                kubernetes:
+                  nodeName: nodeName
+                  dnsPolicy: dnsPolicy
+                  serviceAccountName: serviceAccountName
+                  hostNetwork: true
+                  dnsConfig: "{}"
+                  imagePullSecrets:
+                  - imagePullSecrets
+                  - imagePullSecrets
+                  priorityClassName: priorityClassName
+                  annotations:
+                    key: annotations
+                  hostAliases:
+                  - null
+                  - null
+                  securityContext: "{}"
+                  priority: 3
+                  restartPolicy: restartPolicy
+                  labels:
+                    key: labels
+                  nodeSelector:
+                    key: nodeSelector
+                  tolerations:
+                  - null
+                  - null
+                  schedulerName: schedulerName
+                  affinity: "{}"
+                  hostPID: hostPID
                 dagRef: dagRef
                 strictParams: true
                 plugins:
@@ -52070,6 +53680,34 @@ components:
               sidecars:
               - null
               - null
+              kubernetes:
+                nodeName: nodeName
+                dnsPolicy: dnsPolicy
+                serviceAccountName: serviceAccountName
+                hostNetwork: true
+                dnsConfig: "{}"
+                imagePullSecrets:
+                - imagePullSecrets
+                - imagePullSecrets
+                priorityClassName: priorityClassName
+                annotations:
+                  key: annotations
+                hostAliases:
+                - null
+                - null
+                securityContext: "{}"
+                priority: 3
+                restartPolicy: restartPolicy
+                labels:
+                  key: labels
+                nodeSelector:
+                  key: nodeSelector
+                tolerations:
+                - null
+                - null
+                schedulerName: schedulerName
+                affinity: "{}"
+                hostPID: hostPID
               environment:
                 nodeName: nodeName
                 dnsPolicy: dnsPolicy
@@ -52242,6 +53880,34 @@ components:
               sidecars:
               - null
               - null
+              kubernetes:
+                nodeName: nodeName
+                dnsPolicy: dnsPolicy
+                serviceAccountName: serviceAccountName
+                hostNetwork: true
+                dnsConfig: "{}"
+                imagePullSecrets:
+                - imagePullSecrets
+                - imagePullSecrets
+                priorityClassName: priorityClassName
+                annotations:
+                  key: annotations
+                hostAliases:
+                - null
+                - null
+                securityContext: "{}"
+                priority: 3
+                restartPolicy: restartPolicy
+                labels:
+                  key: labels
+                nodeSelector:
+                  key: nodeSelector
+                tolerations:
+                - null
+                - null
+                schedulerName: schedulerName
+                affinity: "{}"
+                hostPID: hostPID
               environment:
                 nodeName: nodeName
                 dnsPolicy: dnsPolicy
@@ -52411,6 +54077,34 @@ components:
               sidecars:
               - null
               - null
+              kubernetes:
+                nodeName: nodeName
+                dnsPolicy: dnsPolicy
+                serviceAccountName: serviceAccountName
+                hostNetwork: true
+                dnsConfig: "{}"
+                imagePullSecrets:
+                - imagePullSecrets
+                - imagePullSecrets
+                priorityClassName: priorityClassName
+                annotations:
+                  key: annotations
+                hostAliases:
+                - null
+                - null
+                securityContext: "{}"
+                priority: 3
+                restartPolicy: restartPolicy
+                labels:
+                  key: labels
+                nodeSelector:
+                  key: nodeSelector
+                tolerations:
+                - null
+                - null
+                schedulerName: schedulerName
+                affinity: "{}"
+                hostPID: hostPID
               replicas: 3
               volumes:
               - null
@@ -52592,6 +54286,34 @@ components:
                 sidecars:
                 - null
                 - null
+                kubernetes:
+                  nodeName: nodeName
+                  dnsPolicy: dnsPolicy
+                  serviceAccountName: serviceAccountName
+                  hostNetwork: true
+                  dnsConfig: "{}"
+                  imagePullSecrets:
+                  - imagePullSecrets
+                  - imagePullSecrets
+                  priorityClassName: priorityClassName
+                  annotations:
+                    key: annotations
+                  hostAliases:
+                  - null
+                  - null
+                  securityContext: "{}"
+                  priority: 3
+                  restartPolicy: restartPolicy
+                  labels:
+                    key: labels
+                  nodeSelector:
+                    key: nodeSelector
+                  tolerations:
+                  - null
+                  - null
+                  schedulerName: schedulerName
+                  affinity: "{}"
+                  hostPID: hostPID
                 replicas: 3
                 volumes:
                 - null
@@ -52763,6 +54485,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             environment:
               nodeName: nodeName
               dnsPolicy: dnsPolicy
@@ -52933,6 +54683,34 @@ components:
               sidecars:
               - null
               - null
+              kubernetes:
+                nodeName: nodeName
+                dnsPolicy: dnsPolicy
+                serviceAccountName: serviceAccountName
+                hostNetwork: true
+                dnsConfig: "{}"
+                imagePullSecrets:
+                - imagePullSecrets
+                - imagePullSecrets
+                priorityClassName: priorityClassName
+                annotations:
+                  key: annotations
+                hostAliases:
+                - null
+                - null
+                securityContext: "{}"
+                priority: 3
+                restartPolicy: restartPolicy
+                labels:
+                  key: labels
+                nodeSelector:
+                  key: nodeSelector
+                tolerations:
+                - null
+                - null
+                schedulerName: schedulerName
+                affinity: "{}"
+                hostPID: hostPID
               environment:
                 nodeName: nodeName
                 dnsPolicy: dnsPolicy
@@ -53105,6 +54883,34 @@ components:
               sidecars:
               - null
               - null
+              kubernetes:
+                nodeName: nodeName
+                dnsPolicy: dnsPolicy
+                serviceAccountName: serviceAccountName
+                hostNetwork: true
+                dnsConfig: "{}"
+                imagePullSecrets:
+                - imagePullSecrets
+                - imagePullSecrets
+                priorityClassName: priorityClassName
+                annotations:
+                  key: annotations
+                hostAliases:
+                - null
+                - null
+                securityContext: "{}"
+                priority: 3
+                restartPolicy: restartPolicy
+                labels:
+                  key: labels
+                nodeSelector:
+                  key: nodeSelector
+                tolerations:
+                - null
+                - null
+                schedulerName: schedulerName
+                affinity: "{}"
+                hostPID: hostPID
               environment:
                 nodeName: nodeName
                 dnsPolicy: dnsPolicy
@@ -53692,6 +55498,34 @@ components:
           sidecars:
           - null
           - null
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           dagRef: dagRef
           strictParams: true
           plugins:
@@ -54205,6 +56039,34 @@ components:
             sidecars:
             - null
             - null
+            kubernetes:
+              nodeName: nodeName
+              dnsPolicy: dnsPolicy
+              serviceAccountName: serviceAccountName
+              hostNetwork: true
+              dnsConfig: "{}"
+              imagePullSecrets:
+              - imagePullSecrets
+              - imagePullSecrets
+              priorityClassName: priorityClassName
+              annotations:
+                key: annotations
+              hostAliases:
+              - null
+              - null
+              securityContext: "{}"
+              priority: 3
+              restartPolicy: restartPolicy
+              labels:
+                key: labels
+              nodeSelector:
+                key: nodeSelector
+              tolerations:
+              - null
+              - null
+              schedulerName: schedulerName
+              affinity: "{}"
+              hostPID: hostPID
             dagRef: dagRef
             strictParams: true
             plugins:
@@ -55682,6 +57544,34 @@ components:
         sidecars:
         - null
         - null
+        kubernetes:
+          nodeName: nodeName
+          dnsPolicy: dnsPolicy
+          serviceAccountName: serviceAccountName
+          hostNetwork: true
+          dnsConfig: "{}"
+          imagePullSecrets:
+          - imagePullSecrets
+          - imagePullSecrets
+          priorityClassName: priorityClassName
+          annotations:
+            key: annotations
+          hostAliases:
+          - null
+          - null
+          securityContext: "{}"
+          priority: 3
+          restartPolicy: restartPolicy
+          labels:
+            key: labels
+          nodeSelector:
+            key: nodeSelector
+          tolerations:
+          - null
+          - null
+          schedulerName: schedulerName
+          affinity: "{}"
+          hostPID: hostPID
         isExternal: true
         kind: service
         replicas: 4
@@ -55789,6 +57679,8 @@ components:
           additionalProperties: {}
           title: Main container resource quantities or request..limit ranges
           type: object
+        kubernetes:
+          $ref: '#/components/schemas/v1Environment'
       title: Service specification
       type: object
     v1ServiceAccount:
@@ -56210,6 +58102,34 @@ components:
           sidecars:
           - null
           - null
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           environment:
             nodeName: nodeName
             dnsPolicy: dnsPolicy
@@ -56377,6 +58297,34 @@ components:
           sidecars:
           - null
           - null
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           environment:
             nodeName: nodeName
             dnsPolicy: dnsPolicy
@@ -56543,6 +58491,34 @@ components:
           sidecars:
           - null
           - null
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           environment:
             nodeName: nodeName
             dnsPolicy: dnsPolicy
@@ -56716,6 +58692,34 @@ components:
           sidecars:
           - null
           - null
+          kubernetes:
+            nodeName: nodeName
+            dnsPolicy: dnsPolicy
+            serviceAccountName: serviceAccountName
+            hostNetwork: true
+            dnsConfig: "{}"
+            imagePullSecrets:
+            - imagePullSecrets
+            - imagePullSecrets
+            priorityClassName: priorityClassName
+            annotations:
+              key: annotations
+            hostAliases:
+            - null
+            - null
+            securityContext: "{}"
+            priority: 3
+            restartPolicy: restartPolicy
+            labels:
+              key: labels
+            nodeSelector:
+              key: nodeSelector
+            tolerations:
+            - null
+            - null
+            schedulerName: schedulerName
+            affinity: "{}"
+            hostPID: hostPID
           environment:
             nodeName: nodeName
             dnsPolicy: dnsPolicy

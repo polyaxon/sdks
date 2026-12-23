@@ -21,6 +21,7 @@
 |**cmd** | **Object** |  |  [optional] |
 |**env** | **Map&lt;String, String&gt;** |  |  [optional] |
 |**resources** | **Map&lt;String, Object&gt;** |  |  [optional] |
+|**kubernetes** | [**V1Environment**](V1Environment.md) |  |  [optional] |
 
 
 

@@ -54,6 +54,7 @@ Name | Type | Description | Notes
 **connections** | **List[str]** |  | [optional] 
 **sidecars** | **List[object]** |  | [optional] 
 **volumes** | **List[object]** |  | [optional] 
+**kubernetes** | [**V1Environment**](V1Environment.md) |  | [optional] 
 
 ## Example
 

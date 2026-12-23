@@ -85,6 +85,10 @@ public class V1Dag {
   @SerializedName(SERIALIZED_NAME_VOLUMES)
   private List<Object> volumes;
 
+  public static final String SERIALIZED_NAME_KUBERNETES = "kubernetes";
+  @SerializedName(SERIALIZED_NAME_KUBERNETES)
+  private V1Environment kubernetes;
+
   public V1Dag() {
   }
 
@@ -304,6 +308,28 @@ public class V1Dag {
   }
 
 
+  public V1Dag kubernetes(V1Environment kubernetes) {
+    
+    this.kubernetes = kubernetes;
+    return this;
+  }
+
+   /**
+   * Get kubernetes
+   * @return kubernetes
+  **/
+  @javax.annotation.Nullable
+
+  public V1Environment getKubernetes() {
+    return kubernetes;
+  }
+
+
+  public void setKubernetes(V1Environment kubernetes) {
+    this.kubernetes = kubernetes;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -321,12 +347,13 @@ public class V1Dag {
         Objects.equals(this.earlyStopping, v1Dag.earlyStopping) &&
         Objects.equals(this.environment, v1Dag.environment) &&
         Objects.equals(this.connections, v1Dag.connections) &&
-        Objects.equals(this.volumes, v1Dag.volumes);
+        Objects.equals(this.volumes, v1Dag.volumes) &&
+        Objects.equals(this.kubernetes, v1Dag.kubernetes);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(kind, operations, components, concurrency, earlyStopping, environment, connections, volumes);
+    return Objects.hash(kind, operations, components, concurrency, earlyStopping, environment, connections, volumes, kubernetes);
   }
 
   @Override
@@ -341,6 +368,7 @@ public class V1Dag {
     sb.append("    environment: ").append(toIndentedString(environment)).append("\n");
     sb.append("    connections: ").append(toIndentedString(connections)).append("\n");
     sb.append("    volumes: ").append(toIndentedString(volumes)).append("\n");
+    sb.append("    kubernetes: ").append(toIndentedString(kubernetes)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -371,6 +399,7 @@ public class V1Dag {
     openapiFields.add("environment");
     openapiFields.add("connections");
     openapiFields.add("volumes");
+    openapiFields.add("kubernetes");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -442,6 +471,10 @@ public class V1Dag {
       // ensure the optional json data is an array if present
       if (jsonObj.get("volumes") != null && !jsonObj.get("volumes").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `volumes` to be an array in the JSON string but got `%s`", jsonObj.get("volumes").toString()));
+      }
+      // validate the optional field `kubernetes`
+      if (jsonObj.get("kubernetes") != null && !jsonObj.get("kubernetes").isJsonNull()) {
+        V1Environment.validateJsonObject(jsonObj.getAsJsonObject("kubernetes"));
       }
   }
 

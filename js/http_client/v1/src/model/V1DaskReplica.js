@@ -79,6 +79,9 @@ class V1DaskReplica {
             if (data.hasOwnProperty('resources')) {
                 obj['resources'] = ApiClient.convertToType(data['resources'], {'String': Object});
             }
+            if (data.hasOwnProperty('kubernetes')) {
+                obj['kubernetes'] = V1Environment.constructFromObject(data['kubernetes']);
+            }
         }
         return obj;
     }
@@ -114,6 +117,10 @@ class V1DaskReplica {
         // ensure the json data is an array
         if (!Array.isArray(data['sidecars'])) {
             throw new Error("Expected the field `sidecars` to be an array in the JSON data but got " + data['sidecars']);
+        }
+        // validate the optional field `kubernetes`
+        if (data['kubernetes']) { // data not null
+          V1Environment.validateJSON(data['kubernetes']);
         }
 
         return true;
@@ -173,6 +180,11 @@ V1DaskReplica.prototype['env'] = undefined;
  * @member {Object.<String, Object>} resources
  */
 V1DaskReplica.prototype['resources'] = undefined;
+
+/**
+ * @member {module:model/V1Environment} kubernetes
+ */
+V1DaskReplica.prototype['kubernetes'] = undefined;
 
 
 

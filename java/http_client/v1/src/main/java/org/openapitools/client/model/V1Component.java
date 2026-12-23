@@ -269,6 +269,10 @@ public class V1Component {
   @SerializedName(SERIALIZED_NAME_VOLUMES)
   private List<Object> volumes;
 
+  public static final String SERIALIZED_NAME_KUBERNETES = "kubernetes";
+  @SerializedName(SERIALIZED_NAME_KUBERNETES)
+  private V1Environment kubernetes;
+
   public V1Component() {
   }
 
@@ -1500,6 +1504,28 @@ public class V1Component {
   }
 
 
+  public V1Component kubernetes(V1Environment kubernetes) {
+    
+    this.kubernetes = kubernetes;
+    return this;
+  }
+
+   /**
+   * Get kubernetes
+   * @return kubernetes
+  **/
+  @javax.annotation.Nullable
+
+  public V1Environment getKubernetes() {
+    return kubernetes;
+  }
+
+
+  public void setKubernetes(V1Environment kubernetes) {
+    this.kubernetes = kubernetes;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -1559,7 +1585,8 @@ public class V1Component {
         Objects.equals(this.init, v1Component.init) &&
         Objects.equals(this.connections, v1Component.connections) &&
         Objects.equals(this.sidecars, v1Component.sidecars) &&
-        Objects.equals(this.volumes, v1Component.volumes);
+        Objects.equals(this.volumes, v1Component.volumes) &&
+        Objects.equals(this.kubernetes, v1Component.kubernetes);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -1568,7 +1595,7 @@ public class V1Component {
 
   @Override
   public int hashCode() {
-    return Objects.hash(version, kind, name, description, tags, presets, queue, cache, namespace, termination, plugins, schedule, events, hooks, dependencies, trigger, conditions, skipOnUpstreamSkip, inputs, outputs, matrix, joins, params, strictParams, runPatch, patchStrategy, isPreset, isApproved, template, build, cost, run, pathRef, hubRef, dagRef, urlRef, component, mount, symlinkMode, container, cmd, env, resources, dag, service, environment, init, connections, sidecars, volumes);
+    return Objects.hash(version, kind, name, description, tags, presets, queue, cache, namespace, termination, plugins, schedule, events, hooks, dependencies, trigger, conditions, skipOnUpstreamSkip, inputs, outputs, matrix, joins, params, strictParams, runPatch, patchStrategy, isPreset, isApproved, template, build, cost, run, pathRef, hubRef, dagRef, urlRef, component, mount, symlinkMode, container, cmd, env, resources, dag, service, environment, init, connections, sidecars, volumes, kubernetes);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1632,6 +1659,7 @@ public class V1Component {
     sb.append("    connections: ").append(toIndentedString(connections)).append("\n");
     sb.append("    sidecars: ").append(toIndentedString(sidecars)).append("\n");
     sb.append("    volumes: ").append(toIndentedString(volumes)).append("\n");
+    sb.append("    kubernetes: ").append(toIndentedString(kubernetes)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -1704,6 +1732,7 @@ public class V1Component {
     openapiFields.add("connections");
     openapiFields.add("sidecars");
     openapiFields.add("volumes");
+    openapiFields.add("kubernetes");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -1895,6 +1924,10 @@ public class V1Component {
       // ensure the optional json data is an array if present
       if (jsonObj.get("volumes") != null && !jsonObj.get("volumes").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `volumes` to be an array in the JSON string but got `%s`", jsonObj.get("volumes").toString()));
+      }
+      // validate the optional field `kubernetes`
+      if (jsonObj.get("kubernetes") != null && !jsonObj.get("kubernetes").isJsonNull()) {
+        V1Environment.validateJsonObject(jsonObj.getAsJsonObject("kubernetes"));
       }
   }
 

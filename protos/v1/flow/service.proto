@@ -54,6 +54,9 @@ message Service {
 
     // Main container resource quantities or request..limit ranges
     map<string, google.protobuf.Value> resources = 16;
+
+    // Kubernetes section, environment is its older name
+    Environment kubernetes = 17;
 }
 
 // Service-only fields of the root service shortcut

@@ -118,6 +118,12 @@ export interface V1Service {
      * @memberof V1Service
      */
     resources?: { [key: string]: any; };
+    /**
+     * 
+     * @type {V1Environment}
+     * @memberof V1Service
+     */
+    kubernetes?: V1Environment;
 }
 
 /**
@@ -153,6 +159,7 @@ export function V1ServiceFromJSONTyped(json: any, ignoreDiscriminator: boolean):
         'cmd': !exists(json, 'cmd') ? undefined : json['cmd'],
         'env': !exists(json, 'env') ? undefined : json['env'],
         'resources': !exists(json, 'resources') ? undefined : json['resources'],
+        'kubernetes': !exists(json, 'kubernetes') ? undefined : V1EnvironmentFromJSON(json['kubernetes']),
     };
 }
 
@@ -179,6 +186,7 @@ export function V1ServiceToJSON(value?: V1Service | null): any {
         'cmd': value.cmd,
         'env': value.env,
         'resources': value.resources,
+        'kubernetes': V1EnvironmentToJSON(value.kubernetes),
     };
 }
 

@@ -92,6 +92,12 @@ export interface V1KFReplica {
      * @memberof V1KFReplica
      */
     resources?: { [key: string]: any; };
+    /**
+     * 
+     * @type {V1Environment}
+     * @memberof V1KFReplica
+     */
+    kubernetes?: V1Environment;
 }
 
 /**
@@ -123,6 +129,7 @@ export function V1KFReplicaFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'cmd': !exists(json, 'cmd') ? undefined : json['cmd'],
         'env': !exists(json, 'env') ? undefined : json['env'],
         'resources': !exists(json, 'resources') ? undefined : json['resources'],
+        'kubernetes': !exists(json, 'kubernetes') ? undefined : V1EnvironmentFromJSON(json['kubernetes']),
     };
 }
 
@@ -145,6 +152,7 @@ export function V1KFReplicaToJSON(value?: V1KFReplica | null): any {
         'cmd': value.cmd,
         'env': value.env,
         'resources': value.resources,
+        'kubernetes': V1EnvironmentToJSON(value.kubernetes),
     };
 }
 

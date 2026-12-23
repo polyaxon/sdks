@@ -22951,6 +22951,10 @@
             "$ref": "#/definitions/v1Volume"
           },
           "title": "Shortcut for run.volumes"
+        },
+        "kubernetes": {
+          "$ref": "#/definitions/v1Environment",
+          "title": "Kubernetes section, environment is its older name"
         }
       },
       "title": "Component specification"
@@ -23295,6 +23299,10 @@
             "$ref": "#/definitions/v1Volume"
           },
           "description": "Volumes is a list of volumes that can be mounted."
+        },
+        "kubernetes": {
+          "$ref": "#/definitions/v1Environment",
+          "title": "Kubernetes section, environment is its older name"
         }
       },
       "title": "Dag specificaiton"
@@ -23533,6 +23541,10 @@
           "type": "object",
           "additionalProperties": {},
           "title": "Main container resource quantities or request..limit ranges"
+        },
+        "kubernetes": {
+          "$ref": "#/definitions/v1Environment",
+          "title": "Kubernetes section, environment is its older name"
         }
       },
       "title": "Dask replica definition"
@@ -25592,6 +25604,10 @@
           "type": "object",
           "additionalProperties": {},
           "title": "Main container resource quantities or request..limit ranges"
+        },
+        "kubernetes": {
+          "$ref": "#/definitions/v1Environment",
+          "title": "Kubernetes section, environment is its older name"
         }
       },
       "title": "Job specification"
@@ -25716,6 +25732,10 @@
           "type": "object",
           "additionalProperties": {},
           "title": "Main container resource quantities or request..limit ranges"
+        },
+        "kubernetes": {
+          "$ref": "#/definitions/v1Environment",
+          "title": "Kubernetes section, environment is its older name"
         }
       },
       "title": "Distributed Replica specification"
@@ -26803,6 +26823,10 @@
             "$ref": "#/definitions/v1Volume"
           },
           "title": "Shortcut for run.volumes"
+        },
+        "kubernetes": {
+          "$ref": "#/definitions/v1Environment",
+          "title": "Kubernetes section, environment is its older name"
         }
       },
       "title": "Operation specification"
@@ -28247,6 +28271,10 @@
           "type": "object",
           "additionalProperties": {},
           "title": "Main container resource quantities or request..limit ranges"
+        },
+        "kubernetes": {
+          "$ref": "#/definitions/v1Environment",
+          "title": "Kubernetes section, environment is its older name"
         }
       },
       "title": "Ray replica definition"
@@ -29183,6 +29211,10 @@
           "type": "object",
           "additionalProperties": {},
           "title": "Main container resource quantities or request..limit ranges"
+        },
+        "kubernetes": {
+          "$ref": "#/definitions/v1Environment",
+          "title": "Kubernetes section, environment is its older name"
         }
       },
       "title": "Service specification"

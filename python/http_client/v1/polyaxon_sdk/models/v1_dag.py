@@ -38,7 +38,8 @@ class V1Dag(BaseModel):
     environment: Optional[V1Environment] = None
     connections: Optional[conlist(StrictStr)] = None
     volumes: Optional[conlist(Dict[str, Any])] = Field(None, description="Volumes is a list of volumes that can be mounted.")
-    __properties = ["kind", "operations", "components", "concurrency", "earlyStopping", "environment", "connections", "volumes"]
+    kubernetes: Optional[V1Environment] = None
+    __properties = ["kind", "operations", "components", "concurrency", "earlyStopping", "environment", "connections", "volumes", "kubernetes"]
 
     class Config:
         allow_population_by_field_name = True
@@ -80,6 +81,9 @@ class V1Dag(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of environment
         if self.environment:
             _dict['environment'] = self.environment.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of kubernetes
+        if self.kubernetes:
+            _dict['kubernetes'] = self.kubernetes.to_dict()
         return _dict
 
     @classmethod
@@ -99,7 +103,8 @@ class V1Dag(BaseModel):
             "early_stopping": obj.get("earlyStopping"),
             "environment": V1Environment.from_dict(obj.get("environment")) if obj.get("environment") is not None else None,
             "connections": obj.get("connections"),
-            "volumes": obj.get("volumes")
+            "volumes": obj.get("volumes"),
+            "kubernetes": V1Environment.from_dict(obj.get("kubernetes")) if obj.get("kubernetes") is not None else None
         })
         return _obj
 

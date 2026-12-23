@@ -53,6 +53,9 @@ message KFReplica {
 
     // Main container resource quantities or request..limit ranges
     map<string, google.protobuf.Value> resources = 10;
+
+    // Kubernetes section, environment is its older name
+    Environment kubernetes = 11;
 }
 
 // CleanPodPolicy

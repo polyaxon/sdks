@@ -116,6 +116,12 @@ export interface V1RayReplica {
      * @memberof V1RayReplica
      */
     resources?: { [key: string]: any; };
+    /**
+     * 
+     * @type {V1Environment}
+     * @memberof V1RayReplica
+     */
+    kubernetes?: V1Environment;
 }
 
 /**
@@ -151,6 +157,7 @@ export function V1RayReplicaFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'cmd': !exists(json, 'cmd') ? undefined : json['cmd'],
         'env': !exists(json, 'env') ? undefined : json['env'],
         'resources': !exists(json, 'resources') ? undefined : json['resources'],
+        'kubernetes': !exists(json, 'kubernetes') ? undefined : V1EnvironmentFromJSON(json['kubernetes']),
     };
 }
 
@@ -177,6 +184,7 @@ export function V1RayReplicaToJSON(value?: V1RayReplica | null): any {
         'cmd': value.cmd,
         'env': value.env,
         'resources': value.resources,
+        'kubernetes': V1EnvironmentToJSON(value.kubernetes),
     };
 }
 

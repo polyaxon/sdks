@@ -156,4 +156,12 @@ public class V1RayReplicaTest {
         // TODO: test resources
     }
 
+    /**
+     * Test the property 'kubernetes'
+     */
+    @Test
+    public void kubernetesTest() {
+        // TODO: test kubernetes
+    }
+
 }

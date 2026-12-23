@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **cmd** | **object** |  | [optional] 
 **env** | **Dict[str, str]** |  | [optional] 
 **resources** | **Dict[str, object]** |  | [optional] 
+**kubernetes** | [**V1Environment**](V1Environment.md) |  | [optional] 
 
 ## Example
 
