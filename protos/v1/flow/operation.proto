@@ -79,97 +79,100 @@ message Operation {
     // Optional flag to skip this run if upstream was skipped
     bool skipOnUpstreamSkip = 18;
 
+    // Allow this operation to fail without failing its pipeline if another operation succeeds
+    bool allowFailure = 19;
+
     // Optional inputs definition
-    repeated IO inputs = 19;
+    repeated IO inputs = 20;
 
     // Optional outputs definition
-    repeated IO outputs = 20;
+    repeated IO outputs = 21;
 
     // Optional matrix section, must be a valid matrix option (Random/Grid/BO/Hyperband/TPE/Mapping/Iterative)
-    google.protobuf.Struct matrix = 21;
+    google.protobuf.Struct matrix = 22;
 
     // Optional dict of joins
-    map<string, Join> joins = 22;
+    map<string, Join> joins = 23;
 
     // Optional dict of params
-    map<string, Param> params = 23;
+    map<string, Param> params = 24;
 
     // Optional flag to reject params without a matching input or output declaration
-    bool strictParams = 24;
+    bool strictParams = 25;
 
     // Optional a run section to override the content of the run in the template
     // should be one of: Job/Service/Ray/Kubeflow/Dask/Dag
-    google.protobuf.Struct runPatch = 25;
+    google.protobuf.Struct runPatch = 26;
 
     // Optional patch strategy, default post_merge
-    PatchStrategy patchStrategy = 26;
+    PatchStrategy patchStrategy = 27;
 
     // Optional flag to mark this specification as preset
-    bool isPreset = 27;
+    bool isPreset = 28;
 
     // Optional flag to mark this specification requires approval before running
-    bool isApproved = 28;
+    bool isApproved = 29;
 
     // Optional to mark this specification as template with instructions
-    Template template = 29;
+    Template template = 30;
 
     // Optional build process
-    Build build = 30;
+    Build build = 31;
 
     // Optional field to assign cost to this Component
-    float cost = 31;
+    float cost = 32;
 
     // Run definition, should be one of: Job/Service/Ray/Kubeflow/Dask/Dag
-    google.protobuf.Struct run = 32;
+    google.protobuf.Struct run = 33;
 
     // At most one reference; a resolved component can accompany it
-    string pathRef = 33;
-    string hubRef = 34;
-    string dagRef = 35;
-    string urlRef = 36;
+    string pathRef = 34;
+    string hubRef = 35;
+    string dagRef = 36;
+    string urlRef = 37;
 
     // Inline base or the saved definition of a reference
-    Component component = 37;
+    Component component = 38;
 
     // Local upload paths: strings or objects with from/to fields
-    repeated google.protobuf.Value mount = 38;
+    repeated google.protobuf.Value mount = 39;
 
     // How uploads treat symlinks: resolve-safe, skip, error or resolve-all; skip by default
-    string symlinkMode = 39;
+    string symlinkMode = 40;
 
     // Shortcut for run.container
-    Container container = 40;
+    Container container = 41;
 
     // Shortcut for the main container's shell command: a string or a list of lines
-    google.protobuf.Value cmd = 41;
+    google.protobuf.Value cmd = 42;
 
     // Shortcut for the main container's env: names to string values
-    map<string, string> env = 42;
+    map<string, string> env = 43;
 
     // Shortcut for the main container's resources: a value or a request..limit range per resource
-    map<string, google.protobuf.Value> resources = 43;
+    map<string, google.protobuf.Value> resources = 44;
 
     // Shortcut for the dag-only run fields, a dag when no runtime is defined
-    DagShortcut dag = 44;
+    DagShortcut dag = 45;
 
     // Shortcut for the service-only run fields, a service when no runtime is defined
-    ServiceShortcut service = 45;
+    ServiceShortcut service = 46;
 
     // Shortcut for run.environment
-    Environment environment = 46;
+    Environment environment = 47;
 
     // Shortcut for run.init
-    repeated Init init = 47;
+    repeated Init init = 48;
 
     // Shortcut for run.connections
-    repeated string connections = 48;
+    repeated string connections = 49;
 
     // Shortcut for run.sidecars
-    repeated Container sidecars = 49;
+    repeated Container sidecars = 50;
 
     // Shortcut for run.volumes
-    repeated Volume volumes = 50;
+    repeated Volume volumes = 51;
 
     // Kubernetes section, environment is its older name
-    Environment kubernetes = 51;
+    Environment kubernetes = 52;
 }

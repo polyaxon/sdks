@@ -22797,6 +22797,10 @@
           "type": "boolean",
           "title": "Optional flag to skip this run if upstream was skipped"
         },
+        "allowFailure": {
+          "type": "boolean",
+          "title": "Allow this operation to fail without failing its pipeline if another operation succeeds"
+        },
         "inputs": {
           "type": "array",
           "items": {
@@ -26668,6 +26672,10 @@
         "skipOnUpstreamSkip": {
           "type": "boolean",
           "title": "Optional flag to skip this run if upstream was skipped"
+        },
+        "allowFailure": {
+          "type": "boolean",
+          "title": "Allow this operation to fail without failing its pipeline if another operation succeeds"
         },
         "inputs": {
           "type": "array",

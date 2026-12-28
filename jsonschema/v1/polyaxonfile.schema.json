@@ -5140,6 +5140,10 @@
     },
     "v1Component": {
       "properties": {
+        "allowFailure": {
+          "title": "Allow this operation to fail without failing its pipeline if another operation succeeds",
+          "type": "boolean"
+        },
         "build": {
           "$ref": "#/definitions/v1Build",
           "title": "Optional build process"
@@ -9182,6 +9186,10 @@
     },
     "v1Operation": {
       "properties": {
+        "allowFailure": {
+          "title": "Allow this operation to fail without failing its pipeline if another operation succeeds",
+          "type": "boolean"
+        },
         "build": {
           "$ref": "#/definitions/v1Build",
           "title": "Optional build process"
