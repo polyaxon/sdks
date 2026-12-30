@@ -25,6 +25,7 @@
 |**trigger** | **V1TriggerPolicy** |  |  [optional] |
 |**conditions** | **String** |  |  [optional] |
 |**skipOnUpstreamSkip** | **Boolean** |  |  [optional] |
+|**allowFailure** | **Boolean** |  |  [optional] |
 |**inputs** | [**List&lt;V1IO&gt;**](V1IO.md) |  |  [optional] |
 |**outputs** | [**List&lt;V1IO&gt;**](V1IO.md) |  |  [optional] |
 |**matrix** | **Object** |  |  [optional] |

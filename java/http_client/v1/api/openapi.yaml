@@ -6,7 +6,7 @@ info:
     url: https://github.com/polyaxon/polyaxon
   description: '   '
   title: Polyaxon SDKs and REST API specification.
-  version: 2.23.0
+  version: 2.23.1
 servers:
 - url: /
 security:
@@ -25559,6 +25559,7 @@ components:
           - "{}"
           - "{}"
           concurrency: 2
+        allowFailure: true
         events:
         - ref: ref
           kinds:
@@ -25941,6 +25942,10 @@ components:
           type: string
         skipOnUpstreamSkip:
           title: Optional flag to skip this run if upstream was skipped
+          type: boolean
+        allowFailure:
+          title: Allow this operation to fail without failing its pipeline if another
+            operation succeeds
           type: boolean
         inputs:
           items:
@@ -26685,6 +26690,7 @@ components:
             - "{}"
             - "{}"
             concurrency: 2
+          allowFailure: true
           events:
           - ref: ref
             kinds:
@@ -27296,6 +27302,7 @@ components:
             - "{}"
             - "{}"
             concurrency: 2
+          allowFailure: true
           events:
           - ref: ref
             kinds:
@@ -27936,6 +27943,7 @@ components:
             - "{}"
             - "{}"
             concurrency: 2
+          allowFailure: true
           events:
           - ref: ref
             kinds:
@@ -28477,6 +28485,7 @@ components:
               - "{}"
               - "{}"
               concurrency: 2
+            allowFailure: true
             events:
             - ref: ref
               kinds:
@@ -29158,6 +29167,7 @@ components:
             - "{}"
             - "{}"
             concurrency: 2
+          allowFailure: true
           events:
           - ref: ref
             kinds:
@@ -29699,6 +29709,7 @@ components:
               - "{}"
               - "{}"
               concurrency: 2
+            allowFailure: true
             events:
             - ref: ref
               kinds:
@@ -37233,6 +37244,7 @@ components:
           - "{}"
           - "{}"
           concurrency: 2
+        allowFailure: true
         events:
         - ref: ref
           kinds:
@@ -37774,6 +37786,7 @@ components:
             - "{}"
             - "{}"
             concurrency: 2
+          allowFailure: true
           events:
           - ref: ref
             kinds:
@@ -38225,6 +38238,10 @@ components:
           type: string
         skipOnUpstreamSkip:
           title: Optional flag to skip this run if upstream was skipped
+          type: boolean
+        allowFailure:
+          title: Allow this operation to fail without failing its pipeline if another
+            operation succeeds
           type: boolean
         inputs:
           items:
@@ -43391,6 +43408,7 @@ components:
               - "{}"
               - "{}"
               concurrency: 2
+            allowFailure: true
             events:
             - ref: ref
               kinds:
@@ -44002,6 +44020,7 @@ components:
               - "{}"
               - "{}"
               concurrency: 2
+            allowFailure: true
             events:
             - ref: ref
               kinds:
@@ -44642,6 +44661,7 @@ components:
               - "{}"
               - "{}"
               concurrency: 2
+            allowFailure: true
             events:
             - ref: ref
               kinds:
@@ -45183,6 +45203,7 @@ components:
                 - "{}"
                 - "{}"
                 concurrency: 2
+              allowFailure: true
               events:
               - ref: ref
                 kinds:
@@ -45864,6 +45885,7 @@ components:
               - "{}"
               - "{}"
               concurrency: 2
+            allowFailure: true
             events:
             - ref: ref
               kinds:
@@ -46405,6 +46427,7 @@ components:
                 - "{}"
                 - "{}"
                 concurrency: 2
+              allowFailure: true
               events:
               - ref: ref
                 kinds:
@@ -50122,6 +50145,7 @@ components:
                 - "{}"
                 - "{}"
                 concurrency: 2
+              allowFailure: true
               events:
               - ref: ref
                 kinds:
@@ -50733,6 +50757,7 @@ components:
                 - "{}"
                 - "{}"
                 concurrency: 2
+              allowFailure: true
               events:
               - ref: ref
                 kinds:
@@ -51373,6 +51398,7 @@ components:
                 - "{}"
                 - "{}"
                 concurrency: 2
+              allowFailure: true
               events:
               - ref: ref
                 kinds:
@@ -51914,6 +51940,7 @@ components:
                   - "{}"
                   - "{}"
                   concurrency: 2
+                allowFailure: true
                 events:
                 - ref: ref
                   kinds:
@@ -52595,6 +52622,7 @@ components:
                 - "{}"
                 - "{}"
                 concurrency: 2
+              allowFailure: true
               events:
               - ref: ref
                 kinds:
@@ -53136,6 +53164,7 @@ components:
                   - "{}"
                   - "{}"
                   concurrency: 2
+                allowFailure: true
                 events:
                 - ref: ref
                   kinds:
@@ -55675,6 +55704,7 @@ components:
             - "{}"
             - "{}"
             concurrency: 2
+          allowFailure: true
           events:
           - ref: ref
             kinds:
@@ -56216,6 +56246,7 @@ components:
               - "{}"
               - "{}"
               concurrency: 2
+            allowFailure: true
             events:
             - ref: ref
               kinds:

@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **trigger** | [**V1TriggerPolicy**](V1TriggerPolicy.md) |  | [optional] 
 **conditions** | **str** |  | [optional] 
 **skip_on_upstream_skip** | **bool** |  | [optional] 
+**allow_failure** | **bool** |  | [optional] 
 **inputs** | [**List[V1IO]**](V1IO.md) |  | [optional] 
 **outputs** | [**List[V1IO]**](V1IO.md) |  | [optional] 
 **matrix** | **object** |  | [optional] 

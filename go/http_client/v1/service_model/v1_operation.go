@@ -21,6 +21,9 @@ import (
 // swagger:model v1Operation
 type V1Operation struct {
 
+	// Allow this operation to fail without failing its pipeline if another operation succeeds
+	AllowFailure bool `json:"allowFailure,omitempty"`
+
 	// Optional build process
 	Build *V1Build `json:"build,omitempty"`
 
