@@ -72,6 +72,10 @@ public class V1User {
   @SerializedName(SERIALIZED_NAME_ORGANIZATION)
   private String organization;
 
+  public static final String SERIALIZED_NAME_TIMEZONE = "timezone";
+  @SerializedName(SERIALIZED_NAME_TIMEZONE)
+  private String timezone;
+
   public V1User() {
   }
 
@@ -207,6 +211,28 @@ public class V1User {
   }
 
 
+  public V1User timezone(String timezone) {
+    
+    this.timezone = timezone;
+    return this;
+  }
+
+   /**
+   * Get timezone
+   * @return timezone
+  **/
+  @javax.annotation.Nullable
+
+  public String getTimezone() {
+    return timezone;
+  }
+
+
+  public void setTimezone(String timezone) {
+    this.timezone = timezone;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -222,12 +248,13 @@ public class V1User {
         Objects.equals(this.name, v1User.name) &&
         Objects.equals(this.kind, v1User.kind) &&
         Objects.equals(this.theme, v1User.theme) &&
-        Objects.equals(this.organization, v1User.organization);
+        Objects.equals(this.organization, v1User.organization) &&
+        Objects.equals(this.timezone, v1User.timezone);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(username, email, name, kind, theme, organization);
+    return Objects.hash(username, email, name, kind, theme, organization, timezone);
   }
 
   @Override
@@ -240,6 +267,7 @@ public class V1User {
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    theme: ").append(toIndentedString(theme)).append("\n");
     sb.append("    organization: ").append(toIndentedString(organization)).append("\n");
+    sb.append("    timezone: ").append(toIndentedString(timezone)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -268,6 +296,7 @@ public class V1User {
     openapiFields.add("kind");
     openapiFields.add("theme");
     openapiFields.add("organization");
+    openapiFields.add("timezone");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -307,6 +336,9 @@ public class V1User {
       }
       if ((jsonObj.get("organization") != null && !jsonObj.get("organization").isJsonNull()) && !jsonObj.get("organization").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `organization` to be a primitive type in the JSON string but got `%s`", jsonObj.get("organization").toString()));
+      }
+      if ((jsonObj.get("timezone") != null && !jsonObj.get("timezone").isJsonNull()) && !jsonObj.get("timezone").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `timezone` to be a primitive type in the JSON string but got `%s`", jsonObj.get("timezone").toString()));
       }
   }
 

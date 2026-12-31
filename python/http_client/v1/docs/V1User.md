@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **kind** | **str** |  | [optional] 
 **theme** | **int** |  | [optional] 
 **organization** | **str** |  | [optional] 
+**timezone** | **str** |  | [optional] 
 
 ## Example
 

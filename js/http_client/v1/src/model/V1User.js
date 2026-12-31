@@ -65,6 +65,9 @@ class V1User {
             if (data.hasOwnProperty('organization')) {
                 obj['organization'] = ApiClient.convertToType(data['organization'], 'String');
             }
+            if (data.hasOwnProperty('timezone')) {
+                obj['timezone'] = ApiClient.convertToType(data['timezone'], 'String');
+            }
         }
         return obj;
     }
@@ -94,6 +97,10 @@ class V1User {
         // ensure the json data is a string
         if (data['organization'] && !(typeof data['organization'] === 'string' || data['organization'] instanceof String)) {
             throw new Error("Expected the field `organization` to be a primitive type in the JSON string but got " + data['organization']);
+        }
+        // ensure the json data is a string
+        if (data['timezone'] && !(typeof data['timezone'] === 'string' || data['timezone'] instanceof String)) {
+            throw new Error("Expected the field `timezone` to be a primitive type in the JSON string but got " + data['timezone']);
         }
 
         return true;
@@ -133,6 +140,11 @@ V1User.prototype['theme'] = undefined;
  * @member {String} organization
  */
 V1User.prototype['organization'] = undefined;
+
+/**
+ * @member {String} timezone
+ */
+V1User.prototype['timezone'] = undefined;
 
 
 

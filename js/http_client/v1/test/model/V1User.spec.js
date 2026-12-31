@@ -90,6 +90,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property timezone (base name: "timezone")', function() {
+      // uncomment below and update the code to test the property timezone
+      //var instance = new PolyaxonSdk.V1User();
+      //expect(instance).to.be();
+    });
+
   });
 
 }));

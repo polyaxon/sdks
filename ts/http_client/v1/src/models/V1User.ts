@@ -55,6 +55,12 @@ export interface V1User {
      * @memberof V1User
      */
     organization?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof V1User
+     */
+    timezone?: string;
 }
 
 /**
@@ -82,6 +88,7 @@ export function V1UserFromJSONTyped(json: any, ignoreDiscriminator: boolean): V1
         'kind': !exists(json, 'kind') ? undefined : json['kind'],
         'theme': !exists(json, 'theme') ? undefined : json['theme'],
         'organization': !exists(json, 'organization') ? undefined : json['organization'],
+        'timezone': !exists(json, 'timezone') ? undefined : json['timezone'],
     };
 }
 
@@ -100,6 +107,7 @@ export function V1UserToJSON(value?: V1User | null): any {
         'kind': value.kind,
         'theme': value.theme,
         'organization': value.organization,
+        'timezone': value.timezone,
     };
 }
 

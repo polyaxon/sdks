@@ -10,5 +10,6 @@ Name | Type | Description | Notes
 **kind** | **String** |  | [optional] 
 **theme** | **Number** |  | [optional] 
 **organization** | **String** |  | [optional] 
+**timezone** | **String** |  | [optional] 
 
 

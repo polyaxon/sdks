@@ -32,6 +32,9 @@ type V1User struct {
 	// Theme
 	Theme int32 `json:"theme,omitempty"`
 
+	// IANA timezone for display and date filters
+	Timezone string `json:"timezone,omitempty"`
+
 	// Username
 	Username string `json:"username,omitempty"`
 }

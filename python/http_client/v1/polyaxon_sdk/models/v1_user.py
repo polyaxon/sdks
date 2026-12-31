@@ -33,7 +33,8 @@ class V1User(BaseModel):
     kind: Optional[StrictStr] = None
     theme: Optional[StrictInt] = None
     organization: Optional[StrictStr] = None
-    __properties = ["username", "email", "name", "kind", "theme", "organization"]
+    timezone: Optional[StrictStr] = None
+    __properties = ["username", "email", "name", "kind", "theme", "organization", "timezone"]
 
     class Config:
         allow_population_by_field_name = True
@@ -75,7 +76,8 @@ class V1User(BaseModel):
             "name": obj.get("name"),
             "kind": obj.get("kind"),
             "theme": obj.get("theme"),
-            "organization": obj.get("organization")
+            "organization": obj.get("organization"),
+            "timezone": obj.get("timezone")
         })
         return _obj
 

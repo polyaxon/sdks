@@ -13,6 +13,7 @@
 |**kind** | **String** |  |  [optional] |
 |**theme** | **Integer** |  |  [optional] |
 |**organization** | **String** |  |  [optional] |
+|**timezone** | **String** |  |  [optional] |
 
 
 

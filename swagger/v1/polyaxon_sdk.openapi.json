@@ -43478,6 +43478,10 @@
           "organization": {
             "title": "Default organization",
             "type": "string"
+          },
+          "timezone": {
+            "title": "IANA timezone for display and date filters",
+            "type": "string"
           }
         }
       },

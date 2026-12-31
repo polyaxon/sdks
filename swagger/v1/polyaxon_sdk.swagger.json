@@ -30085,6 +30085,10 @@
         "organization": {
           "type": "string",
           "title": "Default organization"
+        },
+        "timezone": {
+          "type": "string",
+          "title": "IANA timezone for display and date filters"
         }
       },
       "title": "Auth specification"

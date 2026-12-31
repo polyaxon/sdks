@@ -59413,6 +59413,7 @@ components:
     v1User:
       example:
         kind: kind
+        timezone: timezone
         organization: organization
         name: name
         theme: 0
@@ -59437,6 +59438,9 @@ components:
           type: integer
         organization:
           title: Default organization
+          type: string
+        timezone:
+          title: IANA timezone for display and date filters
           type: string
       title: Auth specification
       type: object

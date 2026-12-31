@@ -85,4 +85,12 @@ public class V1UserTest {
         // TODO: test organization
     }
 
+    /**
+     * Test the property 'timezone'
+     */
+    @Test
+    public void timezoneTest() {
+        // TODO: test timezone
+    }
+
 }

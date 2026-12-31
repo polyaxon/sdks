@@ -12809,6 +12809,10 @@
           "title": "Theme",
           "type": "integer"
         },
+        "timezone": {
+          "title": "IANA timezone for display and date filters",
+          "type": "string"
+        },
         "username": {
           "title": "Username",
           "type": "string"

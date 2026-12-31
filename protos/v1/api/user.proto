@@ -23,4 +23,7 @@ message User {
 
     // Default organization
     string organization = 6;
+
+    // IANA timezone for display and date filters
+    string timezone = 7;
 }
