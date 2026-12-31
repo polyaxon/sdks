@@ -24,6 +24,7 @@
 |**auth** | **Object** |  |  [optional] |
 |**plan** | **Object** |  |  [optional] |
 |**usage** | **Object** |  |  [optional] |
+|**allowMemberProjectCreation** | **Boolean** |  |  [optional] |
 
 
 

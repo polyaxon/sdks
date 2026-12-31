@@ -44,7 +44,8 @@ class V1Organization(BaseModel):
     auth: Optional[Dict[str, Any]] = None
     plan: Optional[Dict[str, Any]] = None
     usage: Optional[Dict[str, Any]] = None
-    __properties = ["user", "user_email", "name", "is_public", "created_at", "updated_at", "support_revoke_at", "expiration", "role", "queue", "default_presets", "default_presets_ordered", "is_cloud_viewable", "archived_deletion_interval", "auth", "plan", "usage"]
+    allow_member_project_creation: Optional[StrictBool] = None
+    __properties = ["user", "user_email", "name", "is_public", "created_at", "updated_at", "support_revoke_at", "expiration", "role", "queue", "default_presets", "default_presets_ordered", "is_cloud_viewable", "archived_deletion_interval", "auth", "plan", "usage", "allow_member_project_creation"]
 
     class Config:
         allow_population_by_field_name = True
@@ -97,7 +98,8 @@ class V1Organization(BaseModel):
             "archived_deletion_interval": obj.get("archived_deletion_interval"),
             "auth": obj.get("auth"),
             "plan": obj.get("plan"),
-            "usage": obj.get("usage")
+            "usage": obj.get("usage"),
+            "allow_member_project_creation": obj.get("allow_member_project_creation")
         })
         return _obj
 

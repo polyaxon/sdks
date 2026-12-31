@@ -59,6 +59,9 @@ message Organization {
 
     // Usage info
     google.protobuf.Struct usage = 17;
+
+    // Allow organization members to create projects
+    bool allow_member_project_creation = 18;
 }
 
  // Request data to update organizations

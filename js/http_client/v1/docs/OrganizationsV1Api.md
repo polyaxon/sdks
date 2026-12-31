@@ -1106,7 +1106,8 @@ let opts = {
   'organization_default_presets': ["null"], // [String] | Default presets.
   'organization_default_presets_ordered': ["null"], // [String] | Default presets ordered.
   'organization_is_cloud_viewable': true, // Boolean | Setting to enable viewable metadata on cloud.
-  'organization_archived_deletion_interval': 56 // Number | Setting to configure default archived deletion interval.
+  'organization_archived_deletion_interval': 56, // Number | Setting to configure default archived deletion interval.
+  'organization_allow_member_project_creation': true // Boolean | Allow organization members to create projects.
 };
 apiInstance.getOrganizationSettings(owner, opts, (error, data, response) => {
   if (error) {
@@ -1137,6 +1138,7 @@ Name | Type | Description  | Notes
  **organization_default_presets_ordered** | [**[String]**](String.md)| Default presets ordered. | [optional] 
  **organization_is_cloud_viewable** | **Boolean**| Setting to enable viewable metadata on cloud. | [optional] 
  **organization_archived_deletion_interval** | **Number**| Setting to configure default archived deletion interval. | [optional] 
+ **organization_allow_member_project_creation** | **Boolean**| Allow organization members to create projects. | [optional] 
 
 ### Return type
 

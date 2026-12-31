@@ -8986,6 +8986,14 @@ paths:
           format: int32
           type: integer
         style: form
+      - description: Allow organization members to create projects.
+        explode: true
+        in: query
+        name: organization.allow_member_project_creation
+        required: false
+        schema:
+          type: boolean
+        style: form
       responses:
         "200":
           content:
@@ -34261,6 +34269,7 @@ components:
           usage: "{}"
           created_at: 2000-01-23T04:56:07.000+00:00
           archived_deletion_interval: 6
+          allow_member_project_creation: true
           updated_at: 2000-01-23T04:56:07.000+00:00
           name: name
           is_public: true
@@ -34282,6 +34291,7 @@ components:
           usage: "{}"
           created_at: 2000-01-23T04:56:07.000+00:00
           archived_deletion_interval: 6
+          allow_member_project_creation: true
           updated_at: 2000-01-23T04:56:07.000+00:00
           name: name
           is_public: true
@@ -38452,6 +38462,7 @@ components:
         usage: "{}"
         created_at: 2000-01-23T04:56:07.000+00:00
         archived_deletion_interval: 6
+        allow_member_project_creation: true
         updated_at: 2000-01-23T04:56:07.000+00:00
         name: name
         is_public: true
@@ -38523,6 +38534,9 @@ components:
           properties: {}
           title: Usage info
           type: object
+        allow_member_project_creation:
+          title: Allow organization members to create projects
+          type: boolean
       title: Organization specification
       type: object
     v1OrganizationMember:

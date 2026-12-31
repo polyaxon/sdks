@@ -343,7 +343,8 @@ public class OrganizationsV1ApiTest {
         List<String> organizationDefaultPresetsOrdered = null;
         Boolean organizationIsCloudViewable = null;
         Integer organizationArchivedDeletionInterval = null;
-        V1Organization response = api.getOrganizationSettings(owner, organizationUser, organizationUserEmail, organizationName, organizationIsPublic, organizationCreatedAt, organizationUpdatedAt, organizationSupportRevokeAt, organizationExpiration, organizationRole, organizationQueue, organizationDefaultPresets, organizationDefaultPresetsOrdered, organizationIsCloudViewable, organizationArchivedDeletionInterval);
+        Boolean organizationAllowMemberProjectCreation = null;
+        V1Organization response = api.getOrganizationSettings(owner, organizationUser, organizationUserEmail, organizationName, organizationIsPublic, organizationCreatedAt, organizationUpdatedAt, organizationSupportRevokeAt, organizationExpiration, organizationRole, organizationQueue, organizationDefaultPresets, organizationDefaultPresetsOrdered, organizationIsCloudViewable, organizationArchivedDeletionInterval, organizationAllowMemberProjectCreation);
         // TODO: test validations
     }
 

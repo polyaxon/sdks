@@ -121,6 +121,12 @@ export interface V1Organization {
      * @memberof V1Organization
      */
     usage?: object;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof V1Organization
+     */
+    allow_member_project_creation?: boolean;
 }
 
 /**
@@ -159,6 +165,7 @@ export function V1OrganizationFromJSONTyped(json: any, ignoreDiscriminator: bool
         'auth': !exists(json, 'auth') ? undefined : json['auth'],
         'plan': !exists(json, 'plan') ? undefined : json['plan'],
         'usage': !exists(json, 'usage') ? undefined : json['usage'],
+        'allow_member_project_creation': !exists(json, 'allow_member_project_creation') ? undefined : json['allow_member_project_creation'],
     };
 }
 
@@ -188,6 +195,7 @@ export function V1OrganizationToJSON(value?: V1Organization | null): any {
         'auth': value.auth,
         'plan': value.plan,
         'usage': value.usage,
+        'allow_member_project_creation': value.allow_member_project_creation,
     };
 }
 

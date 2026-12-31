@@ -209,6 +209,7 @@ export interface GetOrganizationSettingsRequest {
     organizationDefaultPresetsOrdered?: Array<string>;
     organizationIsCloudViewable?: boolean;
     organizationArchivedDeletionInterval?: number;
+    organizationAllowMemberProjectCreation?: boolean;
 }
 
 export interface GetOrganizationStatsRequest {
@@ -1287,6 +1288,10 @@ export class OrganizationsV1Api extends runtime.BaseAPI {
 
         if (requestParameters.organizationArchivedDeletionInterval !== undefined) {
             queryParameters['organization.archived_deletion_interval'] = requestParameters.organizationArchivedDeletionInterval;
+        }
+
+        if (requestParameters.organizationAllowMemberProjectCreation !== undefined) {
+            queryParameters['organization.allow_member_project_creation'] = requestParameters.organizationAllowMemberProjectCreation;
         }
 
         const headerParameters: runtime.HTTPHeaders = {};

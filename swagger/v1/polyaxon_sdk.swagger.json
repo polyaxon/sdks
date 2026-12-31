@@ -8294,6 +8294,13 @@
             "required": false,
             "type": "integer",
             "format": "int32"
+          },
+          {
+            "name": "organization.allow_member_project_creation",
+            "description": "Allow organization members to create projects.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
           }
         ],
         "tags": [
@@ -27007,6 +27014,10 @@
         "usage": {
           "type": "object",
           "title": "Usage info"
+        },
+        "allow_member_project_creation": {
+          "type": "boolean",
+          "title": "Allow organization members to create projects"
         }
       },
       "title": "Organization specification"

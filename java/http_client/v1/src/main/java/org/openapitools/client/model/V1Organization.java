@@ -119,6 +119,10 @@ public class V1Organization {
   @SerializedName(SERIALIZED_NAME_USAGE)
   private Object usage;
 
+  public static final String SERIALIZED_NAME_ALLOW_MEMBER_PROJECT_CREATION = "allow_member_project_creation";
+  @SerializedName(SERIALIZED_NAME_ALLOW_MEMBER_PROJECT_CREATION)
+  private Boolean allowMemberProjectCreation;
+
   public V1Organization() {
   }
 
@@ -512,6 +516,28 @@ public class V1Organization {
   }
 
 
+  public V1Organization allowMemberProjectCreation(Boolean allowMemberProjectCreation) {
+    
+    this.allowMemberProjectCreation = allowMemberProjectCreation;
+    return this;
+  }
+
+   /**
+   * Get allowMemberProjectCreation
+   * @return allowMemberProjectCreation
+  **/
+  @javax.annotation.Nullable
+
+  public Boolean getAllowMemberProjectCreation() {
+    return allowMemberProjectCreation;
+  }
+
+
+  public void setAllowMemberProjectCreation(Boolean allowMemberProjectCreation) {
+    this.allowMemberProjectCreation = allowMemberProjectCreation;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -538,12 +564,13 @@ public class V1Organization {
         Objects.equals(this.archivedDeletionInterval, v1Organization.archivedDeletionInterval) &&
         Objects.equals(this.auth, v1Organization.auth) &&
         Objects.equals(this.plan, v1Organization.plan) &&
-        Objects.equals(this.usage, v1Organization.usage);
+        Objects.equals(this.usage, v1Organization.usage) &&
+        Objects.equals(this.allowMemberProjectCreation, v1Organization.allowMemberProjectCreation);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(user, userEmail, name, isPublic, createdAt, updatedAt, supportRevokeAt, expiration, role, queue, defaultPresets, defaultPresetsOrdered, isCloudViewable, archivedDeletionInterval, auth, plan, usage);
+    return Objects.hash(user, userEmail, name, isPublic, createdAt, updatedAt, supportRevokeAt, expiration, role, queue, defaultPresets, defaultPresetsOrdered, isCloudViewable, archivedDeletionInterval, auth, plan, usage, allowMemberProjectCreation);
   }
 
   @Override
@@ -567,6 +594,7 @@ public class V1Organization {
     sb.append("    auth: ").append(toIndentedString(auth)).append("\n");
     sb.append("    plan: ").append(toIndentedString(plan)).append("\n");
     sb.append("    usage: ").append(toIndentedString(usage)).append("\n");
+    sb.append("    allowMemberProjectCreation: ").append(toIndentedString(allowMemberProjectCreation)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -606,6 +634,7 @@ public class V1Organization {
     openapiFields.add("auth");
     openapiFields.add("plan");
     openapiFields.add("usage");
+    openapiFields.add("allow_member_project_creation");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

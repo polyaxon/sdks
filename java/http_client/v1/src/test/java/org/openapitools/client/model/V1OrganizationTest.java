@@ -176,4 +176,12 @@ public class V1OrganizationTest {
         // TODO: test usage
     }
 
+    /**
+     * Test the property 'allowMemberProjectCreation'
+     */
+    @Test
+    public void allowMemberProjectCreationTest() {
+        // TODO: test allowMemberProjectCreation
+    }
+
 }

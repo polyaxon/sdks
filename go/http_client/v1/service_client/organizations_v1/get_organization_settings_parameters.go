@@ -62,6 +62,12 @@ GetOrganizationSettingsParams contains all the parameters to send to the API end
 */
 type GetOrganizationSettingsParams struct {
 
+	/* OrganizationAllowMemberProjectCreation.
+
+	   Allow organization members to create projects.
+	*/
+	OrganizationAllowMemberProjectCreation *bool
+
 	/* OrganizationArchivedDeletionInterval.
 
 	   Setting to configure default archived deletion interval.
@@ -213,6 +219,17 @@ func (o *GetOrganizationSettingsParams) WithHTTPClient(client *http.Client) *Get
 // SetHTTPClient adds the HTTPClient to the get organization settings params
 func (o *GetOrganizationSettingsParams) SetHTTPClient(client *http.Client) {
 	o.HTTPClient = client
+}
+
+// WithOrganizationAllowMemberProjectCreation adds the organizationAllowMemberProjectCreation to the get organization settings params
+func (o *GetOrganizationSettingsParams) WithOrganizationAllowMemberProjectCreation(organizationAllowMemberProjectCreation *bool) *GetOrganizationSettingsParams {
+	o.SetOrganizationAllowMemberProjectCreation(organizationAllowMemberProjectCreation)
+	return o
+}
+
+// SetOrganizationAllowMemberProjectCreation adds the organizationAllowMemberProjectCreation to the get organization settings params
+func (o *GetOrganizationSettingsParams) SetOrganizationAllowMemberProjectCreation(organizationAllowMemberProjectCreation *bool) {
+	o.OrganizationAllowMemberProjectCreation = organizationAllowMemberProjectCreation
 }
 
 // WithOrganizationArchivedDeletionInterval adds the organizationArchivedDeletionInterval to the get organization settings params
@@ -387,6 +404,23 @@ func (o *GetOrganizationSettingsParams) WriteToRequest(r runtime.ClientRequest, 
 		return err
 	}
 	var res []error
+
+	if o.OrganizationAllowMemberProjectCreation != nil {
+
+		// query param organization.allow_member_project_creation
+		var qrOrganizationAllowMemberProjectCreation bool
+
+		if o.OrganizationAllowMemberProjectCreation != nil {
+			qrOrganizationAllowMemberProjectCreation = *o.OrganizationAllowMemberProjectCreation
+		}
+		qOrganizationAllowMemberProjectCreation := swag.FormatBool(qrOrganizationAllowMemberProjectCreation)
+		if qOrganizationAllowMemberProjectCreation != "" {
+
+			if err := r.SetQueryParam("organization.allow_member_project_creation", qOrganizationAllowMemberProjectCreation); err != nil {
+				return err
+			}
+		}
+	}
 
 	if o.OrganizationArchivedDeletionInterval != nil {
 

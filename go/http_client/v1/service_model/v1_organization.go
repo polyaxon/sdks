@@ -19,6 +19,9 @@ import (
 // swagger:model v1Organization
 type V1Organization struct {
 
+	// Allow organization members to create projects
+	AllowMemberProjectCreation bool `json:"allow_member_project_creation,omitempty"`
+
 	// Setting to configure default archived deletion interval
 	ArchivedDeletionInterval int32 `json:"archived_deletion_interval,omitempty"`
 

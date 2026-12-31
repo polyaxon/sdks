@@ -9645,6 +9645,10 @@
     },
     "v1Organization": {
       "properties": {
+        "allow_member_project_creation": {
+          "title": "Allow organization members to create projects",
+          "type": "boolean"
+        },
         "archived_deletion_interval": {
           "format": "int32",
           "title": "Setting to configure default archived deletion interval",

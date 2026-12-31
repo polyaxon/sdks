@@ -98,6 +98,9 @@ class V1Organization {
             if (data.hasOwnProperty('usage')) {
                 obj['usage'] = ApiClient.convertToType(data['usage'], Object);
             }
+            if (data.hasOwnProperty('allow_member_project_creation')) {
+                obj['allow_member_project_creation'] = ApiClient.convertToType(data['allow_member_project_creation'], 'Boolean');
+            }
         }
         return obj;
     }
@@ -229,6 +232,11 @@ V1Organization.prototype['plan'] = undefined;
  * @member {Object} usage
  */
 V1Organization.prototype['usage'] = undefined;
+
+/**
+ * @member {Boolean} allow_member_project_creation
+ */
+V1Organization.prototype['allow_member_project_creation'] = undefined;
 
 
 

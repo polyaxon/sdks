@@ -156,6 +156,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property allow_member_project_creation (base name: "allow_member_project_creation")', function() {
+      // uncomment below and update the code to test the property allow_member_project_creation
+      //var instance = new PolyaxonSdk.V1Organization();
+      //expect(instance).to.be();
+    });
+
   });
 
 }));

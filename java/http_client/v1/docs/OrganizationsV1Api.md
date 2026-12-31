@@ -1442,7 +1442,7 @@ public class Example {
 
 <a name="getOrganizationSettings"></a>
 # **getOrganizationSettings**
-> V1Organization getOrganizationSettings(owner, organizationUser, organizationUserEmail, organizationName, organizationIsPublic, organizationCreatedAt, organizationUpdatedAt, organizationSupportRevokeAt, organizationExpiration, organizationRole, organizationQueue, organizationDefaultPresets, organizationDefaultPresetsOrdered, organizationIsCloudViewable, organizationArchivedDeletionInterval)
+> V1Organization getOrganizationSettings(owner, organizationUser, organizationUserEmail, organizationName, organizationIsPublic, organizationCreatedAt, organizationUpdatedAt, organizationSupportRevokeAt, organizationExpiration, organizationRole, organizationQueue, organizationDefaultPresets, organizationDefaultPresetsOrdered, organizationIsCloudViewable, organizationArchivedDeletionInterval, organizationAllowMemberProjectCreation)
 
 Get organization settings
 
@@ -1483,8 +1483,9 @@ public class Example {
     List<String> organizationDefaultPresetsOrdered = Arrays.asList(); // List<String> | Default presets ordered.
     Boolean organizationIsCloudViewable = true; // Boolean | Setting to enable viewable metadata on cloud.
     Integer organizationArchivedDeletionInterval = 56; // Integer | Setting to configure default archived deletion interval.
+    Boolean organizationAllowMemberProjectCreation = true; // Boolean | Allow organization members to create projects.
     try {
-      V1Organization result = apiInstance.getOrganizationSettings(owner, organizationUser, organizationUserEmail, organizationName, organizationIsPublic, organizationCreatedAt, organizationUpdatedAt, organizationSupportRevokeAt, organizationExpiration, organizationRole, organizationQueue, organizationDefaultPresets, organizationDefaultPresetsOrdered, organizationIsCloudViewable, organizationArchivedDeletionInterval);
+      V1Organization result = apiInstance.getOrganizationSettings(owner, organizationUser, organizationUserEmail, organizationName, organizationIsPublic, organizationCreatedAt, organizationUpdatedAt, organizationSupportRevokeAt, organizationExpiration, organizationRole, organizationQueue, organizationDefaultPresets, organizationDefaultPresetsOrdered, organizationIsCloudViewable, organizationArchivedDeletionInterval, organizationAllowMemberProjectCreation);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OrganizationsV1Api#getOrganizationSettings");
@@ -1516,6 +1517,7 @@ public class Example {
 | **organizationDefaultPresetsOrdered** | [**List&lt;String&gt;**](String.md)| Default presets ordered. | [optional] |
 | **organizationIsCloudViewable** | **Boolean**| Setting to enable viewable metadata on cloud. | [optional] |
 | **organizationArchivedDeletionInterval** | **Integer**| Setting to configure default archived deletion interval. | [optional] |
+| **organizationAllowMemberProjectCreation** | **Boolean**| Allow organization members to create projects. | [optional] |
 
 ### Return type
 

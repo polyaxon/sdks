@@ -21,5 +21,6 @@ Name | Type | Description | Notes
 **auth** | **Object** |  | [optional] 
 **plan** | **Object** |  | [optional] 
 **usage** | **Object** |  | [optional] 
+**allow_member_project_creation** | **Boolean** |  | [optional] 
 
 

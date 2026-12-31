@@ -13420,6 +13420,17 @@
               "type": "integer",
               "format": "int32"
             }
+          },
+          {
+            "name": "organization.allow_member_project_creation",
+            "in": "query",
+            "description": "Allow organization members to create projects.",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -40419,6 +40430,10 @@
             "title": "Usage info",
             "type": "object",
             "properties": {}
+          },
+          "allow_member_project_creation": {
+            "title": "Allow organization members to create projects",
+            "type": "boolean"
           }
         }
       },
